@@ -43,3 +43,14 @@ As bulas nacionais consultadas (Cloranfenicol Neo Química e Cloranfenicol Aller
 ## Observação metodológica
 
 Estes 9 itens foram os únicos, dos 72 fármacos pesquisados, em que a pesquisa de literatura para a dose de **adulto** identificou também uma possível divergência ou oportunidade de refinamento na dose **pediátrica** já existente na base — a pesquisa foi deliberadamente conservadora: nenhuma dose pediátrica foi alterada automaticamente, mesmo quando a sugestão parecia clara, para que a decisão final fique com você. Os demais 63 fármacos tiveram a dose pediátrica confirmada como compatível com a literatura consultada, sem achados que justificassem sinalização.
+
+---
+
+## Situação em 26/11/2026 (bulas baixadas do Bulário Eletrônico ANVISA)
+
+- **2. Cetirizina: resolvido.** Faixas por idade conforme a bula do genérico Teuto (solução oral 1 mg/mL): 2 a 6 anos, 2,5 mg 2x/dia; 6 a 12 anos, 5 mg 2x/dia; ≥ 12 anos, 10 mg 1x/dia.
+- **3. Dexclorfeniramina: resolvido.** Novo campo `tetoDiaPorIdade` no cálculo: 3 mg/dia (2 a 6 anos) e 6 mg/dia (6 a 12 anos), conforme bula Polaramine (Cosmed, 03/12/2025).
+- **5. Fexofenadina: resolvido.** Comprimidos de 120 e 180 mg cadastrados; urticária = 60 mg 2x/dia ou 180 mg 1x/dia (bula Allegra, 15/12/2025). A bula do Allegra lista só comprimidos: conferir a suspensão oral.
+- **6. Racecadotrila: resolvido.** Teto pediátrico de 60 mg por dose e sachê de 30 mg (bula Tiorfan granulado, 20/05/2026).
+- **8. Miconazol gel oral: pendente.** O Daktarin não está no Bulário; o genérico encontrado (Teuto) é loção 20 mg/mL, sem gel oral.
+- Itens 1, 4, 7 e 9 seguem para sua decisão.

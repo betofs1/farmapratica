@@ -1742,7 +1742,35 @@
   .fdc-chip .dot{ width:8px; height:8px; border-radius:50%; background: var(--c, var(--red)); }
   .fdc-dica{ font-size:.8rem; color: var(--text-dim); }
   .fdc-dica kbd{ font: 600 11px/1 ui-monospace,Consolas,monospace; padding:3px 6px; border-radius:5px; border:1px solid var(--border); }
-  @media (max-width: 760px){ .fdc-passos{ grid-template-columns: 1fr; } }
+  .fdc-passo small{ display:block; font-size:inherit; }
+  .fdc-busca{ display:none; }
+  /* Estado inicial no celular: busca em destaque, passos compactos e categorias em grade simétrica */
+  @media (max-width: 760px){
+    .fdc-hero{ gap:20px; margin-top:14px; }
+    .fdc-busca{ display:flex; align-items:center; gap:12px; width:100%; padding:14px 16px; border-radius:16px;
+      border:1px solid var(--border); background: var(--card); color: var(--text-dim); font: 600 .92rem/1.2 inherit; text-align:left;
+      cursor:pointer; box-shadow: var(--sombra-card); transition: border-color .15s, background .15s; }
+    .fdc-busca svg{ width:20px; height:20px; flex:0 0 20px; color: var(--red); }
+    .fdc-busca:active{ border-color: var(--red); background: var(--card-hover); }
+    .fdc-passos{ grid-template-columns: repeat(3, minmax(0,1fr)); gap:8px; }
+    .fdc-passo{ flex-direction:column; align-items:center; text-align:center; gap:8px; padding:12px 6px; }
+    .fdc-passo b{ flex:0 0 auto; width:26px; height:26px; }
+    .fdc-passo span{ font-size:.75rem; }
+    .fdc-passo strong{ font-size:.76rem; line-height:1.25; margin:0; }
+    .fdc-passo small{ display:none; }
+    .fdc-bloco h4{ justify-content:flex-start; }
+    .fdc-chips--grid{ display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:8px; }
+    .fdc-chips--grid .fdc-chip{ border-radius:14px; padding:12px 12px; min-height:52px; justify-content:flex-start; text-align:left;
+      line-height:1.25; white-space:normal; font-size:.8rem; }
+    .fdc-chips--grid .fdc-chip .dot{ flex:0 0 8px; }
+    .fdc-chips--grid .fdc-chip i{ margin-left:auto; flex:0 0 auto; }
+    .fdc-chips--scroll{ flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;
+      padding-bottom:4px; scroll-snap-type:x proximity; }
+    .fdc-chips--scroll::-webkit-scrollbar{ display:none; }
+    .fdc-chips--scroll .fdc-chip{ flex:0 0 auto; scroll-snap-align:start; white-space:nowrap; }
+  }
+  @media (max-width: 360px){ .fdc-chips--grid{ grid-template-columns: 1fr; } }
+  @media (max-width: 900px){ .fdc-dica{ display:none; } }
 
   /* Plano do paciente */
   .plano-fab{ position:fixed; right:22px; bottom:22px; z-index:900; display:flex; align-items:center; gap:10px;
@@ -1894,6 +1922,86 @@
     }
     .sidebar .fav-group .drug-item{ --cat-accent:var(--amber); }
   }
+
+/* =====================================================================
+   26/11/2026: menu mobile redesenhado (lista de categorias) e grade de
+   categorias da tela inicial no desktop.
+   ===================================================================== */
+.mob-topo{ display:none; }
+@media (max-width: 800px){
+  .sidebar-list{ padding:10px 14px 84px !important; }
+  .mob-topo{ display:block; position:sticky; top:-10px; z-index:4; margin:-10px -14px 6px; padding:16px 14px 12px;
+    background:linear-gradient(var(--sidebar) 82%, transparent); }
+  .mob-busca{ display:flex; align-items:center; gap:10px; width:100%; padding:12px 14px; border-radius:14px;
+    border:1px solid var(--border); background:var(--card); color:var(--text-dim); font:500 .88rem/1.2 inherit;
+    text-align:left; cursor:pointer; box-shadow:var(--sombra-card); }
+  .mob-busca svg{ width:18px; height:18px; flex:0 0 18px; color:var(--red); }
+
+  .cat-group{ margin-top:14px !important; scroll-margin-top:70px; }
+  .cat-header{ padding:11px 14px 11px 16px !important; margin:0 0 10px !important; gap:10px !important; border-radius:999px !important;
+    border:1px solid color-mix(in srgb, var(--cat-accent) 45%, transparent) !important;
+    background:linear-gradient(135deg, color-mix(in srgb, var(--cat-accent) 26%, var(--card)), color-mix(in srgb, var(--cat-accent) 10%, var(--card))) !important;
+    box-shadow:0 4px 14px -6px color-mix(in srgb, var(--cat-accent) 55%, transparent) !important; scroll-margin-top:70px; }
+  .cat-header .cat-label > span:last-child{ color:color-mix(in srgb, var(--cat-accent) 55%, var(--text)) !important; }
+  .cat-header .cat-chevron{ color:var(--cat-accent) !important; }
+  .cat-header.colapsado{ opacity:.92; }
+  .cat-header .cat-label > span:last-child{ font-size:.8rem !important; letter-spacing:.06em !important; }
+  .cat-badge{ width:10px !important; height:10px !important; border-radius:50% !important; background:var(--cat-accent) !important;
+    border:0 !important; box-shadow:0 0 0 4px color-mix(in srgb, var(--cat-accent) 18%, transparent) !important; }
+  .cat-badge .cat-dot{ display:none !important; }
+  .cat-count-mini{ display:inline-flex !important; align-items:center; margin-left:auto; padding:2px 8px; border-radius:999px;
+    font-size:.68rem; font-weight:700; color:var(--text); background:color-mix(in srgb, var(--cat-accent) 30%, transparent); border:0; }
+
+  .cat-items{ display:grid !important; grid-template-columns:repeat(2, minmax(0,1fr)) !important; gap:8px !important; }
+  .cat-items > .drug-item:last-child:nth-child(odd){ grid-column:1 / -1; }
+  .drug-item{ flex-direction:row !important; justify-content:flex-start !important; align-items:center !important; text-align:left !important;
+    min-height:54px !important; padding:10px 14px 10px 18px !important; gap:0 !important; border-radius:18px !important;
+    font-size:.8rem !important; line-height:1.25 !important; position:relative; overflow:hidden; }
+  .drug-item::before{ content:""; position:absolute; left:0; top:14px; bottom:14px; width:3px; border-radius:0 3px 3px 0; background:var(--cat-accent); }
+  .drug-item .drug-dot{ display:none !important; }
+  .drug-item .drug-label{ white-space:normal; overflow-wrap:break-word; }
+  #favoritos-body{ grid-template-columns:repeat(2, minmax(0,1fr)) !important; gap:8px !important; }
+}
+@media (max-width: 340px){ .cat-items{ grid-template-columns:1fr !important; } .cat-items > .drug-item:last-child:nth-child(odd){ grid-column:auto; } }
+
+/* Tela inicial (desktop): categorias em grade de blocos iguais */
+@media (min-width: 761px){
+  .fdc-chips--grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:10px; }
+  .fdc-chips--grid .fdc-chip{ border-radius:12px; padding:11px 14px; justify-content:flex-start; text-align:left; line-height:1.25; min-height:46px; }
+  .fdc-chips--grid .fdc-chip i{ margin-left:auto; }
+}
+
+/* 26/11/2026: escolha Adulto x Pediátrico e entrada por peso OU idade */
+.entrada-box{ margin-bottom:22px; display:flex; flex-direction:column; gap:12px; }
+.entrada-box .peso-bar{ margin-bottom:0; }
+.modo-paciente{ display:grid; grid-template-columns:repeat(auto-fit,minmax(0,1fr)); gap:10px; }
+.modo-paciente button{ display:flex; align-items:center; gap:10px; text-align:left; padding:11px 14px; border-radius:14px;
+  border:1px solid var(--border); background:var(--card); color:var(--text-dim); cursor:pointer; font:inherit;
+  transition:border-color .15s, background .15s, color .15s; min-height:56px; }
+.modo-paciente button .icon{ width:22px; height:22px; flex-shrink:0; }
+.modo-paciente button b{ display:block; font-size:.92rem; color:var(--text); }
+.modo-paciente button small{ display:block; font-size:.72rem; line-height:1.25; margin-top:2px; }
+.modo-paciente button[data-modo="adulto"].active{ border-color:rgba(228,23,44,.55); background:rgba(228,23,44,.1); color:var(--red-bright); }
+.modo-paciente button[data-modo="pediatrico"].active{ border-color:rgba(79,143,209,.6); background:rgba(79,143,209,.12); color:#4f8fd1; }
+.modo-paciente button.active b{ color:inherit; }
+.entrada-ped{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.entrada-ped > span{ font-size:.7rem; color:var(--text-dim); font-weight:700; text-transform:uppercase; letter-spacing:.4px; }
+.entrada-ped .unidade-toggle button{ padding:8px 14px; font-size:.78rem; }
+.entrada-nota{ display:flex; flex-direction:column; gap:4px; font-size:.78rem; color:var(--text-dim); line-height:1.4; }
+.entrada-nota span::before{ content:"•"; margin-right:6px; color:var(--red-bright); }
+.formulacao.formulacao-dica .alerta-idade{ color:var(--text-dim); background:transparent; border-style:dashed; }
+details.observacoes > summary{ list-style:none; cursor:pointer; }
+details.observacoes > summary::-webkit-details-marker{ display:none; }
+details.observacoes > summary h3{ margin:0; }
+details.observacoes[open] > summary h3{ margin-bottom:14px; }
+.obs-qtd{ font-size:.72rem; background:rgba(239,45,64,.14); border-radius:999px; padding:1px 8px; letter-spacing:0; }
+.obs-chevron{ margin-left:auto; width:16px; height:16px; transition:transform .2s; }
+details.observacoes[open] .obs-chevron{ transform:rotate(180deg); }
+@media (max-width: 800px){
+  details.observacoes{ padding:12px 16px; margin-bottom:14px; }
+  .modo-paciente button{ padding:10px 12px; }
+  .entrada-box .peso-bar{ gap:14px; }
+}
 </style>
 </head>
 <body class="gate-aberto">
@@ -2293,6 +2401,13 @@ let farmacoAtual = null;
 let pesoAtual = 0;
 let idadeAtual = 0;
 let idadeUnidade = 'anos'; // 'anos' | 'meses'
+// 26/11/2026: modo de preenchimento por fármaco (Adulto x Pediátrico; no
+// pediátrico, cálculo só por peso OU só por idade, conforme a bula de cada fármaco).
+let modoPaciente = 'pediatrico';
+let entradaPed = null; // 'peso' | 'idade' | 'ambos'
+try{ const _m = localStorage.getItem('fdc_modo_paciente'); if(_m === 'adulto' || _m === 'pediatrico') modoPaciente = _m;
+     const _e = localStorage.getItem('fdc_entrada_ped'); if(_e) entradaPed = _e; }catch(e){}
+let obsAbertaMobile = false;
 const categoriasColapsadas = new Set();
 
 fetch('dados.json')
@@ -2471,6 +2586,15 @@ function renderSidebar(filtro=''){
     }
   }
 
+  // ----- 26/11/2026: topo da lista no celular (busca) -----
+  if(!termo){
+    const topo = document.createElement('div');
+    topo.className = 'mob-topo';
+    topo.innerHTML = '<button type="button" class="mob-busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Buscar por substância ou nome comercial</span></button>';
+    topo.querySelector('.mob-busca').onclick = () => { if(typeof abrirBuscaMobile === 'function') abrirBuscaMobile(); };
+    lista.appendChild(topo);
+  }
+
   DB.categorias.forEach(cat => {
     const farmacosCat = DB.farmacos.filter(f => f.categoria === cat && farmacoCasaBusca(f, termo));
     if(farmacosCat.length === 0) return;
@@ -2503,6 +2627,7 @@ document.getElementById('busca').addEventListener('input', e => renderSidebar(e.
 
 function selecionarFarmaco(id){
   farmacoAtual = DB.farmacos.find(f => f.id === id);
+  obsAbertaMobile = false;
   if(window.FDCalc && farmacoAtual) FDCalc.registrarRecente(farmacoAtual.id);
   renderSidebar(document.getElementById('busca').value);
   renderConteudo();
@@ -2555,31 +2680,7 @@ function renderConteudo(){
     </div>
 
     <div class="secao-titulo"><span class="icon">${ICONS.paciente}</span>Dados do paciente</div>
-    <div class="peso-bar">
-      ${f.somenteIdade ? '' : `<div class="peso-field">
-        <div class="field-icon"><span class="icon">${ICONS.peso}</span></div>
-        <div class="field-inputs">
-          <label>Peso</label>
-          <div class="field-row">
-            <input type="number" id="peso" min="0" step="0.1" placeholder="0" value="${pesoAtual || ''}" aria-label="Peso em quilogramas">
-            <span>kg</span>
-          </div>
-        </div>
-      </div>`}
-      <div class="peso-field">
-        <div class="field-icon"><span class="icon">${ICONS.idade}</span></div>
-        <div class="field-inputs">
-          <label>Idade</label>
-          <div class="field-row">
-            <input type="number" id="idade" min="0" step="${idadeUnidade === 'meses' ? '1' : '0.1'}" placeholder="0" value="${idadeAtual || ''}" aria-label="Idade">
-            <div class="unidade-toggle">
-              <button type="button" id="btn-meses" class="${idadeUnidade === 'meses' ? 'active' : ''}">Meses</button>
-              <button type="button" id="btn-anos" class="${idadeUnidade === 'anos' ? 'active' : ''}">Anos</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    ${htmlEntrada(f)}
 
     <div class="tipo-paciente-banner" id="tipo-paciente-banner" hidden aria-live="polite">
       <div class="tp-icon" id="tipo-paciente-icon"></div>
@@ -2614,21 +2715,179 @@ function renderConteudo(){
     btnComerciais.addEventListener('click', () => abrirComerciais(f));
   }
 
-  const campoPeso = document.getElementById('peso');
-  if(campoPeso){
-    campoPeso.addEventListener('input', e => {
-      pesoAtual = parseFloat(e.target.value) || 0;
-      calcularEExibir();
-    });
-  }
-  document.getElementById('idade').addEventListener('input', e => {
-    idadeAtual = parseFloat(e.target.value) || 0;
-    calcularEExibir();
-  });
-  document.getElementById('btn-meses').addEventListener('click', () => trocarUnidadeIdade('meses'));
-  document.getElementById('btn-anos').addEventListener('click', () => trocarUnidadeIdade('anos'));
+  ligarEntrada(f);
 
   calcularEExibir();
+}
+
+// ---------- Entrada de dados: Adulto x Pediátrico (por peso OU por idade) ----------
+function cfgEntrada(f){
+  const e = f.entrada || {};
+  return {
+    unico: e.unico || null,
+    so: e.so || null,
+    adulto: e.adulto || { meses:216, rotulo:'a partir de 18 anos' },
+    ped: (e.pediatrico && e.pediatrico.length) ? e.pediatrico : ['peso','idade'],
+    adultoPeso: e.adultoPeso || null
+  };
+}
+function modoEfetivo(f){
+  const c = cfgEntrada(f);
+  if(c.unico) return 'unico';
+  if(c.so) return c.so;
+  return modoPaciente;
+}
+function entradaPedEfetiva(f){
+  const c = cfgEntrada(f);
+  return c.ped.includes(entradaPed) ? entradaPed : c.ped[0];
+}
+function rotuloPediatrico(c){
+  const a = c.adulto;
+  if(a.pesoKg) return `abaixo de ${a.pesoKg} kg`;
+  const m = a.meses || 216;
+  if(m % 12 === 0) return `menores de ${m/12} anos`;
+  if(m % 12 === 1) return `até ${(m-1)/12} anos`;
+  return `abaixo de ${formatarIdadeMinima(m)}`;
+}
+// Quais campos aparecem para o fármaco no modo atual
+function camposVisiveis(f){
+  const c = cfgEntrada(f), modo = modoEfetivo(f);
+  if(modo === 'unico') return { peso: c.unico === 'peso', idade: c.unico === 'idade' };
+  if(modo === 'adulto') return { peso: !!c.adultoPeso, idade: false };
+  const ent = entradaPedEfetiva(f);
+  return { peso: ent === 'peso' || ent === 'ambos', idade: ent === 'idade' || ent === 'ambos' };
+}
+// Valores efetivamente usados no cálculo
+function contextoCalculo(f){
+  const modo = modoEfetivo(f), c = cfgEntrada(f), vis = camposVisiveis(f);
+  const ctx = { modo, ent: modo === 'pediatrico' ? entradaPedEfetiva(f) : null, peso: 0, idadeMeses: 0, idadeInformada: false, vis };
+  if(vis.peso) ctx.peso = pesoAtual;
+  if(modo === 'adulto'){
+    ctx.idadeMeses = 300; ctx.idadeInformada = true; // idade de referência: regime de adulto
+  } else if(vis.idade && idadeAtual > 0){
+    ctx.idadeMeses = idadeUnidade === 'meses' ? idadeAtual : idadeAtual * 12;
+    ctx.idadeInformada = true;
+  }
+  return ctx;
+}
+function _campoPeso(rotulo){
+  return `<div class="peso-field">
+        <div class="field-icon"><span class="icon">${ICONS.peso}</span></div>
+        <div class="field-inputs">
+          <label for="peso">${rotulo || 'Peso'}</label>
+          <div class="field-row">
+            <input type="number" id="peso" inputmode="decimal" min="0" step="0.1" placeholder="0" value="${pesoAtual || ''}" aria-label="Peso em quilogramas">
+            <span>kg</span>
+          </div>
+        </div>
+      </div>`;
+}
+function _campoIdade(){
+  return `<div class="peso-field">
+        <div class="field-icon"><span class="icon">${ICONS.idade}</span></div>
+        <div class="field-inputs">
+          <label for="idade">Idade</label>
+          <div class="field-row">
+            <input type="number" id="idade" inputmode="decimal" min="0" step="${idadeUnidade === 'meses' ? '1' : '0.1'}" placeholder="0" value="${idadeAtual || ''}" aria-label="Idade">
+            <div class="unidade-toggle">
+              <button type="button" id="btn-meses" class="${idadeUnidade === 'meses' ? 'active' : ''}">Meses</button>
+              <button type="button" id="btn-anos" class="${idadeUnidade === 'anos' ? 'active' : ''}">Anos</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+}
+function htmlEntrada(f){
+  const c = cfgEntrada(f), modo = modoEfetivo(f), vis = camposVisiveis(f);
+  const idadeMin = f.idadeMinimaMeses > 0 ? formatarIdadeMinima(f.idadeMinimaMeses) : null;
+  let topo = '', notas = [];
+  if(modo === 'unico'){
+    notas.push(`Mesma posologia para crianças e adultos${idadeMin ? ` (uso a partir de ${idadeMin})` : ''}.` +
+      (c.unico === 'peso' ? ' Informe o peso.' : c.unico === 'idade' ? ' Informe a idade.' : ''));
+  } else {
+    const podeAd = c.so !== 'pediatrico', podePed = c.so !== 'adulto';
+    topo = `<div class="modo-paciente" role="radiogroup" aria-label="Tipo de paciente">
+      ${podeAd ? `<button type="button" role="radio" data-modo="adulto" class="${modo === 'adulto' ? 'active' : ''}" aria-checked="${modo === 'adulto'}"><span class="icon">${ICONS.adulto}</span><span><b>Adulto</b><small>${c.adulto.rotulo}</small></span></button>` : ''}
+      ${podePed ? `<button type="button" role="radio" data-modo="pediatrico" class="${modo === 'pediatrico' ? 'active' : ''}" aria-checked="${modo === 'pediatrico'}"><span class="icon">${ICONS.bebe}</span><span><b>Pediátrico</b><small>${rotuloPediatrico(c)}</small></span></button>` : ''}
+    </div>`;
+    if(c.so === 'adulto') notas.push(`Uso somente ${c.adulto.rotulo}, conforme bula.`);
+    if(c.so === 'pediatrico') notas.push('Esquema de uso pediátrico, sem posologia de adulto neste cadastro.');
+    if(modo === 'adulto'){
+      if(!c.adultoPeso) notas.push('Dose fixa de adulto: não precisa informar peso nem idade.');
+      else notas.push('O peso só é necessário para as apresentações calculadas por kg.');
+    } else {
+      const ent = entradaPedEfetiva(f);
+      if(c.ped.length > 1){
+        const nomes = { peso:'Peso', idade:'Idade', ambos:'Idade + peso' };
+        topo += `<div class="entrada-ped" role="radiogroup" aria-label="Calcular por">
+          <span>Calcular por</span>
+          <div class="unidade-toggle">${c.ped.map(k => `<button type="button" role="radio" data-ent="${k}" class="${k === ent ? 'active' : ''}" aria-checked="${k === ent}">${nomes[k]}</button>`).join('')}</div>
+        </div>`;
+      }
+      if(ent === 'peso' && idadeMin) notas.push(`Confirme a idade: uso a partir de ${idadeMin}, conforme bula.`);
+    }
+  }
+  const campos = (vis.peso ? _campoPeso(modo === 'adulto' && c.adultoPeso === 'opcional' ? 'Peso (opcional)' : 'Peso') : '') + (vis.idade ? _campoIdade() : '');
+  return `<div class="entrada-box">
+      ${topo}
+      ${campos ? `<div class="peso-bar">${campos}</div>` : ''}
+      ${notas.length ? `<div class="entrada-nota">${notas.map(n => `<span>${n}</span>`).join('')}</div>` : ''}
+    </div>`;
+}
+function ligarEntrada(f){
+  const campoPeso = document.getElementById('peso');
+  if(campoPeso) campoPeso.addEventListener('input', e => { pesoAtual = parseFloat(e.target.value) || 0; calcularEExibir(); });
+  const campoIdade = document.getElementById('idade');
+  if(campoIdade){
+    campoIdade.addEventListener('input', e => { idadeAtual = parseFloat(e.target.value) || 0; calcularEExibir(); });
+    document.getElementById('btn-meses').addEventListener('click', () => trocarUnidadeIdade('meses'));
+    document.getElementById('btn-anos').addEventListener('click', () => trocarUnidadeIdade('anos'));
+  }
+  document.querySelectorAll('.modo-paciente [data-modo]').forEach(b => b.addEventListener('click', () => {
+    modoPaciente = b.dataset.modo;
+    try{ localStorage.setItem('fdc_modo_paciente', modoPaciente); }catch(e){}
+    renderConteudo();
+    const alvo = document.querySelector('#conteudo input'); if(alvo && !alvo.value) alvo.focus({preventScroll:true});
+  }));
+  document.querySelectorAll('.entrada-ped [data-ent]').forEach(b => b.addEventListener('click', () => {
+    entradaPed = b.dataset.ent;
+    try{ localStorage.setItem('fdc_entrada_ped', entradaPed); }catch(e){}
+    renderConteudo();
+    const alvo = document.querySelector('#conteudo input'); if(alvo && !alvo.value) alvo.focus({preventScroll:true});
+  }));
+}
+// Sem idade informada (cálculo pediátrico só por peso): escolhe a faixa etária da
+// apresentação quando só uma faixa se aplica a toda a faixa pediátrica do fármaco.
+function faixaSemIdade(f, form, ctx){
+  if(ctx.modo !== 'pediatrico' && !(ctx.modo === 'unico')) return null;
+  const c = cfgEntrada(f);
+  const ini = f.idadeMinimaMeses || 0;
+  const fimPed = (c.adulto.meses || 216) - 1;
+  let prev = -1; const cand = [];
+  form.faixasTexto.forEach(t => {
+    const lo = prev + 1, hi = t.idadeMaxMeses; prev = hi;
+    if(hi >= ini && lo <= fimPed) cand.push(t);
+  });
+  const uteis = cand.filter(t => !t.alerta);
+  if(!uteis.length && cand.length) return cand[cand.length - 1];
+  if(uteis.length === 1) return uteis[0];
+  return null;
+}
+function dicaPlaceholder(f, ctx, precisa){
+  const c = cfgEntrada(f);
+  if(precisa === 'peso'){
+    if(ctx.vis.peso) return { txt:'informe o peso' };
+    if(ctx.modo === 'pediatrico' && (c.ped.includes('peso') || c.ped.includes('ambos')))
+      return { dica:`Esta apresentação é calculada por peso: toque em “${c.ped.includes('peso') ? 'Peso' : 'Idade + peso'}” acima.` };
+    if(ctx.modo === 'adulto') return { dica:'Sem dose fixa de adulto cadastrada para esta apresentação (cálculo por peso, de uso pediátrico). Consulte a bula.' };
+    return { dica:'Esta apresentação é calculada por peso. Consulte a bula.' };
+  }
+  if(ctx.vis.idade) return { txt:'informe a idade' };
+  if(ctx.modo === 'pediatrico' && c.ped.includes('idade'))
+    return { dica:'Esta apresentação tem dose definida por faixa etária: toque em “Idade” acima.' };
+  if(ctx.modo === 'pediatrico' && c.ped.includes('ambos'))
+    return { dica:'Esta apresentação depende da idade: toque em “Idade + peso” acima.' };
+  return { dica:'Dose definida por faixa etária: consulte a bula.' };
 }
 
 function trocarUnidadeIdade(novaUnidade){
@@ -2753,10 +3012,43 @@ function atualizarBannerPaciente(faixaClinica, idade, unidade){
   }
 }
 
+function atualizarBannerModo(f, ctx, usarRegimeAdulto, transicaoPorPeso){
+  const banner = document.getElementById('tipo-paciente-banner');
+  if(!banner) return;
+  const iconEl = document.getElementById('tipo-paciente-icon');
+  const labelEl = document.getElementById('tipo-paciente-label');
+  const subEl = document.getElementById('tipo-paciente-sub');
+  const c = cfgEntrada(f);
+  banner.classList.remove('tp-adulto', 'tp-pediatrico', 'tp-transicao');
+  if(ctx.modo === 'unico'){ banner.hidden = true; document.body.classList.remove('modo-pediatrico'); return; }
+  const temDado = ctx.modo === 'adulto' || ctx.peso > 0 || ctx.idadeInformada;
+  if(!temDado){ banner.hidden = true; document.body.classList.toggle('modo-pediatrico', ctx.modo === 'pediatrico'); return; }
+  banner.hidden = false;
+  const idTxt = ctx.idadeInformada && ctx.modo !== 'adulto' ? `${_decBR(String(idadeAtual))} ${idadeUnidade === 'meses' ? (idadeAtual === 1 ? 'mês' : 'meses') : (idadeAtual === 1 ? 'ano' : 'anos')}` : '';
+  const dados = [ctx.peso > 0 ? `${_decBR(String(ctx.peso))} kg` : '', idTxt].filter(Boolean).join(' · ');
+  if(usarRegimeAdulto){
+    banner.classList.add('tp-adulto');
+    iconEl.innerHTML = ICONS.adulto;
+    labelEl.textContent = 'POSOLOGIA DE ADULTO';
+    if(ctx.modo === 'adulto') subEl.textContent = `Conforme bula: ${c.adulto.rotulo}`;
+    else if(transicaoPorPeso) subEl.textContent = `${dados}: peso ≥ ${f.pesoCorteAdultoKg} kg, usar a dose de adulto`;
+    else subEl.textContent = `${dados}: ${c.adulto.rotulo}, usar a dose de adulto`;
+    document.body.classList.remove('modo-pediatrico');
+  } else {
+    banner.classList.add('tp-pediatrico');
+    iconEl.innerHTML = ICONS.bebe;
+    labelEl.textContent = 'PACIENTE PEDIÁTRICO';
+    subEl.textContent = ctx.peso > 0 && !ctx.idadeInformada ? `Cálculo por peso: ${dados}` : ctx.idadeInformada && ctx.peso <= 0 ? `Cálculo por idade: ${dados}` : dados;
+    document.body.classList.add('modo-pediatrico');
+  }
+}
+
 function calcularEExibir(){
   const f = farmacoAtual;
-  const peso = pesoAtual;
-  const idadeMeses = idadeUnidade === 'meses' ? idadeAtual : idadeAtual * 12;
+  const ctx = contextoCalculo(f);
+  const cfgE = cfgEntrada(f);
+  const peso = ctx.peso;
+  const idadeMeses = ctx.idadeMeses;
   const idadeAnos = idadeMeses / 12;
   const formDiv = document.getElementById('formulacoes');
   const obsDiv = document.getElementById('observacoes-container');
@@ -2766,7 +3058,7 @@ function calcularEExibir(){
   // ----- classificação do paciente por idade (Adulto / Pediátrico / faixa de transição 12-18) -----
   // Corte padrão de 12 anos incompletos, ajustável por fármaco via idadeLimitePediatricaAnos
   // (ex.: mantido em 18 para fármacos de baixo índice terapêutico, quando aplicável).
-  const idadeInformada = idadeAtual > 0;
+  const idadeInformada = ctx.idadeInformada;
   const limitePed = f.idadeLimitePediatricaAnos || 12;
   let faixaClinica = null; // 'pediatrico' | 'transicao' | 'adulto'
   if(idadeInformada){
@@ -2786,16 +3078,18 @@ function calcularEExibir(){
   // transição por peso entre 12 e 18 anos. idadeRegimeAdultoMeses permite esse
   // corte por fármaco, independente de idadeLimitePediatricaAnos (que só afeta a
   // classificação exibida no banner, não o regime de cálculo).
-  if(!usarRegimeAdulto && f.idadeRegimeAdultoMeses != null && idadeInformada && idadeMeses >= f.idadeRegimeAdultoMeses){
+  const _limRegAd = f.idadeRegimeAdultoMeses != null ? f.idadeRegimeAdultoMeses : (f.entrada && f.entrada.adulto && f.entrada.adulto.meses);
+  if(ctx.modo === 'adulto') usarRegimeAdulto = true;
+  if(!usarRegimeAdulto && _limRegAd != null && idadeInformada && idadeMeses >= _limRegAd){
     usarRegimeAdulto = true;
   }
-  atualizarBannerPaciente(faixaClinica, idadeAtual, idadeUnidade);
+  atualizarBannerModo(f, ctx, usarRegimeAdulto, transicaoPorPeso);
 
   // ----- calcular dose base (mg por administração) -----
   let dose = null; // {min, max} em mg por administração
   let infoMgKg = null; // para observação dinâmica
   let regimeUsado = null; // 'adulto' | 'pediatrico' | 'transicao'
-  const db = f.doseBase;
+  const db = (ctx.ent === 'idade' && f.doseBaseIdade) ? f.doseBaseIdade : f.doseBase;
   const da = f.doseAdulto;
 
   // ----- "Regra de ouro": trava de segurança final (dose calculada por peso nunca
@@ -2827,8 +3121,8 @@ function calcularEExibir(){
       'Dose fixa de adulto (posologia não calculada por peso)',
       `→ ${doseMin === doseMax ? formatarMg(doseMax) : formatarMg(doseMin)+'–'+formatarMg(doseMax)} por administração${da.doseMaximaDiaMg ? ' (máx. ' + formatarMg(da.doseMaximaDiaMg) + '/dia)' : ''}`
     )];
-  } else if(peso > 0){
-    if(usarRegimeAdulto && da && da.modo === 'mgkg'){
+  } else if(peso > 0 || (db.tipo === 'faixa_fixa' && db.faixasPorIdade && idadeInformada)){
+    if(peso > 0 && usarRegimeAdulto && da && da.modo === 'mgkg'){
       regimeUsado = 'adulto';
       let doseMin = da.doseMgKg.min * peso;
       let doseMax = da.doseMgKg.max * peso;
@@ -2848,9 +3142,14 @@ function calcularEExibir(){
       let diaMin = db.doseMgKg.min * peso;
       let diaMax = db.doseMgKg.max * peso;
       let capApplied = false;
-      if(db.doseMaximaDiaMg){
-        if(diaMin > db.doseMaximaDiaMg){ diaMin = db.doseMaximaDiaMg; capApplied = true; }
-        if(diaMax > db.doseMaximaDiaMg){ diaMax = db.doseMaximaDiaMg; capApplied = true; }
+      let tetoDia = db.doseMaximaDiaMg;
+      if(Array.isArray(db.tetoDiaPorIdade) && typeof idadeMeses === 'number' && !usarRegimeAdulto){
+        const tTeto = db.tetoDiaPorIdade.find(t => idadeMeses <= t.idadeMaxMeses);
+        if(tTeto && (!tetoDia || tTeto.doseMaximaDiaMg < tetoDia)) tetoDia = tTeto.doseMaximaDiaMg;
+      }
+      if(tetoDia){
+        if(diaMin > tetoDia){ diaMin = tetoDia; capApplied = true; }
+        if(diaMax > tetoDia){ diaMax = tetoDia; capApplied = true; }
       }
       const frac = db.fracionamento || 1;
       dose = { min: diaMin/frac, max: diaMax/frac, capApplied };
@@ -2890,7 +3189,7 @@ function calcularEExibir(){
       } else {
         faixa = db.faixas.find(fx => peso <= fx.pesoMaxKg) || db.faixas[db.faixas.length-1];
       }
-      if(faixa.mgPorKg){
+      if(faixa.mgPorKg && peso > 0){
         const frac = faixa.fracionamento || 1;
         const diaMg = faixa.mgPorKg * peso;
         dose = { min: diaMg/frac, max: diaMg/frac, capApplied:false };
@@ -2922,13 +3221,13 @@ function calcularEExibir(){
 
   // ----- idade mínima: aviso -----
   let avisoIdade = null;
-  if(f.idadeMinimaMeses && idadeAtual > 0 && idadeMeses < f.idadeMinimaMeses){
+  if(f.idadeMinimaMeses && idadeInformada && idadeMeses < f.idadeMinimaMeses){
     avisoIdade = `Idade informada abaixo da idade mínima orientada (${formatarIdadeMinima(f.idadeMinimaMeses)}). Reavaliar indicação.`;
   }
   // Quando o fármaco trava o cálculo abaixo da idade mínima (bloquearAbaixoIdadeMinima),
   // nenhuma dose é de fato calculada — usado abaixo para não exibir uma observação de
   // "dose calculada" (mg/kg) contraditória junto do alerta de bloqueio nos cards.
-  const idadeBloqueada = !!(f.bloquearAbaixoIdadeMinima && f.idadeMinimaMeses && idadeAtual > 0 && idadeMeses < f.idadeMinimaMeses);
+  const idadeBloqueada = !!(f.bloquearAbaixoIdadeMinima && f.idadeMinimaMeses && idadeInformada && idadeMeses < f.idadeMinimaMeses);
 
   // ----- render formulações -----
   // Em regime de adulto, oculta apresentações em "gotas" quando o fármaco também tem
@@ -2954,20 +3253,25 @@ function calcularEExibir(){
     let formulaCompleta = null;
     let textoAlerta = null;
 
-    if(f.bloquearAbaixoIdadeMinima && f.idadeMinimaMeses && idadeAtual > 0 && idadeMeses < f.idadeMinimaMeses){
+    if(f.bloquearAbaixoIdadeMinima && f.idadeMinimaMeses && idadeInformada && idadeMeses < f.idadeMinimaMeses){
       textoAlerta = f.textoAlertaIdadeMinima || `Não há posologia estabelecida em bula para menores de ${formatarIdadeMinima(f.idadeMinimaMeses)}. Reavaliar indicação clínica.`;
+    } else if(ctx.modo === 'adulto' && form.textoAdulto){
+      valorTexto = form.textoAdulto;
     } else if(form.faixasTextoPeso){
-      if(peso <= 0){
+      if(peso <= 0 && ctx.modo === 'adulto'){
+        valorTexto = form.faixasTextoPeso[form.faixasTextoPeso.length-1].texto;
+      } else if(peso <= 0){
         valorTexto = 'informe o peso';
       } else {
         const tier = form.faixasTextoPeso.find(t => peso <= t.pesoMaxKg) || form.faixasTextoPeso[form.faixasTextoPeso.length-1];
-        valorTexto = tier.texto;
+        if(tier.alerta) textoAlerta = tier.texto; else valorTexto = tier.texto;
       }
     } else if(form.faixasTexto){
-      if(idadeAtual <= 0){
+      const tierForcado = !idadeInformada ? faixaSemIdade(f, form, ctx) : null;
+      if(!idadeInformada && !tierForcado){
         valorTexto = 'informe a idade';
       } else {
-        const tier = form.faixasTexto.find(t => idadeMeses <= t.idadeMaxMeses) || form.faixasTexto[form.faixasTexto.length-1];
+        const tier = tierForcado || form.faixasTexto.find(t => idadeMeses <= t.idadeMaxMeses) || form.faixasTexto[form.faixasTexto.length-1];
         if(tier.alerta){
           textoAlerta = tier.texto;
         } else if(tier.mgPorKg){
@@ -3159,6 +3463,12 @@ function calcularEExibir(){
     }
     (form.restricoes||[]).forEach(r => subItens.push({tipo:'restricao', texto:r}));
 
+    if(!textoAlerta && (valorTexto === 'informe o peso' || valorTexto === '00' || valorTexto === '-' || valorTexto === 'informe a idade')){
+      const precisa = valorTexto === 'informe a idade' ? 'idade' : 'peso';
+      const dp = dicaPlaceholder(f, ctx, precisa);
+      if(dp.dica){ textoAlerta = dp.dica; card.classList.add('formulacao-dica'); }
+      else valorTexto = dp.txt;
+    }
     const icone = ICONS[form.tipo] || ICONS.comprimido;
     const temValorCalculado = !textoAlerta && valorTexto && !['informe o peso', 'informe a idade', '00'].includes(valorTexto);
     const prefixoInstrucao = temValorCalculado ? '<span class="instrucao-verbo">Administrar</span> ' : '';
@@ -3192,12 +3502,12 @@ function calcularEExibir(){
       </details>` : ''}
     `;
     if(temValorCalculado){
-      const textoCopia = `${f.nome} — ${form.rotulo}: ${_decBR(textoPlano(valorTexto))}${form.viaTexto ? ' ' + textoPlano(form.viaTexto) : ''} (peso ${peso} kg${idadeAtual > 0 ? ', idade ' + idadeAtual + ' ' + idadeUnidade : ''})`;
+      const textoCopia = `${f.nome} — ${form.rotulo}: ${_decBR(textoPlano(valorTexto))}${form.viaTexto ? ' ' + textoPlano(form.viaTexto) : ''} (${ctx.modo === 'adulto' ? 'adulto' : [peso > 0 ? 'peso ' + peso + ' kg' : '', ctx.idadeInformada ? 'idade ' + idadeAtual + ' ' + idadeUnidade : ''].filter(Boolean).join(', ') || 'dose fixa'})`;
       card.querySelector('.btn-copiar-dose').addEventListener('click', (e) => copiarTexto(textoCopia, e.currentTarget));
       card.querySelector('.btn-etiqueta').addEventListener('click', () => abrirEtiqueta({ f, form, valorTexto }));
       card.querySelector('.btn-plano').addEventListener('click', (e) => window.FDPlano && FDPlano.adicionar({
         id: f.id, nome: f.nome, rotulo: form.rotulo, dose: _decBR(textoPlano(valorTexto)),
-        via: textoPlano(form.viaTexto || ''), peso, idade: idadeAtual, unidade: idadeUnidade
+        via: textoPlano(form.viaTexto || ''), peso, idade: ctx.idadeInformada && ctx.modo !== 'adulto' ? idadeAtual : 0, unidade: idadeUnidade
       }, e.currentTarget));
     }
     formDiv.appendChild(card);
@@ -3212,7 +3522,7 @@ function calcularEExibir(){
 
   if(dose && infoMgKg && peso > 0 && !idadeBloqueada){
     const mediaDose = (dose.min + dose.max) / 2;
-    const mgkgCalc = arred(mediaDose / peso);
+    const mgkgCalc = _decBR(String(arred(mediaDose * (infoMgKg.unidade === 'dia' ? (db.fracionamento || 1) : 1) / peso)));
     const unidadeTxt = infoMgKg.unidade === 'dia' ? 'mg/kg/dia' : 'mg/kg/dose';
     const recTxt = infoMgKg.min === infoMgKg.max ? `${infoMgKg.min} ${unidadeTxt}` : `${infoMgKg.min}-${infoMgKg.max} ${unidadeTxt}`;
     obsItens.push(`Dose calculada equivalente a aproximadamente ${mgkgCalc} ${unidadeTxt} (recomendação de referência: ${recTxt}).`);
@@ -3232,7 +3542,7 @@ function calcularEExibir(){
     obsItens.push('Dose específica de adulto ainda não cadastrada para este fármaco: valor extrapolado pelo cálculo por peso, com a trava de segurança de adulto ativa.');
   }
   if(avisoIdade){ obsItens.push(avisoIdade); }
-  if(f.idadeMinimaMeses > 0){
+  if(f.idadeMinimaMeses > 0 && ctx.modo !== 'adulto'){
     obsItens.push(`Não recomendado / contraindicado o uso para menores de ${formatarIdadeMinima(f.idadeMinimaMeses)}.`);
   }
   if(db.doseMaximaDiaMg && !usarRegimeAdulto){
@@ -3244,11 +3554,15 @@ function calcularEExibir(){
 
   if(obsItens.length){
     obsDiv.innerHTML = `
-      <div class="observacoes">
-        <h3><span class="icon">${ICONS.bolinhaObs}</span> Observações</h3>
+      <details class="observacoes"${obsAbertaMobile ? ' open' : ''}>
+        <summary><h3><span class="icon">${ICONS.bolinhaObs}</span> Observações <span class="obs-qtd">${obsItens.length}</span><span class="icon obs-chevron">${ICONS.chevron}</span></h3></summary>
+        <div class="obs-corpo">
         ${obsItens.map(o => `<div class="obs-item"><span class="icon">${ICONS.observacao}</span><span>${o}</span></div>`).join('')}
-      </div>
+        </div>
+      </details>
     `;
+    const _det = obsDiv.querySelector('details');
+    _det.addEventListener('toggle', () => { obsAbertaMobile = _det.open; });
   }
 }
 
@@ -3610,16 +3924,22 @@ function formatarIdadeMinima(meses){
     const hero = document.createElement('div');
     hero.className = 'fdc-hero';
     hero.innerHTML = `
+      <button type="button" class="fdc-busca" aria-label="Buscar medicamento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Buscar medicamento ou nome comercial</span></button>
       <div class="fdc-passos">
-        <div class="fdc-passo"><b>1</b><span><strong>Busque o fármaco</strong>Por substância, nome comercial ou categoria.</span></div>
-        <div class="fdc-passo"><b>2</b><span><strong>Informe peso e idade</strong>A dose sai em gotas, mL ou comprimidos, com a memória de cálculo.</span></div>
-        <div class="fdc-passo"><b>3</b><span><strong>Oriente o paciente</strong>Copie, gere a etiqueta ou junte tudo no <em>Plano do paciente</em>.</span></div>
+        <div class="fdc-passo"><b>1</b><span><strong>Busque o fármaco</strong><small>Por substância, nome comercial ou categoria.</small></span></div>
+        <div class="fdc-passo"><b>2</b><span><strong>Informe peso e idade</strong><small>A dose sai em gotas, mL ou comprimidos, com a memória de cálculo.</small></span></div>
+        <div class="fdc-passo"><b>3</b><span><strong>Oriente o paciente</strong><small>Copie, gere a etiqueta ou junte tudo no <em>Plano do paciente</em>.</small></span></div>
       </div>
-      ${recentes.length ? `<div class="fdc-bloco"><h4>Vistos recentemente</h4><div class="fdc-chips">${recentes.map(f => `<button type="button" class="fdc-chip" data-id="${esc(f.id)}">${esc(f.nome)}</button>`).join('')}</div></div>` : ''}
-      <div class="fdc-bloco"><h4>Categorias</h4><div class="fdc-chips">${cats.map(x => `<button type="button" class="fdc-chip" data-cat="${esc(x.c)}" style="--c:${(typeof accentDaCategoria === 'function' ? accentDaCategoria(x.c).cor : '')}"><span class="dot"></span>${esc(x.c)}<i>${x.n}</i></button>`).join('')}</div></div>
+      ${recentes.length ? `<div class="fdc-bloco"><h4>Vistos recentemente</h4><div class="fdc-chips fdc-chips--scroll">${recentes.map(f => `<button type="button" class="fdc-chip" data-id="${esc(f.id)}">${esc(f.nome)}</button>`).join('')}</div></div>` : ''}
+      <div class="fdc-bloco"><h4>Categorias</h4><div class="fdc-chips fdc-chips--grid">${cats.map(x => `<button type="button" class="fdc-chip" data-cat="${esc(x.c)}" style="--c:${(typeof accentDaCategoria === 'function' ? accentDaCategoria(x.c).cor : '')}"><span class="dot"></span>${esc(x.c)}<i>${x.n}</i></button>`).join('')}</div></div>
       <div class="fdc-dica">Dica: pressione <kbd>/</kbd> ou <kbd>Ctrl</kbd>+<kbd>K</kbd> para buscar de qualquer lugar.</div>`;
     box.after(hero);
     hero.addEventListener('click', e => {
+      if(e.target.closest('.fdc-busca')){
+        if(window.innerWidth <= 900 && typeof abrirBuscaMobile === 'function') abrirBuscaMobile();
+        const bb = document.getElementById('busca'); if(bb){ bb.focus(); }
+        return;
+      }
       const b = e.target.closest('.fdc-chip'); if(!b) return;
       if(b.dataset.id){ selecionarFarmaco(b.dataset.id); return; }
       const busca = document.getElementById('busca');

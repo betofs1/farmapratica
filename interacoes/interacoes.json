@@ -8100,5 +8100,67 @@
     "acaoBalcao": "Não dispensar a associação sem contato com o prescritor.",
     "fonte": "Bula do fabricante (Anvisa/FDA); Micromedex",
     "id": "INT532"
+  },
+  {
+    "id": "INT533",
+    "medicamentoA": "bupropiona",
+    "medicamentoB": "indutor_enzimatico",
+    "gravidade": "moderada",
+    "tipo": "farmacocinetica",
+    "subtipo": null,
+    "efeitoClinico": [
+      "reducao_eficacia"
+    ],
+    "mecanismo": "Carbamazepina, fenitoína, fenobarbital (e também ritonavir e efavirenz) induzem o metabolismo da bupropiona, reduzindo suas concentrações plasmáticas.",
+    "conduta": "Monitorar a resposta antidepressiva; pode ser necessário ajustar a dose de bupropiona, sem ultrapassar a dose máxima.",
+    "acaoBalcao": "Perguntar sobre uso de anticonvulsivantes ou antirretrovirais e orientar o paciente a relatar ao médico perda de efeito.",
+    "fonte": "Bulas Bup XL e Bup 12 horas (cloridrato de bupropiona), Eurofarma, 2026; Stockley's Drug Interactions"
+  },
+  {
+    "id": "INT534",
+    "medicamentoA": "bupropiona",
+    "medicamentoB": "clopidogrel",
+    "gravidade": "moderada",
+    "tipo": "farmacocinetica",
+    "subtipo": null,
+    "efeitoClinico": [
+      "toxicidade",
+      "convulsao"
+    ],
+    "mecanismo": "Clopidogrel e ticlopidina inibem a CYP2B6, aumentando a exposição à bupropiona e reduzindo a de seu metabólito hidroxibupropiona.",
+    "conduta": "Considerar ajuste de dose da bupropiona e monitorar efeitos adversos (insônia, agitação, risco convulsivo).",
+    "acaoBalcao": "Sinalizar a associação ao prescritor quando a bupropiona for iniciada em paciente em uso de clopidogrel.",
+    "fonte": "Bulas Bup XL e Bup 12 horas (cloridrato de bupropiona), Eurofarma, 2026; Stockley's Drug Interactions"
+  },
+  {
+    "id": "INT535",
+    "medicamentoA": "bupropiona",
+    "medicamentoB": "digoxina",
+    "gravidade": "leve",
+    "tipo": "farmacocinetica",
+    "subtipo": null,
+    "efeitoClinico": [
+      "reducao_eficacia"
+    ],
+    "mecanismo": "A coadministração com bupropiona pode diminuir os níveis de digoxina (bula).",
+    "conduta": "Monitorar a resposta clínica e, se indicado, os níveis séricos de digoxina ao iniciar ou suspender a bupropiona.",
+    "acaoBalcao": "Orientar o paciente a manter o acompanhamento cardiológico e relatar palpitações ou piora dos sintomas.",
+    "fonte": "Bulas Bup XL e Bup 12 horas (cloridrato de bupropiona), Eurofarma, 2026; Stockley's Drug Interactions"
+  },
+  {
+    "id": "INT536",
+    "medicamentoA": "bupropiona",
+    "medicamentoB": "dopaminergico_parkinson",
+    "gravidade": "moderada",
+    "tipo": "farmacodinamica",
+    "subtipo": null,
+    "efeitoClinico": [
+      "toxicidade",
+      "efeito_aditivo"
+    ],
+    "mecanismo": "Associação com levodopa ou amantadina aumenta a incidência de efeitos adversos neuropsiquiátricos (agitação, inquietação, tremor, alucinações), pelo efeito dopaminérgico somado.",
+    "conduta": "Usar com cautela, com doses iniciais baixas e aumentos graduais da bupropiona.",
+    "acaoBalcao": "Orientar paciente e cuidador a observar agitação, confusão ou alucinações e comunicar ao médico.",
+    "fonte": "Bulas Bup XL e Bup 12 horas (cloridrato de bupropiona), Eurofarma, 2026; Stockley's Drug Interactions"
   }
 ]

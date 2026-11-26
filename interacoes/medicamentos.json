@@ -1571,7 +1571,21 @@
       "antidepressivo_serotoninergico"
     ],
     "aliases": [
-      "efexor"
+      "efexor",
+      "efexor xr",
+      "venlift"
+    ]
+  },
+  {
+    "id": "desvenlafaxina",
+    "nome": "Desvenlafaxina",
+    "classeTerapeutica": [
+      "irsn",
+      "antidepressivo_serotoninergico"
+    ],
+    "aliases": [
+      "pristiq",
+      "desve"
     ]
   },
   {
@@ -1616,9 +1630,11 @@
       "inibidor_cyp2d6_potente"
     ],
     "aliases": [
+      "bup",
+      "bup xl",
       "wellbutrin",
-      "zyban",
-      "bup"
+      "zetron",
+      "zyban"
     ]
   },
   {
@@ -3362,6 +3378,17 @@
     ],
     "aliases": [
       "actonel"
+    ]
+  },
+  {
+    "id": "buclizina",
+    "nome": "Buclizina",
+    "classeTerapeutica": [
+      "anti_histaminico_sedativo",
+      "anticolinergico"
+    ],
+    "aliases": [
+      "buclina"
     ]
   }
 ]

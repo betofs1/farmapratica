@@ -1126,8 +1126,8 @@
   },
   "desvenlafaxina": {
     "classe": "Antidepressivo IRSN (inibidor da recaptação de serotonina e noradrenalina)",
-    "indicacoes": "Depressão e transtornos de ansiedade; alguns também usados em dor neuropática e fibromialgia.",
-    "mecanismo": "Inibe a recaptação de serotonina e noradrenalina na fenda sináptica."
+    "indicacoes": "Transtorno depressivo maior em adultos. Comprimido de liberação prolongada 50 e 100 mg; dose usual de 50 mg/dia, máxima de 200 mg/dia; na insuficiência renal grave, 50 mg em dias alternados (bula).",
+    "mecanismo": "Metabólito ativo da venlafaxina (O-desmetilvenlafaxina); inibe a recaptação de serotonina e noradrenalina sem depender da CYP2D6 para ativação."
   },
   "duloxetina": {
     "classe": "Antidepressivo IRSN (inibidor da recaptação de serotonina e noradrenalina)",
@@ -1146,8 +1146,8 @@
   },
   "venlafaxina": {
     "classe": "Antidepressivo IRSN (inibidor da recaptação de serotonina e noradrenalina)",
-    "indicacoes": "Depressão e transtornos de ansiedade; alguns também usados em dor neuropática e fibromialgia.",
-    "mecanismo": "Inibe a recaptação de serotonina e noradrenalina na fenda sináptica."
+    "indicacoes": "Depressão (inclusive com ansiedade) e prevenção de recaída; transtorno de ansiedade generalizada, transtorno de ansiedade social e transtorno do pânico. Cápsula de liberação prolongada 37,5, 75 e 150 mg; dose máxima de 225 mg/dia. Contraindicada em menores de 18 anos e na amamentação (bula).",
+    "mecanismo": "Venlafaxina e seu metabólito ativo, a O-desmetilvenlafaxina, inibem a recaptação de serotonina e noradrenalina (e, fracamente, de dopamina)."
   },
   "fenelzina": {
     "classe": "Antidepressivo/antiparkinsoniano IMAO (inibidor da monoaminoxidase)",
@@ -1205,9 +1205,9 @@
     "mecanismo": "Mecanismos variados conforme o fármaco (ex.: bupropiona inibe a recaptação de dopamina/noradrenalina; mirtazapina antagoniza receptores alfa-2 e serotoninérgicos; trazodona antagoniza receptores de serotonina)."
   },
   "bupropiona": {
-    "classe": "Antidepressivo atípico",
-    "indicacoes": "Depressão; alguns também usados como auxiliares no manejo da insônia associada ou na cessação do tabagismo (bupropiona).",
-    "mecanismo": "Mecanismos variados conforme o fármaco (ex.: bupropiona inibe a recaptação de dopamina/noradrenalina; mirtazapina antagoniza receptores alfa-2 e serotoninérgicos; trazodona antagoniza receptores de serotonina)."
+    "classe": "Antidepressivo atípico (inibidor da recaptação de noradrenalina e dopamina)",
+    "indicacoes": "Transtorno depressivo maior (formas de 24 h, XL 150/300 mg, e de 12 h, 150 mg; máximo de 300 mg/dia) e auxílio na cessação do tabagismo. Contraindicada em epilepsia, bulimia/anorexia e retirada de álcool ou sedativos.",
+    "mecanismo": "Inibe a recaptação de noradrenalina e dopamina, com efeito mínimo sobre a serotonina."
   },
   "mirtazapina": {
     "classe": "Antidepressivo atípico",
@@ -1776,8 +1776,8 @@
   },
   "naltrexona": {
     "classe": "Antagonista opioide",
-    "indicacoes": "Reversão de intoxicação/overdose por opioides (naloxona); manutenção da abstinência (naltrexona); constipação induzida por opioides (metilnaltrexona).",
-    "mecanismo": "Bloqueia competitivamente os receptores opioides (principalmente μ), revertendo os efeitos de agonistas opioides."
+    "indicacoes": "Tratamento da dependência de álcool e prevenção de recaída na dependência de opioides após desintoxicação (50 mg/dia); em associação com bupropiona (Contrave), tratamento da obesidade.",
+    "mecanismo": "Bloqueia competitivamente os receptores opioides (principalmente μ), atenuando o reforço do álcool e o efeito euforizante de opioides."
   },
   "metilnaltrexona": {
     "classe": "Antagonista opioide",
