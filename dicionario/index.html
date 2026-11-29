@@ -557,82 +557,6 @@
   }
   @media (min-width:801px){ .btn-voltar-mobile, .bottom-nav{ display:none; } }
   @media (min-width:801px){ .ct-quiz-corner{ display:none; } }
-  @media (min-width:801px){ .cat-header-wrap{ display:flex; align-items:center; gap:8px; } .cat-header{ flex:1; min-width:0; } }
-
-  /* ---------- Sidebar retrátil por hover (desktop) — 04/11/2026 ----------
-     Estilo "página inicial": por padrão a sidebar fica recolhida como uma
-     faixa estreita de ícones (--sidebar-rail-w); ao passar o mouse (ou focar
-     via teclado, :focus-within) ela se expande por cima do conteúdo, sem
-     empurrar nem redimensionar o .main. */
-  @media (min-width:801px){
-    .sidebar{
-      position:absolute; top:0; left:0; height:100%; width:var(--sidebar-rail-w);
-      overflow:hidden; z-index:20;
-      transition: width .26s cubic-bezier(.22,.85,.32,1), box-shadow .26s ease;
-    }
-    .sidebar:hover, .sidebar:focus-within{
-      width:var(--sidebar-w);
-      box-shadow: 10px 0 40px rgba(0,0,0,.32);
-    }
-    .sidebar-list{ overflow-x:hidden; }
-    .main{ margin-left:var(--sidebar-rail-w); }
-
-    /* conteúdo que só aparece quando a sidebar está expandida */
-    /* recolhidos, .sidebar-header e .pinned-group não reservam altura (além de
-       opacity:0) — senão deixam um vão vazio acima dos ícones de categoria,
-       já que opacity sozinho mantém o espaço do layout */
-    .sidebar-header{
-      opacity:0; pointer-events:none; max-height:0; padding-top:0; padding-bottom:0; overflow:hidden;
-      transition: opacity .12s ease, max-height .22s ease, padding .22s ease;
-    }
-    .pinned-group{
-      opacity:0; pointer-events:none; max-height:0; margin-top:0; margin-bottom:0; overflow:hidden;
-      transition: opacity .12s ease, max-height .22s ease, margin .22s ease;
-    }
-    .sidebar:hover .sidebar-header, .sidebar:focus-within .sidebar-header{
-      opacity:1; pointer-events:auto; max-height:260px; padding-top:14px; padding-bottom:10px;
-      transition: opacity .18s ease .08s, max-height .24s ease, padding .24s ease;
-    }
-    .sidebar:hover .pinned-group, .sidebar:focus-within .pinned-group{
-      opacity:1; pointer-events:auto; max-height:400px; margin-top:6px; margin-bottom:14px;
-      transition: opacity .18s ease .08s, max-height .24s ease, margin .24s ease;
-    }
-
-    /* na faixa recolhida, cada categoria vira um "chip" circular só com o
-       ícone, centralizado; nome/contagem/seta/QUIZ somem (max-width:0, não
-       só opacity, pra não reservar espaço invisível e descentralizar o ícone) */
-    .cat-header{
-      width:44px; height:38px; margin:0 auto; padding:0; border-radius:50%;
-      justify-content:center; gap:0; border-left-width:0;
-      border:1px solid color-mix(in srgb, var(--cc, var(--red-bright)) 38%, var(--border));
-      transition: width .22s ease, height .22s ease, padding .22s ease, border-radius .22s ease;
-    }
-    .cat-header .cat-emoji{ font-size:1.1rem; }
-    .cat-header .cat-nome, .cat-header .cat-count, .cat-header .cat-chevron{
-      opacity:0; max-width:0; padding:0; margin:0; overflow:hidden; pointer-events:none;
-      transition: opacity .1s ease, max-width .18s ease;
-    }
-    .cat-quiz-btn{ opacity:0; pointer-events:none; transition:opacity .12s ease; }
-
-    .sidebar:hover .cat-header, .sidebar:focus-within .cat-header{
-      width:100%; height:auto; margin:0; padding:9px 60px 9px 11px; border-radius:9px;
-      justify-content:flex-start; gap:9px; border-left-width:3px; border-top:none; border-right:none; border-bottom:none;
-    }
-    .sidebar:hover .cat-header .cat-emoji, .sidebar:focus-within .cat-header .cat-emoji{ font-size:.95rem; }
-    .sidebar:hover .cat-header .cat-nome, .sidebar:focus-within .cat-header .cat-nome{
-      opacity:1; max-width:260px; transition: opacity .18s ease .1s, max-width .22s ease;
-    }
-    .sidebar:hover .cat-header .cat-count, .sidebar:focus-within .cat-header .cat-count{
-      opacity:1; max-width:70px; padding:2px 8px; transition: opacity .18s ease .1s, max-width .22s ease;
-    }
-    .sidebar:hover .cat-header .cat-chevron, .sidebar:focus-within .cat-header .cat-chevron{
-      opacity:.75; max-width:20px; transition: opacity .18s ease .1s, max-width .22s ease;
-    }
-    .sidebar:hover .cat-quiz-btn, .sidebar:focus-within .cat-quiz-btn{
-      opacity:1; pointer-events:auto; transition:opacity .18s ease .12s;
-    }
-  }
-
   /* ---------- Tiles de categoria "estilo jogo" + grade fixa até 6/linha (desktop) — 04/11/2026 ---------- */
   @media (min-width:801px){
     .section-title-wide{
@@ -767,6 +691,133 @@
   .topbar-app.fp-centro > .titulo-central + *{ margin-left:auto; }
   .topbar-app.fp-compacto > .titulo-central .titulo-descricao{ display:none !important; }
 </style>
+
+<style id="dic-menu-desafio">
+  /* 29/11/2026: menu lateral no mesmo modelo do Desafio Clínico.
+     Cada linha tem um chip de ícone fixo (38px) que nunca muda de forma ou de posição;
+     ao expandir/recolher só a largura da barra e a opacidade dos rótulos mudam. */
+  .nav-list{ display:flex; flex-direction:column; gap:4px; }
+  .nav-item{
+    display:flex; align-items:center; gap:12px; width:100%; padding:5px; border-radius:13px; border:none;
+    background:transparent; color:var(--text-gray); font-size:.85rem; font-weight:700; cursor:pointer; text-align:left;
+    font-family:'Inter',sans-serif; transition:background-color .18s ease, color .18s ease;
+  }
+  .nav-ico{
+    width:38px; height:38px; flex-shrink:0; border-radius:11px; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(145deg, var(--card-hover), var(--panel)); border:1px solid var(--border);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 1px 3px rgba(0,0,0,.18);
+    transition:transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .nav-ico svg{ width:18px; height:18px; color:var(--text-dim); transition:color .18s ease; }
+  .nav-item:hover{ background:var(--hover-tint); color:var(--text); }
+  .nav-item:hover .nav-ico{ transform:translateY(-1px); border-color:color-mix(in srgb, var(--red-bright) 40%, var(--border)); }
+  .nav-item:hover .nav-ico svg{ color:var(--red-bright); }
+  .nav-item.active{ background:color-mix(in srgb, var(--red) 14%, transparent); color:var(--text); }
+  .nav-item.active .nav-ico{ background:linear-gradient(160deg, var(--red), var(--red-dark)); border-color:transparent; box-shadow:0 4px 12px var(--red-glow), inset 0 1px 0 rgba(255,255,255,.22); }
+  .nav-item.active .nav-ico svg{ color:#fff; }
+  .nav-item .nav-label{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+  /* busca: o ícone vira um chip igual aos demais */
+  .search-box{ padding:4px 8px 4px 4px; border-radius:13px; gap:12px; }
+  .search-box .nav-ico svg{ width:17px; height:17px; }
+  .search-box:focus-within .nav-ico{ border-color:var(--red-bright); }
+  .search-box:focus-within .nav-ico svg{ color:var(--red-bright); }
+  .autocomplete-drop{ top:auto; }
+
+  .sidebar-subheading{ font-size:.7rem; font-weight:800; text-transform:uppercase; letter-spacing:.6px; color:var(--text-dim); padding:10px 8px 6px; }
+
+  .cat-header-wrap{ position:relative; margin:0 0 2px; }
+  .cat-header{
+    display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+    background:transparent; border:none; border-radius:13px; padding:5px 86px 5px 5px; margin:0; cursor:pointer;
+    font-size:.8rem; font-weight:600; text-transform:none; letter-spacing:0; color:var(--text-gray);
+    box-shadow:none; transition:background-color .18s ease, color .18s ease;
+  }
+  .cat-header:hover{ transform:none; background:color-mix(in srgb, var(--cc, var(--red-bright)) 10%, transparent); color:var(--text); }
+  .cat-header .cat-emoji{
+    width:38px; height:38px; flex-shrink:0; border-radius:11px; display:flex; align-items:center; justify-content:center;
+    font-size:1.1rem; line-height:1;
+    background:linear-gradient(145deg, color-mix(in srgb, var(--cc, var(--red-bright)) 24%, var(--panel)), color-mix(in srgb, var(--cc, var(--red-bright)) 8%, var(--panel)));
+    border:1px solid color-mix(in srgb, var(--cc, var(--red-bright)) 34%, transparent);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 1px 3px rgba(0,0,0,.18);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .cat-header:hover .cat-emoji{ transform:translateY(-1px) scale(1.04); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 4px 10px color-mix(in srgb, var(--cc, var(--red-bright)) 30%, transparent); }
+  .cat-header.aberto{ background:color-mix(in srgb, var(--cc, var(--red-bright)) 12%, transparent); color:var(--text); }
+  .cat-header .cat-nome{ color:inherit; }
+  .cat-quiz-btn{ right:8px; }
+  .cat-body{ padding:2px 0 8px 0; }
+  .term-item{ padding:7px 9px 7px 22px; gap:16px; }
+
+  .pinned-group{ margin:16px 0 6px; }
+
+  @media (min-width:801px){
+    .sidebar{
+      position:absolute; top:0; left:0; height:100%; width:var(--sidebar-rail-w);
+      overflow:hidden; z-index:20;
+      transition: width .3s cubic-bezier(.4,0,.2,1), box-shadow .3s ease;
+    }
+    .sidebar:hover, .sidebar:focus-within{
+      width:var(--sidebar-w);
+      box-shadow: 14px 0 42px rgba(0,0,0,.3);
+      transition-delay:.06s;
+    }
+    .main{ margin-left:var(--sidebar-rail-w); }
+    .sidebar-header{ padding:12px 10px 2px; width:var(--sidebar-w); gap:4px; }
+    .sidebar-list{ overflow-x:hidden; padding:2px 10px 20px; width:var(--sidebar-w); scrollbar-width:none; }
+    .sidebar-list::-webkit-scrollbar{ width:0; }
+    .sidebar:hover .sidebar-list{ scrollbar-width:thin; }
+    .sidebar:hover .sidebar-list::-webkit-scrollbar{ width:6px; }
+    .nav-list, .search-box{ width:calc(var(--sidebar-w) - 20px); }
+
+    /* rótulos aparecem com fade; os chips ficam parados */
+    .nav-item .nav-label,
+    .search-box input, .search-box .clear-btn,
+    .cat-header .cat-nome, .cat-header .cat-count, .cat-header .cat-chevron, .cat-quiz-btn,
+    .term-item .item-nome, .term-item .item-sigla,
+    .sidebar-subheading .sub-txt, .pinned-group{
+      opacity:0; transform:translateX(-8px);
+      transition: opacity .12s ease, transform .12s ease;
+    }
+    .cat-quiz-btn{ transform:translateY(-50%) translateX(-8px); pointer-events:none; }
+    .pinned-group{ pointer-events:none; }
+    .sidebar:hover .nav-item .nav-label, .sidebar:focus-within .nav-item .nav-label,
+    .sidebar:hover .search-box input, .sidebar:focus-within .search-box input,
+    .sidebar:hover .search-box .clear-btn, .sidebar:focus-within .search-box .clear-btn,
+    .sidebar:hover .cat-header .cat-nome, .sidebar:focus-within .cat-header .cat-nome,
+    .sidebar:hover .cat-header .cat-count, .sidebar:focus-within .cat-header .cat-count,
+    .sidebar:hover .term-item .item-nome, .sidebar:focus-within .term-item .item-nome,
+    .sidebar:hover .term-item .item-sigla, .sidebar:focus-within .term-item .item-sigla,
+    .sidebar:hover .sidebar-subheading .sub-txt, .sidebar:focus-within .sidebar-subheading .sub-txt,
+    .sidebar:hover .pinned-group, .sidebar:focus-within .pinned-group{
+      opacity:1; transform:none; pointer-events:auto;
+      transition: opacity .22s ease .14s, transform .22s ease .14s;
+    }
+    .sidebar:hover .cat-header .cat-chevron, .sidebar:focus-within .cat-header .cat-chevron{
+      opacity:.75; transform:none; transition: opacity .22s ease .14s, transform .22s ease .14s;
+    }
+    .sidebar:hover .cat-header.aberto .cat-chevron, .sidebar:focus-within .cat-header.aberto .cat-chevron{ transform:rotate(90deg); }
+    .sidebar:hover .cat-quiz-btn, .sidebar:focus-within .cat-quiz-btn{
+      opacity:1; transform:translateY(-50%); pointer-events:auto;
+      transition: opacity .22s ease .14s, transform .22s ease .14s;
+    }
+
+    /* recolhida: sem fundos esticados, só os chips */
+    .sidebar:not(:hover):not(:focus-within) .nav-item,
+    .sidebar:not(:hover):not(:focus-within) .cat-header,
+    .sidebar:not(:hover):not(:focus-within) .term-item{ background:transparent; }
+    .sidebar:not(:hover):not(:focus-within) .search-box{ background:transparent; border-color:transparent; box-shadow:none; }
+    .search-box{ transition:background-color .18s ease, border-color .18s ease, box-shadow .15s ease; }
+
+    /* título "Categorias": mesma altura nos dois estados; recolhida vira um divisor */
+    .sidebar-subheading{ position:relative; height:30px; padding:0 8px; margin:6px 0 4px; display:flex; align-items:center; }
+    .sidebar-subheading::before{
+      content:''; position:absolute; left:12px; top:50%; width:24px; height:2px; border-radius:2px;
+      background:var(--border); transition:opacity .14s ease;
+    }
+    .sidebar:hover .sidebar-subheading::before, .sidebar:focus-within .sidebar-subheading::before{ opacity:0; }
+  }
+</style>
 </head>
 <body>
 <script>try{ if(localStorage.getItem('farmapratica-theme')==='light'){ document.body.classList.add('light'); } }catch(e){}</script>
@@ -807,16 +858,16 @@
   <aside class="sidebar">
     <div class="sidebar-header">
       <button class="sidebar-close-mobile" onclick="fecharMenuMobile()">✕ Fechar</button>
+      <nav class="nav-list">
+        <button class="nav-item" data-view="inicio" onclick="setView('inicio')" title="Início"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span class="nav-label">Início</span></button>
+        <button class="nav-item" data-view="naoconfunda" onclick="setView('naoconfunda')" title="Não Confunda"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span class="nav-label">Não Confunda</span></button>
+      </nav>
       <div class="search-box">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
         <input id="global-search" autocomplete="off" placeholder="Buscar termo, sigla, sinônimo, classe, mecanismo..." oninput="onSearchInput(this.value)" onkeydown="onSearchKeydown(event)" onfocus="onSearchInput(this.value)">
         <button class="clear-btn" id="clear-search" onclick="clearSearch()">✕</button>
       </div>
       <div id="ac-drop-sidebar" class="autocomplete-drop"></div>
-      <div class="qtabs">
-        <button class="qtab active" data-view="inicio" onclick="setView('inicio')">Início</button>
-        <button class="qtab" data-view="naoconfunda" onclick="setView('naoconfunda')">Não Confunda</button>
-      </div>
     </div>
     <div class="sidebar-list" id="sidebar-list"></div>
   </aside>
@@ -1241,21 +1292,14 @@ function syncHomeSearch(v){
 /* ---------------- Render: Sidebar ---------------- */
 function renderSidebar(){
   const el = document.getElementById('sidebar-list');
-  document.querySelectorAll('.qtab').forEach(b=>b.classList.toggle('active', b.dataset.view===state.view));
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active', b.dataset.view===state.view));
   let html = '';
-  if(historico.length){
-    html += '<div class="pinned-group"><div class="pinned-head">'+icon('history')+' Consultados recentemente</div><div class="chip-mini-grid">';
-    historico.slice(0,MAX_HISTORICO).forEach(id=>{
-      const t = getTerm(id);
-      if(t) html += '<span class="chip-mini" onclick="abrirTermo(\''+id+'\')">'+esc(t.termo)+'</span>';
-    });
-    html += '</div></div>';
-  }
+  html += '<div class="sidebar-subheading"><span class="sub-txt">Categorias</span></div>';
   DATA.categorias.forEach(cat=>{
     const terms = termosDaCategoria(cat.id);
     const aberto = state.openCats.has(cat.id);
     html += '<div class="cat-header-wrap">';
-    html += '<button class="cat-header'+(aberto?' aberto':'')+'" '+ccStyle(cat.cor)+' onclick="toggleCat(\''+cat.id+'\')">' +
+    html += '<button class="cat-header'+(aberto?' aberto':'')+'" '+ccStyle(cat.cor)+' title="'+esc(cat.nome)+'" onclick="toggleCat(\''+cat.id+'\')">' +
       '<span class="cat-emoji">'+catEmoji(cat.id)+'</span>' +
       '<span class="cat-nome">'+esc(cat.nome)+'</span>' +
       '<span class="cat-count">'+terms.length+'</span>' +
@@ -1276,6 +1320,14 @@ function renderSidebar(){
     }
     html += '</div>';
   });
+  if(historico.length){
+    html += '<div class="pinned-group"><div class="pinned-head">'+icon('history')+' Consultados recentemente</div><div class="chip-mini-grid">';
+    historico.slice(0,MAX_HISTORICO).forEach(id=>{
+      const t = getTerm(id);
+      if(t) html += '<span class="chip-mini" onclick="abrirTermo(\''+id+'\')">'+esc(t.termo)+'</span>';
+    });
+    html += '</div></div>';
+  }
   el.innerHTML = html;
 }
 function toggleCat(id){

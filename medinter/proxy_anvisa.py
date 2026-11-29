@@ -341,6 +341,13 @@ def parsear_xls(xls_path):
         }), encoding="utf-8")
         print(f"  Cache salvo: {CACHE_JSON}")
         print(f"  Data CMED gravada: {data_publicacao}")
+        # 29/11/2026: atualiza códigos de barras (EAN) e a integração com Bulário/Controle Especial/Interações,
+        # e copia a base para a raiz do medinter (arquivo lido pelo site).
+        try:
+            import subprocess
+            subprocess.run([sys.executable, str(Path(__file__).with_name("gerar_integracao.py")), str(xls_path)], check=False)
+        except Exception as e:
+            print(f"  Aviso: gerar_integracao.py não executado: {e}")
         return True
 
     except Exception as e:

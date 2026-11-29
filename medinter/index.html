@@ -438,6 +438,106 @@
   .topbar-app.fp-centro > .titulo-central + *{ margin-left:auto; }
   .topbar-app.fp-compacto > .titulo-central .titulo-descricao{ display:none !important; }
 </style>
+
+<style id="medinter-20261129">
+  /* 29/11/2026: variáveis que eram usadas mas nunca declaradas */
+  :root{ --blue-dark:#93c5fd; --gray:var(--text-gray); --gray-light:var(--text-dim); --gray-mid:var(--text-dim); --green:#34d399; --red:#ec4052; }
+  body.light{ --blue-dark:#1e40af; --green:#047857; --red:#d4152a; }
+
+  /* listas de controle que não tinham cor */
+  .ctrl-C1,.ctrl-C5{background:rgba(148,163,184,.15);color:var(--text-gray);border:1px solid #94a3b8;}
+  .ctrl-C2,.ctrl-C3{background:rgba(236,72,153,.13);color:#f9a8d4;border:1px solid #ec4899;}
+  .ctrl-GLP1{background:rgba(16,185,129,.15);color:#34d399;border:1px solid #10b981;}
+  body.light .ctrl-C2,body.light .ctrl-C3{color:#be185d;}
+  body.light .ctrl-ATB,body.light .ctrl-GLP1{color:#047857;}
+  body.light .ctrl-A1{color:#b91c1c;} body.light .ctrl-A2{color:#c2410c;} body.light .ctrl-A3{color:#a16207;}
+  body.light .ctrl-B1{color:#1d4ed8;} body.light .ctrl-B2{color:#6d28d9;}
+  .card-resumida.ctrl-C2,.card-resumida.ctrl-C3{border-left-color:#ec4899!important;}
+
+  .fp-badge{display:inline-flex;align-items:center;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;margin-left:4px;vertical-align:middle;
+    background:rgba(234,179,8,.16);color:#facc15;border:1px solid #ca8a04;letter-spacing:.4px;}
+  body.light .fp-badge{color:#854d0e;background:#fef9c3;}
+  .fp-badge.fp-big{font-size:11px;padding:3px 9px;border-radius:20px;margin-left:0;}
+
+  .vd-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:3px;}
+  .vd{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px;border:1px solid;}
+  .vd-mip{background:rgba(16,185,129,.12);border-color:#10b981;color:#34d399;}
+  .vd-mix{background:rgba(234,179,8,.12);border-color:#ca8a04;color:#facc15;}
+  .vd-rx{background:rgba(148,163,184,.13);border-color:#94a3b8;color:var(--text-gray);}
+  .vd-ret{background:rgba(245,158,11,.13);border-color:#f59e0b;color:var(--amber);}
+  .vd-ctrl{background:rgba(239,68,68,.13);border-color:#ef4444;color:#f87171;}
+  body.light .vd-mip{color:#047857;} body.light .vd-mix{color:#854d0e;} body.light .vd-ret{color:#b45309;} body.light .vd-ctrl{color:#b91c1c;}
+  .vd-lista{font-size:12px;color:var(--text-gray);}
+  .vd-nota{font-size:11.5px;color:var(--amber);margin-top:4px;}
+  .int-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px;}
+  .int-links a{font-size:12px;font-weight:700;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--border);
+    padding:6px 12px;border-radius:9px;transition:border-color .15s,color .15s;}
+  .int-links a:hover{border-color:var(--accent);color:var(--accent-bright);}
+  .apres-pmc{float:right;font-weight:700;color:var(--green);margin-left:8px;white-space:nowrap;}
+
+  /* barra de status: compartilhar, imprimir */
+  .main-inner > *{flex-shrink:0;}
+  .status-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;flex-basis:100%;}
+  .act-btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12px;font-weight:700;color:var(--text);background:var(--panel);
+    border:1px solid var(--border);border-radius:9px;padding:6px 12px;cursor:pointer;transition:border-color .15s,color .15s;}
+  .act-btn:hover{border-color:var(--accent);color:var(--accent-bright);}
+  .act-btn svg{width:14px;height:14px;}
+  .corr-note{flex-basis:100%;color:var(--amber)!important;}
+
+  /* botão do leitor de código de barras */
+  #scanBtn{background:var(--panel);color:var(--text);border:1.5px solid var(--border);border-radius:var(--radius);padding:13px 16px;font-size:14px;font-weight:700;
+    cursor:pointer;display:flex;align-items:center;gap:7px;white-space:nowrap;font-family:inherit;transition:all .15s;}
+  #scanBtn:hover{border-color:var(--accent);color:var(--accent-bright);}
+  @media(min-width:769px){ #scanBtn span{display:none;} #scanBtn{padding:13px 14px;} }
+  @media(max-width:768px){ #scanBtn{padding:10px 16px;font-size:13px;justify-content:center;} }
+
+  /* alternativas terapêuticas */
+  .alt-box{margin-top:18px;background:var(--card);border:1px solid var(--border);border-left:4px solid #8b5cf6;border-radius:var(--radius);padding:0;}
+  .alt-box summary{cursor:pointer;padding:12px 16px;font-size:13px;font-weight:700;color:var(--text);list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .alt-box summary::-webkit-details-marker{display:none;}
+  .alt-box summary::before{content:'▸';color:#a78bfa;transition:transform .15s;}
+  .alt-box[open] summary::before{transform:rotate(90deg);}
+  .alt-box summary small{font-weight:600;color:var(--text-dim);}
+  .alt-body{padding:0 16px 14px;}
+  .alt-aviso{font-size:12px;line-height:1.5;color:var(--amber);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:8px;padding:8px 11px;margin-bottom:10px;}
+  .alt-chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .alt-chip{font:inherit;font-size:12.5px;font-weight:600;color:var(--text);background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:6px 12px;cursor:pointer;}
+  .alt-chip:hover{border-color:#8b5cf6;color:#c4b5fd;}
+  body.light .alt-chip:hover{color:#6d28d9;}
+  .alt-chip small{color:var(--text-dim);font-weight:500;margin-left:4px;}
+
+  /* janelas (leitor de código, favoritos) */
+  .mi-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:16px;}
+  .mi-modal.open{display:flex;}
+  .mi-dialog{background:var(--card);border:1px solid var(--border);border-radius:16px;width:100%;max-width:460px;max-height:90vh;overflow:auto;box-shadow:0 30px 60px rgba(0,0,0,.45);}
+  .mi-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border);font-weight:800;font-size:15px;}
+  .mi-x{background:none;border:none;color:var(--text-dim);font-size:22px;cursor:pointer;line-height:1;padding:0 4px;}
+  .mi-body{padding:14px 16px;}
+  .scan-video{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:4/3;}
+  .scan-video video{width:100%;height:100%;object-fit:cover;display:block;}
+  .scan-video .mira{position:absolute;left:10%;right:10%;top:38%;height:24%;border:2px solid rgba(255,59,80,.9);border-radius:10px;box-shadow:0 0 0 999px rgba(0,0,0,.25);}
+  .scan-msg{font-size:12.5px;color:var(--text-dim);margin:10px 0;line-height:1.5;}
+  .scan-manual{display:flex;gap:8px;}
+  .scan-manual input{flex:1;font:inherit;font-size:16px;background:var(--panel);color:var(--text);border:1.5px solid var(--border);border-radius:10px;padding:9px 11px;}
+  .scan-manual button,.fav-item{font:inherit;}
+  .scan-manual button{font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-dark));border:none;border-radius:10px;padding:9px 14px;cursor:pointer;}
+  .fav-item{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:9px 12px;margin-bottom:6px;cursor:pointer;color:var(--text);}
+  .fav-item:hover{border-color:var(--accent);}
+  .fav-item small{color:var(--text-dim);font-size:11.5px;}
+
+  /* impressão: só o orçamento */
+  #printArea{display:none;}
+  @media print{
+    body{display:block!important;background:#fff!important;color:#000!important;}
+    body > *:not(#printArea){display:none!important;}
+    #printArea{display:block!important;font-family:Inter,Arial,sans-serif;color:#000;font-size:11pt;}
+    #printArea h2{font-size:15pt;margin:0 0 2px;} #printArea .pa-sub{font-size:10pt;color:#333;margin-bottom:10px;}
+    #printArea table{width:100%;border-collapse:collapse;}
+    #printArea th,#printArea td{border-bottom:1px solid #bbb;padding:5px 6px;text-align:left;vertical-align:top;font-size:10pt;}
+    #printArea th{background:#eee;} #printArea td.v{text-align:right;white-space:nowrap;font-weight:700;}
+    #printArea .pa-nota{font-size:9pt;color:#333;margin-top:10px;}
+  }
+</style>
 </head>
 
 <body>
@@ -491,12 +591,16 @@
   </div>
 
   <div class="search-section">
-    <span class="search-label">Nome comercial, Princípio ativo ou MS</span>
+    <span class="search-label">Nome comercial, princípio ativo, registro MS ou código de barras</span>
     <div class="search-wrap">
       <div class="search-input-wrap">
         <input id="searchInput" type="text" placeholder="Ex: Daflon, Diosmina, Monuril, Amoxicilina…" autocomplete="off" spellcheck="false"/>
         <div class="suggestions-box" id="suggestionsBox"></div>
       </div>
+      <button id="scanBtn" onclick="abrirScanner()" title="Ler o código de barras da caixa com a câmera">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="8" x2="7" y2="16"/><line x1="10" y1="8" x2="10" y2="16"/><line x1="13" y1="8" x2="13" y2="16"/><line x1="17" y1="8" x2="17" y2="16"/></svg>
+        <span>Código de barras</span>
+      </button>
       <button id="clearBtn" onclick="clearSearch()">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         Limpar
@@ -533,11 +637,14 @@
 
   <div class="status-bar" id="statusBar"></div>
   <div id="results"></div>
+  <div id="altBox"></div>
 
   <div class="disclaimer">
     <strong>⚠ Uso profissional:</strong> Esta ferramenta é auxiliar à decisão farmacêutica.
     A intercambialidade de similares deve ser avaliada com base nos estudos de bioequivalência
     disponíveis na ANVISA. Dados oriundos da tabela CMED. Sujeitos à atualização do registro sanitário.
+    O PMC exibido é o preço máximo ao consumidor da tabela CMED; o PF é o preço fábrica sem impostos.
+    Categoria de venda, listas de controle e Farmácia Popular vêm do Bulário e do Controle Especial do FarmaPrática.
   </div>
 
 </div>
@@ -547,50 +654,78 @@
 // ── Base de dados ─────────────────────────────────────────────────────────────
 let DB = [];
 
-// ── Controle especial (Portaria 344/98) ───────────────────────────────────────
-const CTRL_MAP = {
-  "MORFINA":"A1","CODEINA":"A1","FENTANILA":"A1","FENTANIL":"A1","METADONA":"A1",
-  "OXICODONA":"A1","PETIDINA":"A1","TRAMADOL":"A1","BUPRENORFINA":"A1",
-  "ANFETAMINA":"A2","METILFENIDATO":"A2","LISDEXANFETAMINA":"A2",
-  "FEMPROPOREX":"A3","MAZINDOL":"A3","ANFEPRAMONA":"A3",
-  "ALPRAZOLAM":"B1","BROMAZEPAM":"B1","CLONAZEPAM":"B1","DIAZEPAM":"B1",
-  "LORAZEPAM":"B1","MIDAZOLAM":"B1","NITRAZEPAM":"B1","OXAZEPAM":"B1",
-  "FLUNITRAZEPAM":"B1","CLORDIAZEPOXIDO":"B1","CLOBAZAM":"B1",
-  "ZOLPIDEM":"B1","ZOPICLONA":"B1","ESZOPICLONA":"B1","CARISOPRODOL":"B1",
-  "FENOBARBITAL":"B1","PRIMIDONA":"B1","SECOBARBITAL":"B1","PENTOBARBITAL":"B1",
-  "QUETIAPINA":"B1","OLANZAPINA":"B1","RISPERIDONA":"B1","HALOPERIDOL":"B1",
-  "CLOZAPINA":"B1","ZIPRASIDONA":"B1","ARIPIPRAZOL":"B1","AMISULPRIDA":"B1",
-  "SIBUTRAMINA":"B2",
-  "AMOXICILINA":"ATB","AMPICILINA":"ATB","AZITROMICINA":"ATB",
-  "CIPROFLOXACINO":"ATB","LEVOFLOXACINO":"ATB","NORFLOXACINO":"ATB",
-  "CEFALEXINA":"ATB","CEFUROXIMA":"ATB","CEFTRIAXONA":"ATB",
-  "CLARITROMICINA":"ATB","ERITROMICINA":"ATB","DOXICICLINA":"ATB",
-  "METRONIDAZOL":"ATB","NITROFURANTOINA":"ATB","SULFAMETOXAZOL":"ATB",
-  "CLINDAMICINA":"ATB","VANCOMICINA":"ATB","FOSFOMICINA":"ATB",
-  "RIFAMPICINA":"ATB","ISONIAZIDA":"ATB","ETAMBUTOL":"ATB","PIRAZINAMIDA":"ATB",
+// ── Integração com Bulário, Controle Especial e Interações (integracao.json) ──
+// 29/11/2026: substitui o antigo CTRL_MAP fixo (tinha listas erradas). A lista vem do
+// controlados.json da ferramenta de Controle Especial e a categoria de venda vem do Bulário.
+let INTEG = {};
+const LISTA_TXT = {
+  A1:"Lista A1 (entorpecentes): Notificação de Receita A", A2:"Lista A2 (entorpecentes): Notificação de Receita A",
+  A3:"Lista A3 (psicotrópicos): Notificação de Receita A", B1:"Lista B1 (psicotrópicos): Notificação de Receita B",
+  B2:"Lista B2 (anorexígenos): Notificação de Receita B2", C1:"Lista C1: Receita de Controle Especial em 2 vias",
+  C2:"Lista C2 (retinoides): Notificação de Receita Especial", C3:"Lista C3 (imunossupressores): Notificação de Receita específica",
+  C5:"Lista C5 (anabolizantes): Receita de Controle Especial em 2 vias",
+  ATB:"Antimicrobiano (IN 360/2025): receita em 2 vias, com retenção", GLP1:"Agonista de GLP-1: receita em 2 vias, com retenção"
 };
-const CTRL_LABEL = {
-  "A1":"Lista A1 — Entorpecente · Receita especial branca","A2":"Lista A2 — Psicotrópico",
-  "A3":"Lista A3 — Anorexígeno","B1":"Lista B1 — Psicotrópico · Receita azul",
-  "B2":"Lista B2 — Psicotrópico anorexígeno","ATB":"Antibiótico — Receita obrigatória (2 vias)",
-};
+const VENDA_TXT = { mip:"Isento de prescrição (MIP)", mix:"MIP parcial: depende da forma ou dose", rx:"Venda sob prescrição",
+  ret:"Prescrição com retenção da receita", ctrl:"Controle especial (Portaria 344/98)" };
 function getCtrl(principio) {
-  if (!principio) return null;
-  const p = principio.toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-  for (const [k,v] of Object.entries(CTRL_MAP)) { if (p.includes(k)) return v; }
-  return null;
+  const x = INTEG[principio];
+  if (!x || !x.l) return null;
+  return x.l === "ANTIMICROBIANO" ? "ATB" : x.l;
+}
+function vendaDe(principio) {
+  const x = INTEG[principio];
+  if (!x) return null;
+  const l = getCtrl(principio), ex = x.x || null;
+  let c = x.c || null, nota = "", receita = l ? (LISTA_TXT[l] || l) : "";
+  if (l && /^[ABC]\d/.test(l)) {
+    // a lista da Portaria 344/98 prevalece; exceções dos adendos vêm do controlados.json
+    if (ex && ex.t === "substitui") {
+      receita = `Lista ${l}, com exceção em adendo: ${ex.r}`;
+      if (ex.ret === false && (c === "mip" || c === "mix")) {
+        receita = `Lista ${l}, com exceção em adendo`;
+        nota = "Apresentações enquadradas na lista de MIP são isentas de prescrição; as demais seguem o adendo: " + ex.r + ".";
+      } else c = ex.ret === false ? "rx" : "ctrl";
+    } else if (ex && ex.t === "condicional") {
+      if (!c) c = "ctrl";
+      nota = `Consta na Lista ${l}, mas a exigência depende da forma farmacêutica (adendo da Portaria 344/98). Confira no Controle Especial.`;
+    } else {
+      c = "ctrl";
+      if (ex && ex.t === "restricao") nota = "Dispensação com restrição prevista em adendo. Confira as condições no Controle Especial.";
+    }
+  } else if (l && c !== "ctrl") c = "ret";
+  return { c: c || "rx", l, receita, nota, fp: !!x.fp, b: x.b, i: x.i, s: x.s };
+}
+function ctrlVisivel(principio) {
+  const v = vendaDe(principio);
+  return v && v.l && (v.c === "ctrl" || v.c === "ret") ? v.l : null;
 }
 function ctrlBadgeHTML(principio) {
-  const cls = getCtrl(principio);
+  const cls = ctrlVisivel(principio);
   if (!cls) return "";
-  return `<span class="ctrl-badge ctrl-${cls}" title="${CTRL_LABEL[cls]||cls}">${cls}</span>`;
+  return `<span class="ctrl-badge ctrl-${cls}" title="${escH(vendaDe(principio).receita)}">${cls === "GLP1" ? "GLP-1" : cls}</span>`;
 }
+function fpBadgeHTML(principio) {
+  const v = vendaDe(principio);
+  return v && v.fp ? `<span class="fp-badge" title="Princípio ativo no elenco do Programa Farmácia Popular">FP</span>` : "";
+}
+function escH(t) { return String(t == null ? "" : t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+// ── Preço máximo ao consumidor (ICMS fixo do RN) ──
+// A CMED publica o PMC por alíquota; a base guarda o PMC com ICMS 0% e o site calcula:
+// PMC(ICMS x) = PMC(0%) / (1 − x)   (conferido contra a coluna "PMC 20 %": diferença máxima de R$ 0,02).
+// Apresentações isentas de ICMS (coluna "ICMS 0%" da CMED) ficam com o PMC 0%.
+const ICMS = 20; // alíquota modal do RN desde 20/03/2025
+function precoNum(p) { if (!p) return null; const v = parseFloat(String(p).replace("R$","").trim().replace(/\./g,"").replace(",",".")); return isNaN(v) ? null : v; }
+function pmcICMS(m) { const v = precoNum(m.pmc); if (v === null) return null; return m.icms0 ? v : v / (1 - ICMS / 100); }
+function brl(v) { return v == null ? "" : "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 let DB_META = { total: 0, data: "—", fonte: "CMED/ANVISA" };
 let dbReady = false;
 
 async function carregarDB() {
   updateDBUI("loading");
   try {
+    const pInteg = fetch("integracao.json").then(x => x.ok ? x.json() : null).catch(() => null);
     const r = await fetch("medicamentos.json");
     if (!r.ok) throw new Error("HTTP " + r.status);
     const payload = await r.json();
@@ -605,9 +740,13 @@ async function carregarDB() {
       DB_META.fonte = m.fonte || "CMED/ANVISA";
     }
     DB_META.total = DB.length;
+    const integ = await pInteg;
+    INTEG = (integ && integ.p) || {};
     eqPrepararDB(DB);
     dbReady = true;
     updateDBUI("online");
+    var __q = new URLSearchParams(location.search).get("q");
+    if (__q && !new URLSearchParams(location.search).get("med")) { document.getElementById("searchInput").value = __q; doSearch(); }
     var __deepMed = new URLSearchParams(location.search).get("med");
     if (__deepMed) {
       var __nome = decodeURIComponent(__deepMed).split("||")[0];
@@ -628,34 +767,12 @@ async function carregarDB() {
   }
 }
 
-function updateDBUI(state) {
-  const pill = document.getElementById("proxyPill");
-  const ban  = document.getElementById("banner");
-  const bt   = document.getElementById("bannerText");
-  if (state === "online") {
-    pill.className = "proxy-pill online";
-    pill.textContent = `✓ ${DB_META.total.toLocaleString("pt-BR")} medicamentos`;
-    ban.className = "banner online";
-    bt.innerHTML = `<strong>Base CMED carregada</strong> — <strong>${DB_META.total.toLocaleString("pt-BR")} medicamentos</strong> · Última atualização: <strong>${DB_META.data}</strong> · Fonte: Tabela CMED/ANVISA · <a href="https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/cmed/precos" target="_blank" rel="noopener" style="color:inherit;font-weight:700;">gov.br/anvisa</a>`;
-  } else if (state === "loading") {
-    pill.className = "proxy-pill check";
-    pill.textContent = "⏳ Carregando…";
-    ban.className = "banner check";
-    bt.innerHTML = `Carregando base de medicamentos…`;
-  } else {
-    pill.className = "proxy-pill offline";
-    pill.textContent = "⚠ Erro ao carregar base";
-    ban.className = "banner offline";
-    bt.innerHTML = `<strong>Erro ao carregar medicamentos.json.</strong> Verifique se o arquivo está na mesma pasta do index.html e recarregue a página.`;
-  }
-}
-
 // ── Histórico ─────────────────────────────────────────────────────────────────
 const QUICK_DEFAULT = ["Diosmina + Hesperidina","Omeprazol","Amoxicilina","Dipirona","Losartana","Atorvastatina","Metformina","Loratadina","Ibuprofeno"];
 const HIST_KEY = "farma_hist_v1";
 const HIST_MAX = 12;
 
-let allResults = [], filtroAtivo = "todos", viewMode = "resumida", filtroDose = null;
+let allResults = [], filtroAtivo = "todos", viewMode = "resumida", filtroDose = null, filtroApres = [], ultimaBusca = "", buscaCorrigida = null;
 
 function getHist() {
   try { return JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); } catch(e) { return []; }
@@ -684,7 +801,8 @@ function renderQuickTags() {
     hist.forEach(s => {
       const b = document.createElement("button");
       b.className = "hist-tag";
-      b.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${s}`;
+      b.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
+      b.appendChild(document.createTextNode(s));
       b.onclick = () => { document.getElementById("searchInput").value = s; doSearch(); };
       wrap.appendChild(b);
     });
@@ -806,10 +924,20 @@ async function doSearch() {
     b.className = b.dataset.f==="todos" ? "filter-apres-btn fa-all" : "filter-apres-btn";
   });
 
-  const results = searchDB(raw);
+  let results = searchDB(expandirAbrev(raw));
+  buscaCorrigida = null;
+  if (!results.length && /[a-z]/i.test(raw)) {
+    const c = corrigirBusca(raw);
+    if (c && c !== normalizar(raw)) {
+      const r2 = searchDB(c);
+      if (r2.length) { results = r2; buscaCorrigida = c; }
+    }
+  }
   allResults = results;
+  ultimaBusca = raw;
   setLoading(false);
   addHist(raw);
+  try { history.replaceState(null, "", location.pathname + "?q=" + encodeURIComponent(raw)); } catch(e) {}
   renderResults(raw);
 }
 
@@ -970,6 +1098,20 @@ function searchDB(query) {
     return extras;
   }
 
+  // Busca por código de barras (EAN 8 a 14 dígitos, digitado, lido pela câmera ou por leitor USB)
+  if (/^\d{8,14}$/.test(query.trim())) {
+    const eanHits = DB.filter(m => m.ean && m.ean.includes(qDigits));
+    if (eanHits.length) {
+      const expanded = eanHits.map(m => ({ ...m, _exact: true, _matchScore: 0, _msExact: true, _byEan: true }));
+      expandirEquivalentes(eanHits).forEach(m => expanded.push({ ...m, _exact: false, _matchScore: 0, _msExact: false }));
+      expanded.sort((a,b) => {
+        if (a._msExact !== b._msExact) return a._msExact ? -1 : 1;
+        return ordTipo(a.tipo) - ordTipo(b.tipo);
+      });
+      return expanded;
+    }
+  }
+
   // Busca por número MS: match exato pelo registro
   if (isMS(query)) {
     const msHits = DB.filter(m => {
@@ -1121,6 +1263,12 @@ function groupResults(list) {
     const g = map.get(key);
     if (m.apresentacao && !g.apresentacoes.includes(m.apresentacao)) {
       g.apresentacoes.push(m.apresentacao);
+      (g._apRecs = g._apRecs || []).push(m);
+    }
+    const vI = pmcICMS(m);
+    if (vI !== null) {
+      if (g._pmcIMin == null || vI < g._pmcIMin) g._pmcIMin = vI;
+      if (g._pmcIMax == null || vI > g._pmcIMax) g._pmcIMax = vI;
     }
     if (m.pf) {
       const vPF = parseFloat(m.pf.replace("R$ ","").replace(".","").replace(",","."));
@@ -1168,31 +1316,38 @@ function renderResults(query) {
   const gtotal = grouped.length;
 
   if (!gtotal) {
-    document.getElementById("statusBar").innerHTML = `<span class="status-text">Nenhum resultado para <em style="font-style:normal;font-weight:700;color:var(--blue-dark)">"${query}"</em></span>`;
+    document.getElementById("statusBar").innerHTML = `<span class="status-text">Nenhum resultado para <em style="font-style:normal;font-weight:700;color:var(--blue-dark)">"${escH(query)}"</em></span>`;
+    document.getElementById("altBox").innerHTML = "";
     document.getElementById("filterRow").style.display = "none";
     document.getElementById("filterRowApres").style.display = "none";
     document.getElementById("filterRowDose").style.display = "none";
     document.getElementById("results").innerHTML = `<div class="state-box">
       <svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
       <div class="state-title">Nenhum medicamento encontrado</div>
-      <div class="state-desc">Tente outro nome comercial ou princípio ativo</div>
+      <div class="state-desc">Tente outro nome comercial, princípio ativo, registro MS ou código de barras</div>
     </div>`;
     return;
   }
 
   document.getElementById("statusBar").innerHTML = `
-    <span class="status-text">${gtotal} medicamento${gtotal>1?"s":""} para <em style="font-style:normal;font-weight:700;color:var(--blue-dark)">"${query}"</em>${total!==gtotal?` <span style="font-size:12px;color:var(--gray-light)">(${total} apresentações agrupadas)</span>`:""}</span>
+    ${buscaCorrigida ? `<span class="status-text corr-note">Nada encontrado para "${escH(query)}". Mostrando resultados para <strong>"${escH(buscaCorrigida)}"</strong>.</span>` : ""}
+    <span class="status-text">${gtotal} medicamento${gtotal>1?"s":""} para <em style="font-style:normal;font-weight:700;color:var(--blue-dark)">"${escH(buscaCorrigida || query)}"</em>${total!==gtotal?` <span style="font-size:12px;color:var(--gray-light)">(${total} apresentações agrupadas)</span>`:""}</span>
     <div class="status-counts">
       ${gcnt.etico   ?`<span class="count-chip chip-e">${gcnt.etico} Novo${gcnt.etico>1?"s":""}</span>`:""}
       ${gcnt.similar ?`<span class="count-chip chip-s">${gcnt.similar} Similar${gcnt.similar>1?"es":""}</span>`:""}
       ${gcnt.generico?`<span class="count-chip chip-g">${gcnt.generico} Genérico${gcnt.generico>1?"s":""}</span>`:""}
       ${gcnt.outros  ?`<span class="count-chip chip-o">${gcnt.outros} Outro${gcnt.outros>1?"s":""}</span>`:""}
     </div>
-    <span class="status-text" style="flex-basis:100%;font-size:11.5px;opacity:.8">Equivalentes listados somente com os mesmos princípios ativos, a mesma dose e a mesma forma farmacêutica.</span>`;
+    <span class="status-text" style="flex-basis:100%;font-size:11.5px;opacity:.8">Equivalentes listados somente com os mesmos princípios ativos, a mesma dose e a mesma forma farmacêutica.</span>
+    <div class="status-actions">
+      <button class="act-btn" onclick="compartilhar()" title="Enviar a lista ao cliente (WhatsApp ou outro app)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Compartilhar</button>
+      <button class="act-btn" onclick="imprimir()" title="Imprimir orçamento simples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimir</button>
+    </div>`;
   document.getElementById("filterRow").style.display = "flex";
   document.getElementById("filterRowApres").style.display = "flex";
   renderFiltroDose();
   renderCards();
+  renderAlternativas();
 }
 
 function renderCards() {
@@ -1324,7 +1479,8 @@ function cardResumidoHTML(m, msExact) {
     if (!items.length) return "";
     const label = items.length > 1 ? "Apresentações (" + items.length + ")" : "Apresentação";
     if (items.length === 1) {
-      return `<div class="exp-field" style="grid-column:1/-1"><span class="exp-label">${label}</span><ul class="apres-list"><li class="apres-item">${items[0]}</li></ul></div>`;
+      const r0 = (m._apRecs || [])[0]; const v0 = r0 ? pmcICMS(r0) : null;
+      return `<div class="exp-field" style="grid-column:1/-1"><span class="exp-label">${label}</span><ul class="apres-list"><li class="apres-item">${items[0]}${v0 != null ? ` <span class="apres-pmc">${brl(v0)}</span>` : ""}</li></ul></div>`;
     }
     // Encontra prefixo comum por tokens
     const split = items.map(s => s.split(" "));
@@ -1335,18 +1491,20 @@ function cardResumidoHTML(m, msExact) {
       else break;
     }
     const prefixLen = prefixToks.join(" ").length;
+    const precoAp = ap => { const r = (m._apRecs || []).find(x => x.apresentacao === ap); const v = r ? pmcICMS(r) : null; return v != null ? ` <span class="apres-pmc">${brl(v)}</span>` : ""; };
     const lis = items.map(ap => {
-      if (!prefixLen) return `<li class="apres-item">${ap}</li>`;
+      if (!prefixLen) return `<li class="apres-item">${ap}${precoAp(ap)}</li>`;
       const common = ap.slice(0, prefixLen);
       const diff   = ap.slice(prefixLen).trim();
-      return `<li class="apres-item"><span class="apres-common">${common}</span>${diff ? ` <span class="apres-diff">${diff}</span>` : ""}</li>`;
+      return `<li class="apres-item"><span class="apres-common">${common}</span>${diff ? ` <span class="apres-diff">${diff}</span>` : ""}${precoAp(ap)}</li>`;
     }).join("");
     return `<div class="exp-field" style="grid-column:1/-1"><span class="exp-label">${label}</span><ul class="apres-list">${lis}</ul></div>`;
   }
   const apHtml = buildApresHtml(apList);
 
-  const precoHtml = (m.pf || m.pmc)
-    ? `<div class="exp-field" style="grid-column:1/-1"><span class="exp-label">Preços</span><div class="exp-precos">${m.pf?`<span style="font-size:13px;font-weight:700;color:var(--gray)">PF ${m.pf}</span>`:""} ${m.pmc?`<span style="font-size:13px;font-weight:700;color:var(--green)">PMC ${m.pmc}</span>`:""}</div></div>`
+  const _pmcTxt = m._pmcIMin != null ? (m._pmcIMax > m._pmcIMin + 0.004 ? brl(m._pmcIMin) + " a " + brl(m._pmcIMax) : brl(m._pmcIMin)) : "";
+  const precoHtml = (m.pf || _pmcTxt)
+    ? `<div class="exp-field" style="grid-column:1/-1"><span class="exp-label">Preços (tabela CMED)</span><div class="exp-precos">${_pmcTxt?`<span style="font-size:13px;font-weight:700;color:var(--green)">PMC ${_pmcTxt}</span>`:""} ${m.pf?`<span style="font-size:12px;font-weight:600;color:var(--gray)">PF ${m.pf} <small style="opacity:.75">(sem impostos)</small></span>`:""}</div></div>`
     : "";
 
   const tarjaHtml = m.tarja
@@ -1365,15 +1523,25 @@ function cardResumidoHTML(m, msExact) {
     ? `<span class="hosp-badge" style="margin-left:0">Uso hospitalar</span>`
     : "";
 
-  const ctrlCls = getCtrl(m.principio);
+  const ctrlCls = ctrlVisivel(m.principio);
   const msStyle = msExact
     ? `border:2px solid #2563eb;background:#eff6ff;box-shadow:0 4px 16px rgba(37,99,235,0.15);`
     : "";
   const msBadge = msExact
-    ? `<span style="font-size:10px;font-weight:800;background:#2563eb;color:#fff;padding:2px 8px;border-radius:4px;letter-spacing:0.5px;margin-left:6px;vertical-align:middle">MS</span>`
+    ? `<span style="font-size:10px;font-weight:800;background:#2563eb;color:#fff;padding:2px 8px;border-radius:4px;letter-spacing:0.5px;margin-left:6px;vertical-align:middle">${m._byEan ? "CÓDIGO DE BARRAS" : "MS"}</span>`
     : "";
+  const _vd = vendaDe(m.principio);
+  const _q = s => "../" + s;
+  const dispHtml = _vd ? `<div class="exp-field" style="grid-column:1/-1"><span class="exp-label">Dispensação</span>
+      <div class="vd-row"><span class="vd vd-${_vd.c}">${VENDA_TXT[_vd.c] || _vd.c}</span>${_vd.l ? `<span class="vd-lista">${escH(_vd.receita)}</span>` : ""}${_vd.fp ? `<span class="fp-badge fp-big">Farmácia Popular</span>` : ""}</div>
+      ${_vd.nota ? `<span class="vd-nota">${_vd.nota}</span>` : ""}</div>
+    <div class="exp-field" style="grid-column:1/-1"><span class="exp-label">Abrir em outras ferramentas</span><div class="int-links">
+      ${_vd.b ? `<a href="${_q("bulario/#/medicamento/" + encodeURIComponent(_vd.b))}">📖 Bulário</a>` : ""}
+      ${_vd.i ? `<a href="${_q("interacoes/?med=" + encodeURIComponent(_vd.i))}">⚡ Interações</a>` : ""}
+      ${_vd.l ? `<a href="${_q("consultacontrolados/?substancia=" + encodeURIComponent(_vd.s || ""))}">🔒 Controle Especial</a>` : ""}
+    </div></div>` : "";
   return `<div class="card-resumida ${rc[m.tipo]||"ro"}${ctrlCls ? " ctrl-"+ctrlCls : ""}" data-fav-id="${encodeURIComponent(_favId)}" onclick="toggleExpand(this)" style="cursor:pointer;${msStyle}">
-    <span class="res-nome">${m.nome}${ctrlBadgeHTML(m.principio)}${msBadge}</span>
+    <span class="res-nome">${m.nome}${ctrlBadgeHTML(m.principio)}${fpBadgeHTML(m.principio)}${msBadge}</span>
     <span class="res-badge"><span class="tipo-badge ${bc[m.tipo]||"bo"}">${tl[m.tipo]||"Outro"}</span></span>
     <span class="res-princ">${princ}${m.apresentacoes && m.apresentacoes.length > 1 ? `<span style="font-size:11px;color:var(--gray-light);margin-left:6px">(${m.apresentacoes.length} apres.)</span>` : ""}</span>
     <span class="res-foto" onclick="event.stopPropagation()">
@@ -1397,72 +1565,12 @@ function cardResumidoHTML(m, msExact) {
         <span class="exp-val">${m.laboratorio||"—"}</span>
       </div>
       ${m._eqIncompleto ? `<div class="exp-field" style="grid-column:1/-1"><span class="exp-label" style="color:var(--amber)">⚠ Composição incompleta na tabela CMED</span><span class="exp-val" style="font-size:12px">A apresentação informa mais doses do que princípios ativos cadastrados. Este registro não é usado para sugerir equivalentes — confira a bula/registro.</span></div>` : ""}
-      ${regHtml}${classeHtml}${tarjaHtml}${apHtml}${precoHtml}
+      ${regHtml}${classeHtml}${tarjaHtml}${dispHtml}${apHtml}${precoHtml}
       ${hospHtml}
     </div>
   </div>`;
 }
 
-function cardHTML(m) {
-  const cc = { etico:"te be", similar:"ts bs", generico:"tg bg", outros:"to bo" };
-  const cl = (m.tipo in cc ? cc[m.tipo] : "to bo").split(" ");
-  const tl = { etico:"Novo · Inovador", similar:"Similar", generico:"Genérico", outros:"Outro" };
-
-  let tarjaHtml = "";
-  if (m.tarja) {
-    const t = m.tarja.toLowerCase();
-    const tc = t.includes("pret") ? "tpreta" : t.includes("verm") ? "tverm" : "tsem";
-    const tl2 = t.includes("pret") ? "Tarja Preta" : t.includes("verm") ? "Tarja Vermelha" : "Sem Tarja";
-    tarjaHtml = `<span class="tarja-badge ${tc}">${tl2}</span>`;
-  }
-
-  let precosHtml = "";
-  if (m.pf || m.pmc) {
-    precosHtml = `<hr class="card-divider"><div class="precos-row">
-      ${m.pf  ?`<div class="preco-item"><span class="preco-label">Preço Fábrica</span><span class="preco-pf">${m.pf}</span></div>`:""}
-      ${m.pmc ?`<div class="preco-item"><span class="preco-label">PMC (máx. consumidor)</span><span class="preco-pmc">${m.pmc}</span></div>`:""}
-    </div>`;
-  }
-
-  const apList = m.apresentacoes && m.apresentacoes.length > 0 ? m.apresentacoes : (m.apresentacao && m.apresentacao!=="nan" ? [m.apresentacao] : []);
-  const apresentacaoHtml = apList.length === 0 ? "" :
-    apList.length === 1
-      ? `<div class="card-field"><div class="field-label">Apresentação</div><div class="field-val" style="font-size:13px">${apList[0]}</div></div>`
-      : `<div class="card-field"><div class="field-label">Apresentações (${apList.length})</div><ul style="list-style:none;padding:0;margin:2px 0 0">${apList.map(a=>`<li style="font-size:12px;color:var(--gray-mid);padding:2px 0;border-bottom:1px solid var(--border);line-height:1.3">${a}</li>`).join("")}</ul></div>`;
-
-  const fotoQ = encodeURIComponent(`embalagem ${m.nome} medicamento`);
-  const hospHtml = m.hospitalar ? `<span class="hosp-badge">Uso hospitalar</span>` : "";
-
-  return `<div class="med-card ${cl[0]}">
-    <div class="card-header">
-      <div class="card-header-left">
-        <div class="card-name">${m.nome}${hospHtml}${ctrlBadgeHTML(m.principio)}</div>
-        ${m.registro && m.registro!=="—" && m.registro!=="-" ? `<div class="card-registro">Reg. ANVISA: ${m.registro}</div>` : ""}
-      </div>
-      <span class="tipo-badge ${cl[1]}">${tl[m.tipo]||"Outro"}</span>
-    </div>
-    <div class="card-body">
-      <div class="card-field">
-        <div class="field-label">Princípio ativo</div>
-        <div class="field-val field-princ">${m.principio}</div>
-      </div>
-      ${apresentacaoHtml}
-      <div class="card-field">
-        <div class="field-label">Laboratório</div>
-        <div class="field-val">${m.laboratorio||"—"}</div>
-      </div>
-      ${m.classe && m.classe!=="nan" && m.classe!=="" ? `<div class="card-field"><div class="field-label">Classe terapêutica</div><div class="field-val" style="font-size:12px;color:var(--gray-mid)">${m.classe}</div></div>` : ""}
-      <div>${tarjaHtml}</div>
-      ${precosHtml}
-      <div>
-        <a class="foto-btn" href="https://www.google.com/search?tbm=isch&q=${fotoQ}" target="_blank" rel="noopener">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          FOTO
-        </a>
-      </div>
-    </div>
-  </div>`;
-}
 </script>
 <script>
 function toggleTheme(){
@@ -1494,6 +1602,245 @@ function updateDBUI(state){
     if(bt)    bt.innerHTML='<strong>Erro ao carregar medicamentos.json.</strong>';
   }
 }
+</script>
+
+<div class="mi-modal" id="scanModal" onclick="if(event.target===this)fecharScanner()">
+  <div class="mi-dialog" role="dialog" aria-label="Ler código de barras">
+    <div class="mi-head">Ler código de barras<button class="mi-x" onclick="fecharScanner()" aria-label="Fechar">×</button></div>
+    <div class="mi-body">
+      <div class="scan-video" id="scanVideoWrap"><video id="scanVideo" playsinline muted></video><div class="mira"></div></div>
+      <div class="scan-msg" id="scanMsg">Aponte a câmera para o código de barras da caixa.</div>
+      <div class="scan-manual"><input id="scanManual" inputmode="numeric" placeholder="Ou digite o código (EAN)" onkeydown="if(event.key==='Enter')buscarCodigo(this.value)"><button onclick="buscarCodigo(document.getElementById('scanManual').value)">Buscar</button></div>
+      <div class="scan-msg" style="margin-bottom:0">Leitor de código de barras USB também funciona: clique no campo de busca e passe a caixa no leitor.</div>
+    </div>
+  </div>
+</div>
+
+<div id="printArea"></div>
+
+<script id="medinter-20261129-js">
+/* 29/11/2026: busca tolerante, alternativas terapêuticas, código de barras,
+   compartilhar/imprimir, menu lateral, favoritos e funcionamento sem internet. */
+
+// ── Busca tolerante: abreviações e correção de digitação ──
+const ABREV = { aas:"acido acetilsalicilico", hctz:"hidroclorotiazida", smx:"sulfametoxazol", tmp:"trimetoprima",
+  smz:"sulfametoxazol", amox:"amoxicilina", clav:"clavulanato", ibu:"ibuprofeno", ome:"omeprazol" };
+function expandirAbrev(q) {
+  return String(q).split(/\s+/).map(t => ABREV[normalizar(t)] || t).join(" ");
+}
+let _VOCAB = null;
+function vocab() {
+  if (_VOCAB) return _VOCAB;
+  const set = new Set();
+  for (const m of DB) {
+    (normalizar(m.nome) + " " + normalizar(m.principio)).split(/[^a-z0-9]+/).forEach(w => { if (w.length >= 4) set.add(w); });
+  }
+  return (_VOCAB = [...set]);
+}
+function lev(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]; let menor = i;
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (cur[j] < menor) menor = cur[j];
+    }
+    if (menor > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+function corrigirBusca(q) {
+  const V = vocab();
+  return normalizar(expandirAbrev(q)).split(/[\s+,]+/).filter(Boolean).map(t => {
+    if (t.length < 4 || V.some(w => w.includes(t))) return t;
+    const max = t.length >= 7 ? 2 : 1;
+    let melhor = null, dist = max + 1;
+    for (const w of V) {
+      // compara com o início da palavra (o balconista costuma digitar só o começo)
+      const alvo = w.length > t.length + 2 ? w.slice(0, t.length + 1) : w;
+      const d = lev(t, alvo, max);
+      if (d < dist || (d === dist && melhor && w.length < melhor.length)) { dist = d; melhor = w; if (d === 0) break; }
+    }
+    return melhor && dist <= max ? melhor : t;
+  }).join(" ");
+}
+
+// ── Alternativas terapêuticas da mesma classe (não é intercâmbio) ──
+function renderAlternativas() {
+  const box = document.getElementById("altBox");
+  if (!box) return;
+  box.innerHTML = "";
+  const base = allResults.find(m => m._exact && m.classe) || allResults.find(m => m.classe);
+  if (!base) return;
+  const cod = String(base.classe).split(" - ")[0].trim();
+  const nomeClasse = String(base.classe).split(" - ").slice(1).join(" - ").trim();
+  if (!cod || cod === "nan") return;
+  const compsBusca = new Set(allResults.map(m => (m._eqComp || []).join("+")));
+  const nComp = (base._eqComp || []).length || 1;
+  const grupos = new Map();
+  for (const m of DB) {
+    if (m.hospitalar || !m.classe || String(m.classe).split(" - ")[0].trim() !== cod) continue;
+    const ck = (m._eqComp || []).join("+");
+    if (!ck || compsBusca.has(ck) || (m._eqComp || []).length !== nComp) continue;
+    const rot = simplifyPrincipio(m.principio);
+    if (!grupos.has(rot)) grupos.set(rot, new Set());
+    grupos.get(rot).add(m.nome.trim().toUpperCase());
+  }
+  if (!grupos.size) return;
+  const lista = [...grupos.entries()].sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0], "pt-BR")).slice(0, 18);
+  box.innerHTML = `<details class="alt-box">
+    <summary>Sem o produto? Outros fármacos da mesma classe terapêutica <small>${escH(cod)}${nomeClasse ? " · " + escH(nomeClasse.toLowerCase()) : ""} · ${grupos.size} ${grupos.size > 1 ? "opções" : "opção"}</small></summary>
+    <div class="alt-body">
+      <div class="alt-aviso"><strong>Não é intercâmbio.</strong> São fármacos diferentes, com dose, efeitos e interações próprios. Só podem ser dispensados com nova prescrição: use a lista para o farmacêutico conversar com o prescritor.</div>
+      <div class="alt-chips">${lista.map(([rot, nomes]) => `<button class="alt-chip" data-q="${escH(rot)}" onclick="buscarTermo(this.dataset.q)">${escH(rot)}<small>${nomes.size} produto${nomes.size > 1 ? "s" : ""}</small></button>`).join("")}</div>
+    </div>
+  </details>`;
+}
+function buscarTermo(q) {
+  document.getElementById("searchInput").value = q;
+  doSearch();
+  const mc = document.querySelector(".main-content"); if (mc) mc.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ── Código de barras ──
+let _scanStream = null, _scanTimer = null, _scanCtl = null, _scanAtivo = false;
+function scanMsg(t) { const el = document.getElementById("scanMsg"); if (el) el.textContent = t; }
+async function abrirScanner() {
+  const modal = document.getElementById("scanModal");
+  modal.classList.add("open");
+  document.getElementById("scanManual").value = "";
+  _scanAtivo = true;
+  const video = document.getElementById("scanVideo");
+  document.getElementById("scanVideoWrap").style.display = "";
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    document.getElementById("scanVideoWrap").style.display = "none";
+    scanMsg("Câmera indisponível neste navegador (é preciso abrir o site em https). Digite o código abaixo ou use um leitor USB.");
+    return;
+  }
+  scanMsg("Abrindo a câmera…");
+  let nativo = false;
+  try {
+    if ("BarcodeDetector" in window) {
+      const f = await BarcodeDetector.getSupportedFormats();
+      nativo = f.includes("ean_13");
+    }
+  } catch (e) {}
+  try {
+    if (nativo) {
+      _scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+      if (!_scanAtivo) return fecharScanner();
+      video.srcObject = _scanStream; await video.play();
+      const det = new BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "upc_e"] });
+      scanMsg("Aponte a câmera para o código de barras da caixa.");
+      const loop = async () => {
+        if (!_scanAtivo) return;
+        try { const r = await det.detect(video); if (r && r.length) return codigoLido(r[0].rawValue); } catch (e) {}
+        _scanTimer = setTimeout(loop, 200);
+      };
+      loop();
+    } else {
+      scanMsg("Carregando o leitor…");
+      const zx = await import("https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/+esm");
+      if (!_scanAtivo) return;
+      const reader = new zx.BrowserMultiFormatReader();
+      _scanCtl = await reader.decodeFromConstraints({ video: { facingMode: { ideal: "environment" } } }, video, (res) => {
+        if (res && _scanAtivo) codigoLido(res.getText());
+      });
+      scanMsg("Aponte a câmera para o código de barras da caixa.");
+    }
+  } catch (e) {
+    document.getElementById("scanVideoWrap").style.display = "none";
+    scanMsg((e && e.name === "NotAllowedError")
+      ? "A câmera foi bloqueada. Libere o acesso nas permissões do navegador ou digite o código abaixo."
+      : "Não foi possível abrir a câmera. Digite o código abaixo ou use um leitor USB.");
+  }
+}
+function fecharScanner() {
+  _scanAtivo = false;
+  clearTimeout(_scanTimer);
+  try { if (_scanCtl) _scanCtl.stop(); } catch (e) {}
+  _scanCtl = null;
+  if (_scanStream) { _scanStream.getTracks().forEach(t => t.stop()); _scanStream = null; }
+  const v = document.getElementById("scanVideo"); if (v) v.srcObject = null;
+  document.getElementById("scanModal").classList.remove("open");
+}
+function codigoLido(cod) {
+  if (navigator.vibrate) try { navigator.vibrate(80); } catch (e) {}
+  buscarCodigo(cod);
+}
+function buscarCodigo(cod) {
+  const d = String(cod || "").replace(/\D/g, "");
+  if (d.length < 8) { scanMsg("Código incompleto. Confira os números abaixo das barras."); return; }
+  fecharScanner();
+  document.getElementById("searchInput").value = d;
+  doSearch();
+}
+
+// ── Compartilhar e imprimir ──
+function listaParaEnvio() {
+  return groupResults(filteredResults()).map(g => ({ g, v: g._pmcIMin }))
+    .sort((a, b) => (a.v == null) - (b.v == null) || (a.v || 0) - (b.v || 0)).map(x => x.g);
+}
+const TIPO_TXT = { etico:"Referência/novo", similar:"Similar", generico:"Genérico" };
+function labCurto(l) { return String(l || "").replace(/^(LABORAT[OÓ]RIOS?|IND[UÚ]STRIA|FARMAC[EÊ]UTICA)\s+/i, "").split(/\s+/)[0]; }
+function compartilhar() {
+  const recs = filteredResults();
+  if (!recs.length) return;
+  const q = buscaCorrigida || ultimaBusca;
+  // agrupa por dose e forma; em cada uma, o menor PMC de cada produto (embalagens diferentes)
+  const porDose = new Map();
+  recs.forEach(r => {
+    const d = eqRotuloDose(r);
+    if (!porDose.has(d)) porDose.set(d, new Map());
+    const mp = porDose.get(d), k = r.nome.trim() + "||" + (r.laboratorio || ""), v = pmcICMS(r), cur = mp.get(k);
+    if (!cur || (v != null && (cur.v == null || v < cur.v))) mp.set(k, { r, v });
+  });
+  let total = 0;
+  const blocos = [...porDose.keys()].sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true })).map(d => {
+    const itens = [...porDose.get(d).values()].sort((a, b) => (a.v == null) - (b.v == null) || (a.v || 0) - (b.v || 0));
+    const mostra = itens.slice(0, Math.max(0, Math.min(12, 40 - total)));
+    total += mostra.length;
+    if (!mostra.length) return "";
+    return `*${d}*\n` + mostra.map(x => `• ${x.r.nome} (${labCurto(x.r.laboratorio)}) · ${TIPO_TXT[x.r.tipo] || "Outro"} · ${x.v != null ? "a partir de " + brl(x.v) : "sem PMC na tabela"}`).join("\n")
+      + (itens.length > mostra.length ? `\n… e mais ${itens.length - mostra.length}` : "");
+  }).filter(Boolean);
+  const txt = `Opções para ${q}\n(mesmo princípio ativo, mesma dose e mesma forma farmacêutica)\n\n${blocos.join("\n\n")}\n\nValores = preço máximo ao consumidor (PMC) da tabela CMED, na menor embalagem. O preço na farmácia pode ser menor. A troca do medicamento prescrito deve ser orientada pelo farmacêutico.`;
+  if (navigator.share) { navigator.share({ text: txt }).catch(() => {}); return; }
+  window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener");
+}
+function imprimir() {
+  const lista = listaParaEnvio();
+  if (!lista.length) return;
+  const q = buscaCorrigida || ultimaBusca;
+  const linhas = [];
+  lista.forEach(g => (g._apRecs || [g]).forEach(r => linhas.push({ g, r, v: pmcICMS(r) })));
+  linhas.sort((a, b) => (a.v == null) - (b.v == null) || (a.v || 0) - (b.v || 0));
+  const hoje = new Date().toLocaleDateString("pt-BR");
+  document.getElementById("printArea").innerHTML = `
+    <h2>Opções equivalentes: ${escH(q)}</h2>
+    <div class="pa-sub">FarmaPrática · Substituição de medicamentos · ${hoje} · Base CMED ${escH(DB_META.data)}</div>
+    <table><thead><tr><th>Medicamento</th><th>Laboratório</th><th>Tipo</th><th>Apresentação</th><th>PMC</th></tr></thead>
+    <tbody>${linhas.map(x => `<tr><td>${escH(x.g.nome)}</td><td>${escH(x.g.laboratorio || "")}</td><td>${TIPO_TXT[x.g.tipo] || "Outro"}</td><td>${escH(x.r.apresentacao || "")}</td><td class="v">${x.v != null ? brl(x.v) : "—"}</td></tr>`).join("")}</tbody></table>
+    <div class="pa-nota">Mesmo princípio ativo, mesma dose e mesma forma farmacêutica. PMC = preço máximo ao consumidor (tabela CMED/ANVISA); o preço praticado pode ser menor. A substituição do medicamento prescrito deve ser feita ou orientada pelo farmacêutico.</div>`;
+  window.print();
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") fecharScanner();
+});
+
+// ── Funcionamento sem internet (cópia salva no aparelho) ──
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+function marcarOffline() {
+  const l = document.getElementById("dbLabel");
+  if (l && !navigator.onLine && dbReady && !/sem internet/.test(l.textContent)) l.textContent += " · sem internet (cópia salva)";
+}
+window.addEventListener("offline", marcarOffline);
+window.addEventListener("load", () => setTimeout(marcarOffline, 1500));
 </script>
 <script src="../assets/tempo-uso.js" data-tool="medinter"></script>
 <script id="fp-titulo-centro-js">

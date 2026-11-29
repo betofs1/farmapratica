@@ -3390,5 +3390,105 @@
     "aliases": [
       "buclina"
     ]
+  },
+  {
+    "id": "leite_laticinios",
+    "nome": "Leite e derivados (alimento)",
+    "classeTerapeutica": [
+      "leite_laticinios"
+    ],
+    "aliases": [
+      "leite",
+      "laticinios",
+      "queijo",
+      "iogurte",
+      "derivados do leite"
+    ]
+  },
+  {
+    "id": "suco_toranja",
+    "nome": "Toranja / grapefruit (alimento)",
+    "classeTerapeutica": [
+      "suco_toranja"
+    ],
+    "aliases": [
+      "toranja",
+      "grapefruit",
+      "suco de toranja",
+      "pomelo"
+    ]
+  },
+  {
+    "id": "alimentos_vitamina_k",
+    "nome": "Alimentos ricos em vitamina K",
+    "classeTerapeutica": [
+      "alimentos_vitamina_k"
+    ],
+    "aliases": [
+      "folhas verdes",
+      "couve",
+      "brocolis",
+      "espinafre",
+      "alface",
+      "repolho"
+    ]
+  },
+  {
+    "id": "alimentos_tiramina",
+    "nome": "Alimentos ricos em tiramina",
+    "classeTerapeutica": [
+      "alimentos_tiramina"
+    ],
+    "aliases": [
+      "tiramina",
+      "queijos curados",
+      "embutidos",
+      "salame",
+      "vinho tinto",
+      "chope",
+      "molho de soja"
+    ]
+  },
+  {
+    "id": "cafeina",
+    "nome": "Cafeína (café, chá, energéticos)",
+    "classeTerapeutica": [
+      "cafeina"
+    ],
+    "aliases": [
+      "cafe",
+      "cha preto",
+      "cha verde",
+      "chimarrao",
+      "energetico",
+      "refrigerante de cola"
+    ]
+  },
+  {
+    "id": "alimentos_refeicao",
+    "nome": "Alimentos (tomar com refeição)",
+    "classeTerapeutica": [
+      "alimentos_refeicao"
+    ],
+    "aliases": [
+      "alimento",
+      "alimentos",
+      "refeicao",
+      "comida",
+      "cafe da manha"
+    ]
+  },
+  {
+    "id": "sal_light",
+    "nome": "Sal light / substituto de sal (cloreto de potássio)",
+    "classeTerapeutica": [
+      "sal_light"
+    ],
+    "aliases": [
+      "sal light",
+      "substituto do sal",
+      "sal diet",
+      "sal de potassio"
+    ]
   }
 ]

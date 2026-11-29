@@ -8162,5 +8162,560 @@
     "conduta": "Usar com cautela, com doses iniciais baixas e aumentos graduais da bupropiona.",
     "acaoBalcao": "Orientar paciente e cuidador a observar agitação, confusão ou alucinações e comunicar ao médico.",
     "fonte": "Bulas Bup XL e Bup 12 horas (cloridrato de bupropiona), Eurofarma, 2026; Stockley's Drug Interactions"
+  },
+  {
+    "id": "INT537",
+    "medicamentoA": "tetraciclina",
+    "medicamentoB": "leite_laticinios",
+    "gravidade": "moderada",
+    "tipo": "farmacocinetica",
+    "subtipo": "absorcao",
+    "efeitoClinico": [
+      "reducao_absorcao",
+      "reducao_eficacia"
+    ],
+    "mecanismo": "O cálcio do leite e derivados forma quelatos insolúveis com as tetraciclinas no trato gastrintestinal, reduzindo muito a absorção (menos intensa com a doxiciclina e a minociclina).",
+    "conduta": "Tomar a tetraciclina 1 hora antes ou 2 horas depois de leite e derivados.",
+    "acaoBalcao": "Orientar a não tomar o antibiótico com leite, iogurte ou queijo; usar água.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT538",
+    "medicamentoA": "ciprofloxacino",
+    "medicamentoB": "leite_laticinios",
+    "gravidade": "moderada",
+    "tipo": "farmacocinetica",
+    "subtipo": "absorcao",
+    "efeitoClinico": [
+      "reducao_absorcao",
+      "reducao_eficacia"
+    ],
+    "mecanismo": "O cálcio do leite e derivados quela o ciprofloxacino no intestino, reduzindo a absorção em cerca de 30 a 40% quando tomados juntos isoladamente.",
+    "conduta": "Não tomar com leite ou iogurte isolados; pode ser tomado durante uma refeição que contenha esses alimentos, ou separar por 2 horas.",
+    "acaoBalcao": "Orientar a tomar com água, longe de leite e iogurte.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT539",
+    "medicamentoA": "norfloxacino",
+    "medicamentoB": "leite_laticinios",
+    "gravidade": "moderada",
+    "tipo": "farmacocinetica",
+    "subtipo": "absorcao",
+    "efeitoClinico": [
+      "reducao_absorcao",
+      "reducao_eficacia"
+    ],
+    "mecanismo": "O cálcio do leite e derivados quela o norfloxacino no intestino, reduzindo sua absorção.",
+    "conduta": "Tomar 1 hora antes ou 2 horas depois de leite e derivados.",
+    "acaoBalcao": "Orientar a tomar com água, longe de leite e iogurte.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT540",
+    "medicamentoA": "bisfosfonato_oral",
+    "medicamentoB": "leite_laticinios",
+    "gravidade": "grave",
+    "tipo": "farmacocinetica",
+    "subtipo": "absorcao",
+    "efeitoClinico": [
+      "reducao_absorcao",
+      "reducao_eficacia"
+    ],
+    "mecanismo": "A absorção oral dos bisfosfonatos já é inferior a 1% e o cálcio do leite a reduz ainda mais, podendo anular o efeito do tratamento.",
+    "conduta": "Tomar em jejum, apenas com água, e aguardar pelo menos 30 minutos (alendronato, risedronato) antes de qualquer alimento ou bebida.",
+    "acaoBalcao": "Reforçar: em jejum, com copo cheio de água, sem leite, café ou suco; permanecer sentado ou em pé por 30 minutos.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT541",
+    "medicamentoA": "ferro",
+    "medicamentoB": "leite_laticinios",
+    "gravidade": "leve",
+    "tipo": "farmacocinetica",
+    "subtipo": "absorcao",
+    "efeitoClinico": [
+      "reducao_absorcao"
+    ],
+    "mecanismo": "O cálcio e a caseína do leite reduzem a absorção do ferro não heme dos suplementos.",
+    "conduta": "Separar o sal de ferro do leite e derivados por pelo menos 2 horas; preferir tomar com suco de fruta cítrica.",
+    "acaoBalcao": "Orientar a não tomar o ferro com leite; um suco de laranja ajuda a absorção.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT542",
+    "medicamentoA": "sinvastatina",
+    "medicamentoB": "suco_toranja",
+    "gravidade": "grave",
+    "tipo": "farmacocinetica",
+    "subtipo": "metabolismo",
+    "efeitoClinico": [
+      "toxicidade",
+      "miopatia"
+    ],
+    "mecanismo": "Componentes da toranja (furanocumarinas) inibem de forma irreversível o CYP3A4 intestinal, aumentando várias vezes a exposição à sinvastatina, com risco de miopatia e rabdomiólise.",
+    "conduta": "Evitar toranja e seu suco durante o tratamento.",
+    "acaoBalcao": "Orientar a não consumir toranja (grapefruit) nem o suco; laranja comum não tem esse efeito.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT543",
+    "medicamentoA": "atorvastatina",
+    "medicamentoB": "suco_toranja",
+    "gravidade": "moderada",
+    "tipo": "farmacocinetica",
+    "subtipo": "metabolismo",
+    "efeitoClinico": [
+      "toxicidade",
+      "miopatia"
+    ],
+    "mecanismo": "A toranja inibe o CYP3A4 intestinal e aumenta a exposição à atorvastatina, elevando o risco de dores musculares e miopatia em consumo frequente ou em grande quantidade.",
+    "conduta": "Evitar consumo regular ou em grande volume de suco de toranja.",
+    "acaoBalcao": "Orientar a evitar suco de toranja e relatar dor muscular.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT544",
+    "medicamentoA": "bcc",
+    "medicamentoB": "suco_toranja",
+    "gravidade": "moderada",
+    "tipo": "farmacocinetica",
+    "subtipo": "metabolismo",
+    "efeitoClinico": [
+      "hipotensao"
+    ],
+    "mecanismo": "A toranja inibe o CYP3A4 intestinal e aumenta os níveis de bloqueadores de canal de cálcio di-hidropiridínicos (sobretudo felodipina, nifedipina e lercanidipina; menos com anlodipino), com risco de hipotensão, cefaleia e edema.",
+    "conduta": "Evitar toranja e seu suco durante o tratamento.",
+    "acaoBalcao": "Orientar a evitar toranja e relatar tontura, palpitação ou inchaço.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT545",
+    "medicamentoA": "ciclosporina",
+    "medicamentoB": "suco_toranja",
+    "gravidade": "grave",
+    "tipo": "farmacocinetica",
+    "subtipo": "metabolismo",
+    "efeitoClinico": [
+      "toxicidade"
+    ],
+    "mecanismo": "A toranja inibe o CYP3A4 e a glicoproteína-P intestinais, elevando os níveis de ciclosporina de forma imprevisível, com risco de nefrotoxicidade.",
+    "conduta": "Evitar toranja e seu suco; monitorar nível sérico se houve consumo.",
+    "acaoBalcao": "Orientar a não consumir toranja durante o tratamento.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT546",
+    "medicamentoA": "amiodarona",
+    "medicamentoB": "suco_toranja",
+    "gravidade": "moderada",
+    "tipo": "farmacocinetica",
+    "subtipo": "metabolismo",
+    "efeitoClinico": [
+      "prolongamento_qt",
+      "toxicidade"
+    ],
+    "mecanismo": "A toranja inibe o CYP3A4 intestinal e aumenta a exposição à amiodarona, com maior risco de prolongamento do QT.",
+    "conduta": "Evitar suco de toranja durante o tratamento.",
+    "acaoBalcao": "Orientar a evitar toranja.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT547",
+    "medicamentoA": "carbamazepina",
+    "medicamentoB": "suco_toranja",
+    "gravidade": "moderada",
+    "tipo": "farmacocinetica",
+    "subtipo": "metabolismo",
+    "efeitoClinico": [
+      "toxicidade"
+    ],
+    "mecanismo": "A toranja inibe o CYP3A4 e aumenta os níveis de carbamazepina, com risco de tontura, ataxia e visão dupla.",
+    "conduta": "Evitar suco de toranja durante o tratamento.",
+    "acaoBalcao": "Orientar a evitar toranja e relatar tontura ou desequilíbrio.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT548",
+    "medicamentoA": "midazolam",
+    "medicamentoB": "suco_toranja",
+    "gravidade": "moderada",
+    "tipo": "farmacocinetica",
+    "subtipo": "metabolismo",
+    "efeitoClinico": [
+      "sedacao"
+    ],
+    "mecanismo": "A toranja inibe o CYP3A4 intestinal e aumenta a exposição ao midazolam oral, prolongando a sedação.",
+    "conduta": "Evitar toranja com midazolam oral.",
+    "acaoBalcao": "Orientar a evitar toranja no dia do uso.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT549",
+    "medicamentoA": "buspirona",
+    "medicamentoB": "suco_toranja",
+    "gravidade": "moderada",
+    "tipo": "farmacocinetica",
+    "subtipo": "metabolismo",
+    "efeitoClinico": [
+      "sedacao",
+      "toxicidade"
+    ],
+    "mecanismo": "A toranja inibe o CYP3A4 e pode aumentar várias vezes os níveis de buspirona, com mais sonolência e tontura.",
+    "conduta": "Evitar grandes quantidades de suco de toranja.",
+    "acaoBalcao": "Orientar a evitar toranja.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT550",
+    "medicamentoA": "varfarina",
+    "medicamentoB": "alimentos_vitamina_k",
+    "gravidade": "moderada",
+    "tipo": "farmacodinamica",
+    "subtipo": null,
+    "efeitoClinico": [
+      "antagonismo",
+      "reducao_eficacia"
+    ],
+    "mecanismo": "A vitamina K dos alimentos (couve, brócolis, espinafre, alface e outras folhas verdes) antagoniza o efeito da varfarina; mudanças bruscas no consumo alteram o INR.",
+    "conduta": "Não proibir esses alimentos: manter consumo regular e estável; avisar o médico sobre mudanças de dieta e monitorar o INR.",
+    "acaoBalcao": "Orientar a manter a dieta constante, sem aumentar ou cortar de repente as folhas verdes.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT551",
+    "medicamentoA": "imao_b",
+    "medicamentoB": "alimentos_tiramina",
+    "gravidade": "grave",
+    "tipo": "farmacodinamica",
+    "subtipo": null,
+    "efeitoClinico": [
+      "hipertensao"
+    ],
+    "mecanismo": "Com a MAO inibida, a tiramina de alimentos curados ou fermentados (queijos maturados, embutidos, chope, vinho tinto, molho de soja) não é degradada e libera noradrenalina, podendo causar crise hipertensiva. O risco é maior com IMAO não seletivos e com linezolida; com selegilina e rasagilina em dose usual é baixo.",
+    "conduta": "Evitar alimentos ricos em tiramina durante o tratamento e por cerca de 2 semanas após IMAO irreversíveis.",
+    "acaoBalcao": "Entregar lista de alimentos a evitar e orientar a procurar atendimento se tiver dor de cabeça intensa súbita ou palpitação.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT552",
+    "medicamentoA": "ciprofloxacino",
+    "medicamentoB": "cafeina",
+    "gravidade": "leve",
+    "tipo": "farmacocinetica",
+    "subtipo": "metabolismo",
+    "efeitoClinico": [
+      "efeito_aditivo"
+    ],
+    "mecanismo": "O ciprofloxacino inibe o CYP1A2 e reduz a eliminação da cafeína, aumentando nervosismo, insônia e taquicardia.",
+    "conduta": "Reduzir o consumo de café, chá e energéticos durante o tratamento.",
+    "acaoBalcao": "Orientar a diminuir o café e evitar energéticos.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT553",
+    "medicamentoA": "fluvoxamina",
+    "medicamentoB": "cafeina",
+    "gravidade": "moderada",
+    "tipo": "farmacocinetica",
+    "subtipo": "metabolismo",
+    "efeitoClinico": [
+      "efeito_aditivo"
+    ],
+    "mecanismo": "A fluvoxamina é inibidora potente do CYP1A2 e prolonga muito a meia-vida da cafeína, com tremor, insônia, ansiedade e taquicardia.",
+    "conduta": "Limitar a cafeína durante o tratamento.",
+    "acaoBalcao": "Orientar a reduzir café, chá e energéticos.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT554",
+    "medicamentoA": "teofilina",
+    "medicamentoB": "cafeina",
+    "gravidade": "moderada",
+    "tipo": "farmacodinamica",
+    "subtipo": null,
+    "efeitoClinico": [
+      "efeito_aditivo",
+      "toxicidade"
+    ],
+    "mecanismo": "A cafeína é uma metilxantina como a teofilina e compete pelo CYP1A2, somando efeitos estimulantes e aumentando o risco de taquicardia, náuseas e tremor.",
+    "conduta": "Evitar consumo elevado de cafeína.",
+    "acaoBalcao": "Orientar a evitar energéticos e excesso de café.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT555",
+    "medicamentoA": "clozapina",
+    "medicamentoB": "cafeina",
+    "gravidade": "moderada",
+    "tipo": "farmacocinetica",
+    "subtipo": "metabolismo",
+    "efeitoClinico": [
+      "toxicidade"
+    ],
+    "mecanismo": "A cafeína compete pelo CYP1A2 e pode elevar os níveis de clozapina; mudanças bruscas no consumo alteram a concentração do antipsicótico.",
+    "conduta": "Manter consumo de cafeína estável; avisar o médico sobre mudanças.",
+    "acaoBalcao": "Orientar a não mudar de repente a quantidade de café.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT556",
+    "medicamentoA": "litio",
+    "medicamentoB": "cafeina",
+    "gravidade": "leve",
+    "tipo": "farmacocinetica",
+    "subtipo": "excrecao",
+    "efeitoClinico": [
+      "reducao_eficacia",
+      "toxicidade"
+    ],
+    "mecanismo": "A cafeína aumenta a excreção renal de lítio; a retirada brusca da cafeína pode elevar a litemia.",
+    "conduta": "Manter consumo de cafeína estável; monitorar litemia em mudanças importantes.",
+    "acaoBalcao": "Orientar a não cortar nem aumentar de repente o café.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT557",
+    "medicamentoA": "bisfosfonato_oral",
+    "medicamentoB": "alimentos_refeicao",
+    "gravidade": "grave",
+    "tipo": "farmacocinetica",
+    "subtipo": "absorcao",
+    "efeitoClinico": [
+      "reducao_absorcao",
+      "reducao_eficacia"
+    ],
+    "mecanismo": "Qualquer alimento ou bebida que não seja água reduz drasticamente a absorção dos bisfosfonatos orais.",
+    "conduta": "Tomar em jejum, com água, e aguardar 30 minutos (alendronato, risedronato) antes de comer.",
+    "acaoBalcao": "Reforçar o modo de uso: jejum, água, 30 minutos sem deitar e sem comer.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT558",
+    "medicamentoA": "levotiroxina",
+    "medicamentoB": "alimentos_refeicao",
+    "gravidade": "moderada",
+    "tipo": "farmacocinetica",
+    "subtipo": "absorcao",
+    "efeitoClinico": [
+      "reducao_absorcao"
+    ],
+    "mecanismo": "Alimentos, café, soja e fibras reduzem e tornam variável a absorção da levotiroxina.",
+    "conduta": "Tomar em jejum, 30 a 60 minutos antes do café da manhã, sempre no mesmo horário.",
+    "acaoBalcao": "Orientar a tomar em jejum, só com água, todos os dias do mesmo jeito.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT559",
+    "medicamentoA": "isoniazida",
+    "medicamentoB": "alimentos_refeicao",
+    "gravidade": "leve",
+    "tipo": "farmacocinetica",
+    "subtipo": "absorcao",
+    "efeitoClinico": [
+      "reducao_absorcao"
+    ],
+    "mecanismo": "Alimentos reduzem e atrasam a absorção da isoniazida.",
+    "conduta": "Tomar preferencialmente em jejum (com o esquema de tuberculose, conforme orientação do serviço).",
+    "acaoBalcao": "Orientar a tomar em jejum, como indicado pelo serviço de saúde.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT560",
+    "medicamentoA": "rifampicina",
+    "medicamentoB": "alimentos_refeicao",
+    "gravidade": "leve",
+    "tipo": "farmacocinetica",
+    "subtipo": "absorcao",
+    "efeitoClinico": [
+      "reducao_absorcao"
+    ],
+    "mecanismo": "Alimentos reduzem a absorção da rifampicina.",
+    "conduta": "Tomar em jejum, 1 hora antes ou 2 horas após a refeição.",
+    "acaoBalcao": "Orientar a tomar em jejum e avisar que a urina pode ficar alaranjada.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT561",
+    "medicamentoA": "poupador_potassio",
+    "medicamentoB": "sal_light",
+    "gravidade": "grave",
+    "tipo": "farmacodinamica",
+    "subtipo": null,
+    "efeitoClinico": [
+      "hipercalemia"
+    ],
+    "mecanismo": "Substitutos do sal são à base de cloreto de potássio; somados a diuréticos poupadores de potássio, podem causar hipercalemia grave.",
+    "conduta": "Evitar sal light e substitutos de sal; monitorar potássio.",
+    "acaoBalcao": "Orientar a não usar sal light; ele contém potássio.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT562",
+    "medicamentoA": "ieca",
+    "medicamentoB": "sal_light",
+    "gravidade": "moderada",
+    "tipo": "farmacodinamica",
+    "subtipo": null,
+    "efeitoClinico": [
+      "hipercalemia"
+    ],
+    "mecanismo": "O potássio do sal light soma-se à retenção de potássio causada pelos IECA, com risco de hipercalemia, sobretudo em idosos e com função renal reduzida.",
+    "conduta": "Evitar sal light; monitorar potássio.",
+    "acaoBalcao": "Orientar a não usar sal light sem falar com o médico.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT563",
+    "medicamentoA": "bra",
+    "medicamentoB": "sal_light",
+    "gravidade": "moderada",
+    "tipo": "farmacodinamica",
+    "subtipo": null,
+    "efeitoClinico": [
+      "hipercalemia"
+    ],
+    "mecanismo": "O potássio do sal light soma-se à retenção de potássio causada pelos BRA, com risco de hipercalemia.",
+    "conduta": "Evitar sal light; monitorar potássio.",
+    "acaoBalcao": "Orientar a não usar sal light sem falar com o médico.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT564",
+    "medicamentoA": "tinidazol",
+    "medicamentoB": "alcool",
+    "gravidade": "moderada",
+    "tipo": "farmacocinetica",
+    "subtipo": "metabolismo",
+    "efeitoClinico": [
+      "toxicidade"
+    ],
+    "mecanismo": "Como o metronidazol, o tinidazol inibe a aldeído desidrogenase e causa reação dissulfiram-símile (rubor, náuseas, vômitos, taquicardia) com álcool.",
+    "conduta": "Não ingerir álcool durante o tratamento e por 72 horas após.",
+    "acaoBalcao": "Orientar a evitar bebida alcoólica, inclusive em pequena quantidade, até 3 dias após o fim.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT565",
+    "medicamentoA": "metotrexato",
+    "medicamentoB": "alcool",
+    "gravidade": "grave",
+    "tipo": "farmacodinamica",
+    "subtipo": null,
+    "efeitoClinico": [
+      "toxicidade"
+    ],
+    "mecanismo": "O álcool soma-se à hepatotoxicidade do metotrexato, aumentando o risco de fibrose e cirrose.",
+    "conduta": "Evitar álcool durante o tratamento.",
+    "acaoBalcao": "Orientar a não ingerir bebida alcoólica.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT566",
+    "medicamentoA": "isoniazida",
+    "medicamentoB": "alcool",
+    "gravidade": "moderada",
+    "tipo": "farmacodinamica",
+    "subtipo": null,
+    "efeitoClinico": [
+      "toxicidade"
+    ],
+    "mecanismo": "O consumo de álcool aumenta o risco de hepatite pela isoniazida.",
+    "conduta": "Evitar álcool durante o tratamento da tuberculose.",
+    "acaoBalcao": "Orientar a evitar bebida alcoólica e relatar icterícia ou dor abdominal.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT567",
+    "medicamentoA": "cetoconazol_oral",
+    "medicamentoB": "alcool",
+    "gravidade": "moderada",
+    "tipo": "farmacodinamica",
+    "subtipo": null,
+    "efeitoClinico": [
+      "toxicidade"
+    ],
+    "mecanismo": "O álcool aumenta o risco de hepatotoxicidade do cetoconazol oral e pode causar reação dissulfiram-símile.",
+    "conduta": "Evitar álcool durante o tratamento.",
+    "acaoBalcao": "Orientar a evitar bebida alcoólica.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT568",
+    "medicamentoA": "griseofulvina",
+    "medicamentoB": "alcool",
+    "gravidade": "leve",
+    "tipo": "farmacocinetica",
+    "subtipo": "metabolismo",
+    "efeitoClinico": [
+      "toxicidade"
+    ],
+    "mecanismo": "A griseofulvina pode potencializar os efeitos do álcool e causar reação dissulfiram-símile (rubor, taquicardia).",
+    "conduta": "Evitar álcool durante o tratamento.",
+    "acaoBalcao": "Orientar a evitar bebida alcoólica.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT569",
+    "medicamentoA": "relaxante_muscular_central",
+    "medicamentoB": "alcool",
+    "gravidade": "moderada",
+    "tipo": "farmacodinamica",
+    "subtipo": null,
+    "efeitoClinico": [
+      "sedacao",
+      "efeito_aditivo"
+    ],
+    "mecanismo": "Relaxantes musculares de ação central (ciclobenzaprina, carisoprodol, orfenadrina, tizanidina) somam depressão do SNC com o álcool: sonolência, tontura e risco de quedas.",
+    "conduta": "Evitar álcool durante o uso.",
+    "acaoBalcao": "Orientar a não beber e não dirigir.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT570",
+    "medicamentoA": "nitrato",
+    "medicamentoB": "alcool",
+    "gravidade": "moderada",
+    "tipo": "farmacodinamica",
+    "subtipo": null,
+    "efeitoClinico": [
+      "hipotensao",
+      "efeito_aditivo"
+    ],
+    "mecanismo": "O álcool é vasodilatador e potencializa a hipotensão dos nitratos, com risco de tontura e desmaio.",
+    "conduta": "Evitar álcool, sobretudo em quantidade.",
+    "acaoBalcao": "Orientar a evitar bebida alcoólica e a sentar ao usar nitrato sublingual.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT571",
+    "medicamentoA": "bupropiona",
+    "medicamentoB": "alcool",
+    "gravidade": "moderada",
+    "tipo": "farmacodinamica",
+    "subtipo": null,
+    "efeitoClinico": [
+      "convulsao"
+    ],
+    "mecanismo": "O álcool, e principalmente sua suspensão abrupta, reduz o limiar convulsivo; com bupropiona o risco de convulsão aumenta.",
+    "conduta": "Evitar ou minimizar o álcool; não suspender de forma abrupta o consumo habitual sem orientação.",
+    "acaoBalcao": "Orientar a evitar bebida alcoólica durante o tratamento.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
+  },
+  {
+    "id": "INT572",
+    "medicamentoA": "isrs",
+    "medicamentoB": "alcool",
+    "gravidade": "leve",
+    "tipo": "farmacodinamica",
+    "subtipo": null,
+    "efeitoClinico": [
+      "sedacao",
+      "efeito_aditivo"
+    ],
+    "mecanismo": "O álcool pode piorar sonolência e prejudicar o controle da depressão e da ansiedade durante o uso de ISRS.",
+    "conduta": "Desaconselhar o consumo de álcool.",
+    "acaoBalcao": "Orientar a evitar bebida alcoólica.",
+    "fonte": "Stockley's Drug Interactions; Micromedex; bulas dos medicamentos (Anvisa)"
   }
 ]
