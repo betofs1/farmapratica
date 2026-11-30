@@ -10,10 +10,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#34363a;--panel:#35373c;--sidebar:#221f24;--card:#38383e;--card-hover:#414247;
-    --border:#48494f;--accent:#e4172c;--accent-bright:#ff3b50;--accent-glow:rgba(228,23,44,.30);
+    --bg:#3e4045;--panel:#44464b;--sidebar:#221f24;--card:#46484d;--card-hover:#4f5157;
+    --border:#585a60;--accent:#e4172c;--accent-bright:#ff3b50;--accent-glow:rgba(228,23,44,.30);
     --accent-dark:#a10f1f;--text:#f4f5f7;--text-dim:#9aa0a8;--text-gray:#ced2d8;
-    --amber:#f59e0b;--hover-tint:#414247;--radius:10px;
+    --amber:#f59e0b;--hover-tint:#4f5157;--radius:10px;
   }
   body.light{
     --bg:#eceef1;--panel:#f6f7f9;--sidebar:#e2e5e9;--card:#ffffff;--card-hover:#f1f2f5;
@@ -422,6 +422,17 @@
   body.light .theme-toggle{
     box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 2px 6px rgba(23,26,32,.05);
   }
+</style>
+<style id="fp-ms-exact">
+  /* 29/11/2026 — destaque do item buscado (registro MS / código de barras) e do
+     separador "mesmo princípio ativo": antes usavam cores fixas de tema claro
+     (#eff6ff) em estilo inline, o que deixava o nome ilegível no modo escuro. */
+  .card-resumida.ms-exact{border:2px solid #3b82f6;background:rgba(59,130,246,.14);box-shadow:0 4px 16px rgba(37,99,235,.22);}
+  .card-resumida.ms-exact:hover,.card-resumida.ms-exact.expanded{background:rgba(59,130,246,.20);border-left-color:#3b82f6;}
+  .equiv-sep-label.equiv-sep-ms{background:rgba(59,130,246,.14);border-color:#3b82f6;color:#93c5fd;}
+  body.light .card-resumida.ms-exact{border-color:#2563eb;background:#eff6ff;box-shadow:0 4px 16px rgba(37,99,235,.15);}
+  body.light .card-resumida.ms-exact:hover,body.light .card-resumida.ms-exact.expanded{background:#e3eefe;}
+  body.light .equiv-sep-label.equiv-sep-ms{background:#eff6ff;border-color:#bfdbfe;color:#1e40af;}
 </style>
 <style id="fp-titulo-centro">
   /* 15/11/2026 — título da ferramenta centralizado na largura total do cabeçalho
@@ -1384,7 +1395,7 @@ function renderCards() {
       msBlockEnded = true;
       h += `<div class="equiv-sep" style="margin:14px 0 6px">
         <div class="equiv-sep-line"></div>
-        <span class="equiv-sep-label" style="background:#eff6ff;border-color:#bfdbfe;color:#1e40af">
+        <span class="equiv-sep-label equiv-sep-ms">
           Medicamentos com o mesmo princípio ativo
         </span>
         <div class="equiv-sep-line"></div>
@@ -1525,7 +1536,7 @@ function cardResumidoHTML(m, msExact) {
 
   const ctrlCls = ctrlVisivel(m.principio);
   const msStyle = msExact
-    ? `border:2px solid #2563eb;background:#eff6ff;box-shadow:0 4px 16px rgba(37,99,235,0.15);`
+    ? " ms-exact"
     : "";
   const msBadge = msExact
     ? `<span style="font-size:10px;font-weight:800;background:#2563eb;color:#fff;padding:2px 8px;border-radius:4px;letter-spacing:0.5px;margin-left:6px;vertical-align:middle">${m._byEan ? "CÓDIGO DE BARRAS" : "MS"}</span>`
@@ -1540,7 +1551,7 @@ function cardResumidoHTML(m, msExact) {
       ${_vd.i ? `<a href="${_q("interacoes/?med=" + encodeURIComponent(_vd.i))}">⚡ Interações</a>` : ""}
       ${_vd.l ? `<a href="${_q("consultacontrolados/?substancia=" + encodeURIComponent(_vd.s || ""))}">🔒 Controle Especial</a>` : ""}
     </div></div>` : "";
-  return `<div class="card-resumida ${rc[m.tipo]||"ro"}${ctrlCls ? " ctrl-"+ctrlCls : ""}" data-fav-id="${encodeURIComponent(_favId)}" onclick="toggleExpand(this)" style="cursor:pointer;${msStyle}">
+  return `<div class="card-resumida ${rc[m.tipo]||"ro"}${ctrlCls ? " ctrl-"+ctrlCls : ""}${msStyle}" data-fav-id="${encodeURIComponent(_favId)}" onclick="toggleExpand(this)" style="cursor:pointer">
     <span class="res-nome">${m.nome}${ctrlBadgeHTML(m.principio)}${fpBadgeHTML(m.principio)}${msBadge}</span>
     <span class="res-badge"><span class="tipo-badge ${bc[m.tipo]||"bo"}">${tl[m.tipo]||"Outro"}</span></span>
     <span class="res-princ">${princ}${m.apresentacoes && m.apresentacoes.length > 1 ? `<span style="font-size:11px;color:var(--gray-light);margin-left:6px">(${m.apresentacoes.length} apres.)</span>` : ""}</span>
