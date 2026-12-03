@@ -1383,6 +1383,55 @@
   }
   .page-transition.active{opacity:1;}
 
+
+  /* ---------- GUIA RÁPIDO ---------- */
+  .guide-modal{background:var(--card-bg);border:1px solid var(--card-border);border-radius:18px;width:100%;max-width:640px;max-height:86vh;display:flex;flex-direction:column;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.4);text-align:left;}
+  .guide-head{padding:24px 26px 12px;}
+  .guide-head h3{font-size:19px;font-weight:800;margin-bottom:4px;}
+  .guide-head h3 span{color:var(--red);}
+  .guide-head p{font-size:13px;color:var(--text-gray);line-height:1.55;}
+  .guide-body{overflow:auto;padding:4px 26px 22px;}
+  .guide-sec{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--text-gray-dim);margin:14px 0 8px;}
+  .guide-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .guide-item{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:var(--bg-panel);border:1px solid var(--card-border);border-left:3px solid var(--g-color,var(--red));color:inherit;text-decoration:none;transition:border-color .15s ease,transform .15s ease;}
+  .guide-item:hover{transform:translateY(-1px);border-color:var(--g-color,var(--red));}
+  .guide-item strong{font-size:13px;font-weight:700;}
+  .guide-item small{font-size:11.5px;color:var(--text-gray);line-height:1.45;}
+  .guide-tips{list-style:none;display:flex;flex-direction:column;gap:7px;padding:0;margin:0;}
+  .guide-tips li{font-size:12.5px;color:var(--text-gray);line-height:1.5;padding-left:16px;position:relative;}
+  .guide-tips li::before{content:"";position:absolute;left:3px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--red);}
+  .guide-tips kbd{font-family:inherit;font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;border:1px solid var(--card-border);background:var(--bg-panel);color:var(--text-white);}
+  .guide-note{margin-top:14px;font-size:11.5px;color:var(--text-gray-dim);line-height:1.5;}
+  @media (max-width:560px){ .guide-list{grid-template-columns:1fr;} .guide-head{padding:22px 18px 10px;} .guide-body{padding:4px 18px 18px;} }
+
+  /* ---------- CABEÇALHO EM TELAS ESTREITAS (correção de transbordo horizontal) ---------- */
+  @media (max-width:560px){
+    .header-actions-wrap{align-items:stretch;max-width:100%;}
+    .header-actions{flex-wrap:wrap;gap:8px;}
+    .header-actions .btn{padding:10px 14px;font-size:13px;}
+    .header-actions .btn-primary{flex:1 1 auto;justify-content:center;}
+    .header-credit{white-space:normal;text-align:right;}
+  }
+  @media (max-width:400px){
+    .header-actions .btn-outline{padding:10px 12px;}
+  }
+
+  /* Telas muito estreitas (até 400px): evita rolagem lateral do relógio e do título das ferramentas */
+  html{overflow-x:clip;}
+  @media (max-width:400px){
+    .greeting-clock-info{gap:10px;min-width:0;flex-wrap:wrap;}
+    .greeting-clock-date{white-space:normal;}
+    .tools-hub-header h2{font-size:17px;letter-spacing:.5px;flex-wrap:wrap;justify-content:center;}
+    .tools-hub-header h2 .hub-pharm-icon{width:18px;height:18px;}
+  }
+
+  /* ---------- PERSONALIZAR NOME ---------- */
+  .profile-modal .profile-field{display:flex;flex-direction:column;gap:6px;text-align:left;margin-bottom:16px;}
+  .profile-modal label{font-size:12px;font-weight:600;color:var(--text-gray);}
+  .profile-modal input{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--card-border);background:var(--bg-panel);color:var(--text-white);font:inherit;font-size:14px;}
+  .profile-modal input:focus{outline:2px solid rgba(228,23,44,.55);outline-offset:1px;}
+  .profile-actions{display:flex;gap:10px;justify-content:flex-end;}
+  .profile-actions .btn{padding:10px 16px;font-size:13.5px;}
   /* ---------- MODAL "SOBRE" ---------- */
   .about-backdrop{
     position:fixed;inset:0;
@@ -2631,18 +2680,15 @@
 
   <div class="sidebar-bottom">
     <div class="sidebar-profile">
-      <div class="avatar-circle">VF</div>
+      <div class="avatar-circle" id="profile-avatar">VF</div>
       <div class="sidebar-profile-info">
-        <div class="sidebar-profile-name">Valberto Ferreira</div>
+        <div class="sidebar-profile-name" id="profile-name">Valberto Ferreira</div>
         <div class="sidebar-profile-status"><span class="dot-green"></span>Ativo</div>
       </div>
-      <!-- Ações de configurações/logout: placeholders inertes, sem fluxo real implementado -->
+      <!-- Ação de perfil: nome exibido na saudação e no rodapé do menu (salvo neste navegador) -->
       <div class="sidebar-profile-actions">
-        <button type="button" onclick="return false;" title="Configurações" aria-label="Configurações">
+        <button type="button" onclick="openProfileModal()" title="Personalizar nome" aria-label="Personalizar nome">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </button>
-        <button type="button" onclick="return false;" title="Sair" aria-label="Sair">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
         </button>
       </div>
     </div>
@@ -2713,7 +2759,7 @@
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8L6 18M18 6l1.8-1.8"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
       </button>
-      <a href="#" class="btn btn-primary">
+      <a href="#" class="btn btn-primary" onclick="openGuideModal();return false;" title="Guia rápido de uso das ferramentas">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         Guia Rápido
       </a>
@@ -2734,7 +2780,7 @@
       <div class="greeting-banner">
         <div class="greeting-smoke" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="greeting-banner-text">
-          <h1 id="greeting-h1">Olá, Usuário! 👋</h1>
+          <h1 id="greeting-h1">Olá! 👋</h1>
           <p id="greeting-p">Em que posso te ajudar hoje?</p>
         </div>
         <div class="greeting-clock" id="greeting-clock" aria-hidden="true">
@@ -3088,6 +3134,64 @@
 
 <div class="page-transition" id="page-transition"></div>
 
+
+<div class="about-backdrop" id="guide-backdrop" onclick="if(event.target===this)closeGuideModal()">
+  <div class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <button class="about-close" onclick="closeGuideModal()" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="guide-head">
+      <h3 id="guide-title">Guia Rápido <span>FarmaPrática</span></h3>
+      <p>O que cada ferramenta resolve no balcão e alguns atalhos para ganhar tempo.</p>
+    </div>
+    <div class="guide-body">
+      <div class="guide-sec">Ferramentas</div>
+      <div class="guide-list">
+        <a class="guide-item" href="farmadesk/" style="--g-color:var(--red);"><strong>Guia de Dispensação</strong><small>Condições tratáveis na farmácia (MIP), sinais de alerta e quando encaminhar.</small></a>
+        <a class="guide-item" href="medinter/" style="--g-color:var(--c-cyan);"><strong>Substituição de Medicamentos</strong><small>Equivalentes por nome comercial, princípio ativo ou registro MS; leitor de código de barras.</small></a>
+        <a class="guide-item" href="dosespediatricas/" style="--g-color:var(--c-magenta);"><strong>Cálculo de Doses</strong><small>Dose por peso e idade, com conversão para mL/gotas conforme a apresentação.</small></a>
+        <a class="guide-item" href="receitas/" style="--g-color:var(--c-green);"><strong>Conferência de Receitas</strong><small>Tipo de receituário, validade, retenção e itens obrigatórios.</small></a>
+        <a class="guide-item" href="consultacontrolados/" style="--g-color:var(--c-blue);"><strong>Controle Especial</strong><small>Listas da Portaria 344/98: tipo de receita, validade e quantidade máxima.</small></a>
+        <a class="guide-item" href="checklist/" style="--g-color:var(--c-amber);"><strong>Checklist e Autoinspeção</strong><small>Rotina diária: temperatura, validades e boas práticas (RDC 44/2009).</small></a>
+        <a class="guide-item" href="interacoes/" style="--g-color:var(--c-teal);"><strong>Interações Medicamentosas</strong><small>Gravidade, mecanismo e conduta entre princípios ativos, alimentos e álcool.</small></a>
+        <a class="guide-item" href="exames/" style="--g-color:var(--c-purple);"><strong>Exames Laboratoriais</strong><small>Valores de referência e interpretação para apoio à orientação.</small></a>
+        <a class="guide-item" href="consultorio/" style="--g-color:var(--c-indigo);"><strong>Consultório Farmacêutico</strong><small>Serviços clínicos: aferições, registros e acompanhamento.</small></a>
+        <a class="guide-item" href="bulario/" style="--g-color:var(--c-orange);"><strong>Bulário Farmacêutico</strong><small>Ficha resumida de cada fármaco: posologia, receituário, gestação e interações.</small></a>
+        <a class="guide-item" href="desafio/" style="--g-color:var(--c-lime);"><strong>Desafio Clínico</strong><small>Casos práticos para treinar triagem e tomada de decisão.</small></a>
+        <a class="guide-item" href="dicionario/" style="--g-color:var(--c-sky);"><strong>Dicionário Farmacêutico</strong><small>Termos técnicos e definições da prática farmacêutica.</small></a>
+      </div>
+      <div class="guide-sec">Atalhos e dicas</div>
+      <ul class="guide-tips">
+        <li><kbd>Ctrl</kbd> + <kbd>K</kbd> (ou <kbd>⌘</kbd> + <kbd>K</kbd>) abre a busca global de qualquer ponto da página inicial.</li>
+        <li>Marque itens com a estrela para encontrá-los depois em <strong>Favoritos</strong>; use <strong>Notas de Rotina</strong> para lembretes do turno.</li>
+        <li>O tema claro/escuro e a cor de fundo ficam salvos neste navegador e valem para todas as ferramentas.</li>
+        <li>No celular, use a barra inferior (Início, Ferramentas, Favoritos, Notas e Buscar).</li>
+        <li><kbd>Esc</kbd> fecha janelas como esta.</li>
+      </ul>
+      <p class="guide-note">Conteúdo de apoio técnico. Não substitui a bula vigente, a legislação sanitária nem a avaliação do farmacêutico responsável.</p>
+    </div>
+  </div>
+</div>
+
+<div class="about-backdrop" id="profile-backdrop" onclick="if(event.target===this)closeProfileModal()">
+  <div class="about-modal profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+    <button class="about-close" onclick="closeProfileModal()" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <h3 id="profile-title">Como quer ser <span>chamado?</span></h3>
+    <p class="about-tagline">O nome aparece na saudação da página inicial e fica salvo só neste navegador.</p>
+    <form onsubmit="saveProfileName();return false;">
+      <div class="profile-field">
+        <label for="profile-input">Seu nome</label>
+        <input id="profile-input" type="text" maxlength="40" autocomplete="name" placeholder="Ex.: Dra. Ana">
+      </div>
+      <div class="profile-actions">
+        <button type="button" class="btn btn-outline" onclick="clearProfileName()">Limpar</button>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
 <div class="about-backdrop" id="about-backdrop" onclick="if(event.target===this)closeAboutModal()">
   <div class="about-modal">
     <button class="about-close" onclick="closeAboutModal()" aria-label="Fechar">
@@ -3729,6 +3833,35 @@
 
   // Efeito de spotlight removido (herança do antigo hero-band de status de acesso)
 
+  // ---------- PERSONALIZAR NOME (local, sem login) ----------
+  var PROFILE_KEY = 'fp-user-name';
+  function getProfileName(){ try{ return (localStorage.getItem(PROFILE_KEY) || '').trim(); }catch(e){ return ''; } }
+  function applyProfileName(){
+    var nome = getProfileName();
+    var el = document.getElementById('profile-name'), av = document.getElementById('profile-avatar');
+    if(nome && el){ el.textContent = nome; }
+    if(nome && av){
+      var parts = nome.replace(/^(dr|dra|farm)\.?\s+/i,'').split(/\s+/).filter(Boolean);
+      av.textContent = ((parts[0]||'')[0] + (parts.length>1 ? parts[parts.length-1][0] : '')).toUpperCase();
+    }
+    if(typeof updateGreeting === 'function') updateGreeting();
+  }
+  function openProfileModal(){
+    var i = document.getElementById('profile-input'); i.value = getProfileName();
+    document.getElementById('profile-backdrop').classList.add('open');
+    setTimeout(function(){ i.focus(); }, 30);
+  }
+  function closeProfileModal(){ document.getElementById('profile-backdrop').classList.remove('open'); }
+  function saveProfileName(){
+    var v = document.getElementById('profile-input').value.replace(/\s+/g,' ').trim().slice(0,40);
+    try{ if(v){ localStorage.setItem(PROFILE_KEY, v); } else { localStorage.removeItem(PROFILE_KEY); } }catch(e){}
+    if(!v){ location.reload(); return; }
+    applyProfileName(); closeProfileModal();
+  }
+  function clearProfileName(){ document.getElementById('profile-input').value=''; saveProfileName(); }
+  document.addEventListener('DOMContentLoaded', applyProfileName);
+  if(document.readyState !== 'loading') setTimeout(applyProfileName, 0);
+
   // ---------- MODAL "SOBRE" ----------
   function openAboutModal(){
     var logoSrc = document.querySelector('.brand img').src;
@@ -3738,8 +3871,14 @@
   function closeAboutModal(){
     document.getElementById('about-backdrop').classList.remove('open');
   }
+  function openGuideModal(){
+    document.getElementById('guide-backdrop').classList.add('open');
+  }
+  function closeGuideModal(){
+    document.getElementById('guide-backdrop').classList.remove('open');
+  }
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape'){ closeAboutModal(); }
+    if(e.key === 'Escape'){ closeAboutModal(); closeGuideModal(); closeProfileModal(); }
   });
 
   // ---------- FONTES CONHECIDAS (ícones por ferramenta de origem) ----------
@@ -3788,7 +3927,9 @@
     var hour = new Date().getHours();
     var saudacao = hour < 12 ? 'Bom dia' : (hour < 18 ? 'Boa tarde' : 'Boa noite');
     var emoji = hour < 12 ? '☀️' : (hour < 18 ? '👋' : '🌙');
-    h1.textContent = saudacao + ', Usuário! ' + emoji;
+    var nome = getProfileName();
+    var curto = ''; if(nome){ var mm = nome.match(/^((?:dr|dra|farm|prof)\.?\s+)?(\S+)/i); curto = mm ? (mm[1]||'') + mm[2] : nome; }
+    h1.textContent = saudacao + (curto ? ', ' + curto + '! ' : '! ') + emoji;
 
     p.textContent = 'Em que posso te ajudar hoje?';
   }

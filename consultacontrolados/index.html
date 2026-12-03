@@ -265,6 +265,9 @@
   .tile-verde{ border-top-color: var(--tarja-verde); }
   .tile-sub{ font-size:.7rem; text-transform:uppercase; letter-spacing:.5px; color:var(--text-dim); font-weight:700; }
   .tile-nome{ font-size:1.32rem; font-weight:800; line-height:1.18; color:var(--text); margin-top:3px; }
+  /* Palavras longas (ex.: nomes de listas) quebram dentro do card em vez de criar rolagem lateral no celular */
+  .tile-nome{ overflow-wrap:anywhere; hyphens:auto; }
+  .tile{ min-width:0; }
   .tile-count-badge{ align-self:flex-start; margin-top:7px; font-size:.72rem; font-weight:700; padding:3px 10px; border-radius:20px; background:var(--hover-tint); color:var(--text-dim); }
   .tile-amarela .tile-count-badge{ background:var(--tarja-amarela-glow); color:var(--tarja-amarela); }
   .tile-azul .tile-count-badge{ background:var(--tarja-azul-glow); color:var(--tarja-azul); }

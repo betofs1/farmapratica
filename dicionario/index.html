@@ -401,6 +401,9 @@
   .sinonimos-line{ font-size:.78rem; color:var(--text-dim); margin-top:8px; }
   .sinonimos-line b{ color:var(--text-gray); font-weight:700; }
 
+  /* Página do termo centralizada na área de conteúdo (03/12/2026) */
+  .term-page{ max-width:920px; margin:0 auto; }
+  .term-page .term-body{ max-width:none; }
   .term-body{ margin-top:22px; display:flex; flex-direction:column; gap:20px; max-width:920px; }
   .term-block{ background:var(--card); border:1px solid var(--border); border-radius:13px; padding:16px 20px; }
   .term-block h5{ font-family:'Inter',sans-serif; font-size:.74rem; text-transform:uppercase; letter-spacing:.5px; margin:0 0 9px; color:var(--text-dim); display:flex; align-items:center; gap:7px; }
@@ -843,7 +846,7 @@
       DICIONÁRIO FARMACÊUTICO
     </div>
     <div class="titulo-descricao">Consulta técnica e didática de termos de farmacologia, farmácia clínica e prática profissional</div>
-    <div class="termo-count-badge" id="termo-count-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span id="termo-count-num">—</span> termos no banco</div>
+    <div class="termo-count-badge" id="termo-count-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span id="termo-count-num">…</span> termos no banco</div>
   </div>
   <div class="topbar-actions">
     <a href="../" class="home-btn-desktop" title="Página inicial" aria-label="Página inicial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
@@ -1197,7 +1200,7 @@ function viewQuiz(){
   const t = getTerm(id);
   if(!t){ quizNext(); return '<div></div>'; }
   const pct = Math.round(((quizSession.idx)/total)*100);
-  html += '<div class="quiz-head"><h2>'+icon('cards')+'Quiz — '+esc(catNome)+'</h2></div>';
+  html += '<div class="quiz-head"><h2>'+icon('cards')+'Quiz: '+esc(catNome)+'</h2></div>';
   html += '<div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:'+pct+'%"></div></div>';
   html += '<div class="quiz-progress-label">Card '+(quizSession.idx+1)+' de '+total+'</div>';
   html += '<div class="quiz-card-stage"><div class="quiz-card'+(quizSession.flipped?' flipped':'')+'" onclick="quizFlip()">' +
@@ -1523,11 +1526,11 @@ function viewTermo(id){
     html += '<b>Fontes de referência:</b><ul>'+t.fontes.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>';
   }
   html += citacaoHTML(t);
-  html += '<div class="disclaimer-fixed">'+icon('alert')+'<span>Conteúdo educacional de apoio à prática farmacêutica — não substitui a bula oficial, protocolos institucionais ou a legislação sanitária vigente. Sempre confira a versão mais atual das normas citadas.</span></div>';
+  html += '<div class="disclaimer-fixed">'+icon('alert')+'<span>Conteúdo educacional de apoio à prática farmacêutica; não substitui a bula oficial, protocolos institucionais ou a legislação sanitária vigente. Sempre confira a versão mais atual das normas citadas.</span></div>';
   html += '</div></div>';
 
   html += '</div>'; // term-body
-  return html;
+  return '<div class="term-page">'+html+'</div>';
 }
 
 function viewCategoria(catId){
@@ -1539,7 +1542,7 @@ function viewCategoria(catId){
   html += '<div class="home-hero"><h2 '+ccStyle(cat.cor)+' style="color:var(--cc)">'+catEmoji(catId)+' '+esc(cat.nome)+'</h2>' +
     '<p>'+esc(cat.descricao||'')+'</p></div>';
   if(terms.length===0){
-    html += '<div class="empty-hint">'+icon('info')+'<span>Nenhum termo cadastrado ainda nesta categoria — em expansão nas próximas atualizações.</span></div>';
+    html += '<div class="empty-hint">'+icon('info')+'<span>Nenhum termo cadastrado ainda nesta categoria; em expansão nas próximas atualizações.</span></div>';
   } else {
     html += '<div class="term-grid">';
     terms.forEach(t=>{
@@ -1552,7 +1555,7 @@ function viewCategoria(catId){
 
 function viewNaoConfundaLista(){
   let html = breadcrumb([{label:'Início', href:"setView('inicio')"}, {label:'Não Confunda'}]);
-  html += '<div class="home-hero"><h2>'+icon('swap')+' Não Confunda</h2><p>Comparações objetivas entre termos frequentemente confundidos na prática e em provas — potência × eficácia, biodisponibilidade × bioequivalência, agonista × antagonista, e muitos outros.</p></div>';
+  html += '<div class="home-hero"><h2>'+icon('swap')+' Não Confunda</h2><p>Comparações objetivas entre termos frequentemente confundidos na prática e em provas: potência × eficácia, biodisponibilidade × bioequivalência, agonista × antagonista, e muitos outros.</p></div>';
   html += '<div class="nc-grid">';
   DATA.comparacoes.slice().sort((a,b)=>a.titulo.localeCompare(b.titulo,'pt-BR')).forEach(c=>{
     html += '<div class="nc-card" onclick="abrirComparacao(\''+c.id+'\')"><h4>'+esc(c.titulo)+'</h4><p>'+esc(c.resumo)+'</p></div>';
@@ -1563,7 +1566,7 @@ function viewNaoConfundaLista(){
 
 function viewQuizHub(){
   let html = breadcrumb([{label:'Início', href:"setView('inicio')"}, {label:'Quiz'}]);
-  html += '<div class="home-hero"><h2>'+icon('cards')+' Quiz</h2><p>Escolha uma categoria para revisar seus termos no modo flashcard — vire o card para conferir a definição e teste seu conhecimento.</p></div>';
+  html += '<div class="home-hero"><h2>'+icon('cards')+' Quiz</h2><p>Escolha uma categoria para revisar seus termos no modo flashcard: vire o card para conferir a definição e teste seu conhecimento.</p></div>';
   html += '<div class="quiz-actions conc-iniciar" style="margin:0 0 18px"><button class="quiz-btn primario" onclick="abrirConcursoSetup()">'+icon('target')+' Modo Concurso: simulado de múltipla escolha</button></div>';
   html += '<div class="tiles-grid">';
   DATA.categorias.forEach(cat=>{
@@ -1578,7 +1581,7 @@ function viewQuizHub(){
 
 function viewFavoritosLista(){
   let html = breadcrumb([{label:'Início', href:"setView('inicio')"}, {label:'Favoritos'}]);
-  html += '<div class="home-hero"><h2>'+icon('star')+' Favoritos</h2><p>Termos marcados com a estrela — ficam salvos neste dispositivo e também aparecem no hub de favoritos da página inicial da FarmaPrática.</p></div>';
+  html += '<div class="home-hero"><h2>'+icon('star')+' Favoritos</h2><p>Termos marcados com a estrela: ficam salvos neste dispositivo e também aparecem no hub de favoritos da página inicial da FarmaPrática.</p></div>';
   const ids = getFavsDicionario();
   const terms = ids.map(id=>getTerm(id)).filter(Boolean);
   if(!terms.length){
@@ -1608,7 +1611,7 @@ function viewComparacao(id){
   html += '</tbody></table></div></div>';
   html += '<div class="section-title">'+icon('book')+' Ver verbetes completos</div><div class="chips-wrap">' +
     termosObjs.map(t=>chipLink(t.id)).join('') + '</div>';
-  return html;
+  return '<div class="term-page">'+html+'</div>';
 }
 
 function viewBuscaResultados(q){
@@ -1793,7 +1796,7 @@ function viewConcurso(){
   let html = breadcrumb([{label:'Início', href:"setView('inicio')"}, {label:'Modo Concurso'}]);
   if(concurso.fase === 'setup'){
     html += '<div class="conc-wrap"><div class="conc-hero"><div class="conc-hero-ico">'+icon('target')+'</div><div><h2>Modo Concurso</h2>' +
-      '<p>Questões de múltipla escolha no formato de prova: leia a definição e marque o termo correto. Ao final, você vê acertos, tempo e a revisão das questões que errou. Atalhos: teclas A–D para responder e Enter para avançar.</p></div></div>';
+      '<p>Questões de múltipla escolha no formato de prova: leia a definição e marque o termo correto. Ao final, você vê acertos, tempo e a revisão das questões que errou. Atalhos: teclas A a D para responder e Enter para avançar.</p></div></div>';
     html += '<div class="conc-label">Conteúdo</div><div class="conc-opcoes"><button class="conc-chip'+(concurso.cat==='todas'?' ativo':'')+'" onclick="concursoSet(\'cat\',\'todas\')">Todas as categorias</button>' +
       DATA.categorias.filter(c => termosDaCategoria(c.id).length >= 4).map(c => '<button class="conc-chip'+(concurso.cat===c.id?' ativo':'')+'" onclick="concursoSet(\'cat\',\''+c.id+'\')">'+catEmoji(c.id)+' '+esc(c.nome)+'</button>').join('') + '</div>';
     html += '<div class="conc-label">Número de questões</div><div class="conc-opcoes">' +
@@ -1816,7 +1819,7 @@ function viewConcurso(){
       html += '<div class="section-title">'+icon('alert')+' Revise as questões que errou</div><div class="conc-revisao">' +
         erros.map(q => { const t = getTerm(q.id), r = getTerm(q.resposta);
           return '<div class="conc-rev-item"><div class="conc-rev-def">'+esc(mascararDefinicao(t))+'</div>' +
-            '<div class="conc-rev-resp"><span class="conc-x">Sua resposta: '+esc(r ? r.termo : '—')+'</span><span class="conc-v">Correta: <a onclick="abrirTermo(\''+t.id+'\')">'+esc(t.termo)+'</a></span></div></div>'; }).join('') + '</div>';
+            '<div class="conc-rev-resp"><span class="conc-x">Sua resposta: '+esc(r ? r.termo : 'sem resposta')+'</span><span class="conc-v">Correta: <a onclick="abrirTermo(\''+t.id+'\')">'+esc(t.termo)+'</a></span></div></div>'; }).join('') + '</div>';
     }
     html += '<div class="quiz-actions conc-iniciar"><button class="quiz-btn primario" onclick="iniciarConcurso()">'+icon('swap')+' Novo simulado</button>' +
       '<button class="quiz-btn" onclick="abrirConcursoSetup()">'+icon('layers')+' Mudar configuração</button>' +
