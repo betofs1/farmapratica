@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modo Balcão | FarmaPrática</title>
+<meta name="description" content="Modo Balcão do FarmaPrática: acesso rápido e simples às ferramentas de apoio ao atendimento.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* =====================================================================
+     MODO BALCÃO (05/12/2026)
+     Tela inicial simplificada para balconistas: 4 botões grandes, busca
+     direta por medicamento e lembrete de quando chamar o farmacêutico.
+     Usa o mesmo tema (claro/escuro) e a mesma cor de fundo escolhidos na
+     página inicial (chaves farmapratica-theme e fp-bg-theme-*).
+     ===================================================================== */
+  :root{
+    --bg:#272038; --bg-panel:#302744; --card-bg:#34284a; --card-border:#453860;
+    --red:#e4172c; --red-dark:#a10f1f; --red-glow:rgba(228,23,44,.22);
+    --text:#f5f5f4; --text-gray:#d2d5d9; --text-dim:#a7abb1;
+    --shadow:0 2px 6px -2px rgba(0,0,0,.35), 0 18px 36px -16px rgba(0,0,0,.55);
+    --font:'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-display:'Sora','Plus Jakarta Sans',sans-serif;
+  }
+  body.light{
+    --bg:#f0edf7; --bg-panel:#f3f2f7; --card-bg:#f8f6fb; --card-border:#d8d5e2;
+    --text:#1d2127; --text-gray:#3f4550; --text-dim:#5f6570;
+    --shadow:0 1px 3px rgba(20,24,32,.08), 0 16px 30px -18px rgba(20,24,32,.3);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{min-height:100%;}
+  body{
+    font-family:var(--font); background:var(--bg); color:var(--text);
+    display:flex; flex-direction:column; min-height:100vh;
+    transition:background-color .2s ease, color .2s ease;
+  }
+  a{color:inherit;}
+  button{font-family:inherit;}
+
+  /* ---------- Cabeçalho (mesma identidade da página inicial) ---------- */
+  @property --neon-angle{ syntax:'<angle>'; inherits:false; initial-value:0deg; }
+  @keyframes neonOrbit{ to{ --neon-angle:360deg; } }
+  header{
+    position:relative; display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:14px 28px; background:var(--bg-panel);
+    border-bottom:2px solid var(--red); border-radius:0 0 18px 18px;
+    box-shadow:0 14px 30px -20px rgba(0,0,0,.6);
+  }
+  header::before{
+    content:''; position:absolute; inset:-2px; border-radius:inherit; padding:2px; pointer-events:none;
+    background:conic-gradient(from var(--neon-angle,0deg),
+      rgba(228,23,44,.22) 0deg, rgba(228,23,44,.3) 90deg, rgba(228,23,44,.42) 200deg,
+      rgba(228,23,44,.68) 300deg, var(--red) 335deg, #fff 355deg, var(--red) 360deg);
+    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude;
+    animation:neonOrbit 14s linear infinite;
+  }
+  body.light header{ background:#ffffff; box-shadow:0 12px 26px -20px rgba(15,23,42,.28); }
+  body.light header::before{ opacity:.8; }
+  .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; position:relative; z-index:1; }
+  .brand img{ width:46px; height:46px; object-fit:contain; }
+  .brand h1{ font-family:var(--font-display); font-size:24px; font-weight:800; letter-spacing:-.3px; }
+  .brand h1 span{ color:var(--red); }
+  .badge-balcao{
+    display:inline-flex; align-items:center; gap:6px; margin-left:6px;
+    padding:6px 14px; border-radius:999px; background:var(--red); color:#fff;
+    font-family:var(--font-display); font-size:12.5px; font-weight:800; letter-spacing:.6px;
+    box-shadow:0 6px 16px -6px var(--red-glow);
+  }
+  .header-actions{ display:flex; align-items:center; gap:10px; position:relative; z-index:1; }
+  .icon-btn{
+    width:42px; height:42px; border-radius:12px; display:inline-flex; align-items:center; justify-content:center;
+    background:transparent; border:1px solid var(--card-border); color:var(--text); cursor:pointer;
+  }
+  .icon-btn:hover{ border-color:var(--red); color:var(--red); }
+  .icon-btn svg{ width:19px; height:19px; }
+  body:not(.light) .icon-moon, body.light .icon-sun{ display:none; }
+  .btn-sair{
+    display:inline-flex; align-items:center; gap:8px; height:42px; padding:0 16px; border-radius:12px;
+    background:transparent; border:1px solid var(--card-border); color:var(--text);
+    font-size:14px; font-weight:700; cursor:pointer; text-decoration:none;
+  }
+  .btn-sair:hover{ border-color:var(--red); color:var(--red); }
+  .btn-sair svg{ width:17px; height:17px; }
+
+  /* ---------- Conteúdo ---------- */
+  main{ flex:1; width:100%; max-width:1080px; margin:0 auto; padding:34px 24px 28px; }
+  .hero{ text-align:center; margin-bottom:22px; }
+  .hero h2{ font-family:var(--font-display); font-size:clamp(26px, 3.4vw, 38px); font-weight:800; letter-spacing:-.5px; }
+  .hero p{ margin-top:6px; font-size:17px; color:var(--text-gray); }
+  .hero .linha{ width:72px; height:4px; border-radius:4px; background:var(--red); margin:14px auto 0; }
+
+  .busca{
+    display:flex; gap:10px; max-width:720px; margin:0 auto 8px;
+  }
+  .busca-campo{
+    flex:1; display:flex; align-items:center; gap:12px; padding:0 18px; height:60px;
+    background:var(--card-bg); border:2px solid var(--card-border); border-radius:16px;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .busca-campo:focus-within{ border-color:var(--red); box-shadow:0 0 0 4px var(--red-glow); }
+  .busca-campo svg{ width:22px; height:22px; color:var(--text-dim); flex:none; }
+  .busca-campo input{
+    flex:1; background:transparent; border:none; outline:none; color:var(--text);
+    font-family:var(--font); font-size:18px; font-weight:500; min-width:0;
+  }
+  .busca-campo input::placeholder{ color:var(--text-dim); }
+  .busca button{
+    height:60px; padding:0 26px; border-radius:16px; border:none; cursor:pointer;
+    background:linear-gradient(160deg, var(--red), var(--red-dark)); color:#fff;
+    font-size:17px; font-weight:800; box-shadow:0 10px 22px -10px var(--red-glow);
+  }
+  .busca button:hover{ filter:brightness(1.08); }
+  .busca-dica{ text-align:center; font-size:13.5px; color:var(--text-dim); margin-bottom:26px; }
+
+  .grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:20px; }
+  .card{
+    --cor:var(--red);
+    position:relative; display:flex; align-items:center; gap:22px;
+    min-height:150px; padding:24px 26px; text-decoration:none;
+    background:linear-gradient(160deg, color-mix(in srgb, var(--cor) 14%, var(--card-bg)) 0%, var(--card-bg) 55%);
+    border:2px solid color-mix(in srgb, var(--cor) 55%, var(--card-border));
+    border-radius:22px; box-shadow:var(--shadow);
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .card:hover, .card:focus-visible{
+    transform:translateY(-4px); border-color:var(--cor); outline:none;
+    box-shadow:0 0 0 4px color-mix(in srgb, var(--cor) 22%, transparent), 0 22px 38px -18px color-mix(in srgb, var(--cor) 55%, rgba(0,0,0,.6));
+  }
+  .card:active{ transform:translateY(0) scale(.99); }
+  .card-icone{
+    flex:none; width:76px; height:76px; border-radius:20px; display:flex; align-items:center; justify-content:center;
+    background:var(--cor); color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 10px 20px -8px color-mix(in srgb, var(--cor) 70%, transparent);
+  }
+  .card-icone svg{ width:38px; height:38px; }
+  .card-divisor{ flex:none; width:3px; align-self:stretch; margin:6px 0; border-radius:3px; background:color-mix(in srgb, var(--cor) 70%, transparent); }
+  .card-texto h3{ font-family:var(--font-display); font-size:22px; font-weight:800; letter-spacing:-.2px; line-height:1.2; }
+  .card-texto p{ margin-top:6px; font-size:15.5px; color:var(--text-gray); line-height:1.4; }
+  .card-aviso{
+    display:inline-flex; align-items:center; gap:6px; margin-top:10px; padding:4px 10px; border-radius:999px;
+    font-size:12.5px; font-weight:700; color:#fff; background:color-mix(in srgb, var(--cor) 80%, #141821);
+  }
+  .card-aviso svg{ width:14px; height:14px; }
+  .card-tecla{
+    position:absolute; top:12px; right:14px; min-width:26px; height:26px; padding:0 7px; border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:12.5px; font-weight:800; color:var(--text-dim); border:1px solid var(--card-border);
+  }
+  .card-seta{ margin-left:auto; flex:none; color:var(--cor); opacity:.85; }
+  .card-seta svg{ width:26px; height:26px; }
+
+  .farmaceutico{
+    margin-top:24px; display:flex; align-items:center; gap:16px; padding:18px 22px; border-radius:18px;
+    background:color-mix(in srgb, #f59e0b 12%, var(--card-bg)); border:2px solid color-mix(in srgb, #f59e0b 55%, var(--card-border));
+  }
+  .farmaceutico-icone{ flex:none; width:50px; height:50px; border-radius:14px; background:#f59e0b; color:#fff; display:flex; align-items:center; justify-content:center; }
+  .farmaceutico-icone svg{ width:26px; height:26px; }
+  .farmaceutico strong{ display:block; font-family:var(--font-display); font-size:17px; }
+  .farmaceutico span{ font-size:14.5px; color:var(--text-gray); }
+  .farmaceutico button{
+    margin-left:auto; flex:none; height:48px; padding:0 20px; border-radius:14px; cursor:pointer;
+    background:#f59e0b; color:#1d2127; border:none; font-size:15px; font-weight:800;
+  }
+  .farmaceutico button:hover{ filter:brightness(1.06); }
+
+  /* ---------- Modal ---------- */
+  .modal-fundo{ position:fixed; inset:0; background:rgba(10,10,16,.6); display:none; align-items:center; justify-content:center; padding:20px; z-index:50; }
+  .modal-fundo.aberto{ display:flex; }
+  .modal{
+    width:100%; max-width:560px; max-height:90vh; overflow:auto; background:var(--bg-panel);
+    border:1px solid var(--card-border); border-top:4px solid #f59e0b; border-radius:20px; padding:26px; box-shadow:0 30px 60px -20px rgba(0,0,0,.6);
+  }
+  .modal h3{ font-family:var(--font-display); font-size:21px; margin-bottom:6px; }
+  .modal > p{ color:var(--text-gray); font-size:15px; margin-bottom:14px; }
+  .modal ul{ list-style:none; display:grid; gap:9px; }
+  .modal li{ display:flex; gap:10px; align-items:flex-start; font-size:15.5px; line-height:1.4; padding:10px 12px; border-radius:12px; background:var(--card-bg); }
+  .modal li::before{ content:''; flex:none; width:9px; height:9px; border-radius:50%; background:#f59e0b; margin-top:6px; }
+  .modal-fechar{ margin-top:18px; width:100%; height:50px; border-radius:14px; border:none; cursor:pointer; background:var(--red); color:#fff; font-size:16px; font-weight:800; }
+
+  /* ---------- Rodapé ---------- */
+  footer{
+    border-top:1px solid var(--card-border); padding:16px 24px; display:flex; flex-wrap:wrap; gap:10px 24px;
+    align-items:center; justify-content:center; font-size:13.5px; color:var(--text-dim); text-align:center;
+  }
+  footer b{ color:var(--text); }
+  footer .sep{ width:1px; height:16px; background:var(--red); opacity:.7; }
+  .fixar{ display:inline-flex; align-items:center; gap:8px; cursor:pointer; user-select:none; }
+  .fixar input{ width:17px; height:17px; accent-color:var(--red); cursor:pointer; }
+  .aviso-final{ width:100%; font-size:12.5px; }
+
+  /* ---------- Responsivo ---------- */
+  @media (max-width:820px){
+    header{ padding:12px 16px; }
+    .brand img{ width:38px; height:38px; }
+    .brand h1{ font-size:19px; }
+    .badge-balcao{ font-size:11px; padding:5px 10px; }
+    .btn-sair span{ display:none; }
+    .btn-sair{ padding:0 12px; }
+    main{ padding:24px 16px; }
+    .grid{ grid-template-columns:1fr; gap:14px; }
+    .card{ min-height:118px; padding:18px; gap:16px; }
+    .card-icone{ width:60px; height:60px; border-radius:16px; }
+    .card-icone svg{ width:30px; height:30px; }
+    .card-texto h3{ font-size:19px; }
+    .card-texto p{ font-size:14.5px; }
+    .card-tecla{ display:none; }
+    .busca{ flex-direction:column; }
+    .busca-campo{ flex:none; height:56px; }
+    .busca-campo input{ font-size:16px; }
+    .busca button{ height:54px; }
+    .farmaceutico{ flex-wrap:wrap; }
+    .farmaceutico button{ width:100%; margin-left:0; }
+    footer .sep{ display:none; }
+  }
+  @media (max-width:420px){
+    .brand h1{ display:none; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    header::before{ animation:none; }
+    .card, .card:hover{ transition:none; transform:none; }
+  }
+</style>
+</head>
+<body>
+<script>try{ if(localStorage.getItem('farmapratica-theme')==='light'){ document.body.classList.add('light'); } }catch(e){}</script>
+
+<header>
+  <a class="brand" href="./" title="Modo Balcão">
+    <img src="logo.png" alt="FarmaPrática">
+    <h1>Farma<span>Prática</span></h1>
+    <span class="badge-balcao">MODO BALCÃO</span>
+  </a>
+  <div class="header-actions">
+    <button class="icon-btn" onclick="alternarTema()" title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8L6 18M18 6l1.8-1.8"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+    <button class="btn-sair" onclick="sairModoBalcao()" title="Voltar à página inicial completa">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Modo completo</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>O que você precisa consultar?</h2>
+    <p>Escolha uma opção ou digite o nome do remédio.</p>
+    <div class="linha"></div>
+  </section>
+
+  <form class="busca" onsubmit="buscarRemedio(event)" role="search">
+    <label class="busca-campo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="busca" type="search" placeholder="Nome do remédio (ex.: dipirona)" autocomplete="off" aria-label="Nome do remédio">
+    </label>
+    <button type="submit">Buscar</button>
+  </form>
+  <p class="busca-dica">Mostra para que serve, como tomar e os cuidados de cada remédio.</p>
+
+  <nav class="grid" aria-label="Ferramentas do balcão">
+    <a class="card" href="../farmadesk/" style="--cor:var(--red);" data-tecla="1">
+      <span class="card-tecla">1</span>
+      <span class="card-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+      <span class="card-divisor"></span>
+      <span class="card-texto"><h3>Guia de Atendimento</h3><p>O que perguntar e orientar ao cliente</p></span>
+      <span class="card-seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+    </a>
+    <a class="card" href="../medinter/" style="--cor:#2bb673;" data-tecla="2">
+      <span class="card-tecla">2</span>
+      <span class="card-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span>
+      <span class="card-divisor"></span>
+      <span class="card-texto"><h3>Trocar por Genérico ou Similar</h3><p>Encontre opções equivalentes</p></span>
+      <span class="card-seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+    </a>
+    <a class="card" href="../dosespediatricas/" style="--cor:#d1408f;" data-tecla="3">
+      <span class="card-tecla">3</span>
+      <span class="card-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><rect x="8" y="10" width="2" height="2" fill="currentColor" stroke="none"/><rect x="14" y="10" width="2" height="2" fill="currentColor" stroke="none"/><rect x="8" y="14" width="2" height="2" fill="currentColor" stroke="none"/><rect x="14" y="14" width="2" height="2" fill="currentColor" stroke="none"/><rect x="8" y="18" width="8" height="2" fill="currentColor" stroke="none"/></svg></span>
+      <span class="card-divisor"></span>
+      <span class="card-texto"><h3>Dose por Peso e Idade</h3><p>Quanto tomar, para crianças e adultos</p>
+        <span class="card-aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg>Confira com o farmacêutico</span>
+      </span>
+      <span class="card-seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+    </a>
+    <a class="card" href="../bulario/" style="--cor:#8f4fd6;" data-tecla="4">
+      <span class="card-tecla">4</span>
+      <span class="card-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></span>
+      <span class="card-divisor"></span>
+      <span class="card-texto"><h3>Como Usar o Medicamento</h3><p>Para que serve, como tomar e cuidados</p></span>
+      <span class="card-seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+    </a>
+  </nav>
+
+  <section class="farmaceutico">
+    <span class="farmaceutico-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg></span>
+    <div>
+      <strong>Na dúvida, chame o farmacêutico</strong>
+      <span>Algumas situações sempre precisam da avaliação dele.</span>
+    </div>
+    <button type="button" onclick="abrirModal()">Quando chamar?</button>
+  </section>
+</main>
+
+<footer>
+  <span><b>FarmaPrática</b> · Ferramentas de apoio à rotina de balcão</span>
+  <span class="sep"></span>
+  <span>Idealizado por <b>Valberto Ferreira</b></span>
+  <span class="sep"></span>
+  <label class="fixar" title="Ao abrir o FarmaPrática neste computador, ir direto para o Modo Balcão">
+    <input type="checkbox" id="fixar" onchange="fixarModoBalcao(this.checked)"> Abrir sempre no Modo Balcão neste computador
+  </label>
+  <span class="aviso-final">As informações são de apoio e não substituem a orientação do farmacêutico.</span>
+</footer>
+
+<div class="modal-fundo" id="modal" onclick="if(event.target===this) fecharModal()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <h3 id="modal-titulo">Quando chamar o farmacêutico</h3>
+    <p>Antes de entregar ou indicar qualquer remédio, chame o farmacêutico se o cliente:</p>
+    <ul>
+      <li>Está grávida ou amamentando</li>
+      <li>É bebê ou criança pequena (menos de 2 anos)</li>
+      <li>É idoso e usa muitos remédios ao mesmo tempo</li>
+      <li>Traz receita que fica retida (remédio controlado ou antibiótico)</li>
+      <li>Quer trocar um remédio de receita controlada</li>
+      <li>Sente dor no peito, falta de ar ou já desmaiou</li>
+      <li>Tem sangramento, manchas roxas sem motivo ou fezes escuras</li>
+      <li>Está com febre alta há mais de 2 dias, ou é bebê com febre</li>
+      <li>Já teve alergia ou reação a algum remédio</li>
+      <li>Tem dúvida sobre a dose, sobre misturar remédios ou pede "o mais forte"</li>
+    </ul>
+    <button class="modal-fechar" onclick="fecharModal()">Entendi</button>
+  </div>
+</div>
+
+<script>
+  /* Tema e cor de fundo compartilhados com a página inicial */
+  var CHAVE_TEMA = 'farmapratica-theme';
+  var PALETAS_ESCURAS = {
+    atual:{bg:'#545962',panel:'#454a54',card:'#49505a',borda:'#5c626b'},
+    modelo:{bg:'#20252f',panel:'#2a2f3c',card:'#2c3340',borda:'#3b4252'},
+    preto:{bg:'#2a2a2a',panel:'#333333',card:'#343434',borda:'#434343'},
+    azul:{bg:'#17203c',panel:'#1f2c4e',card:'#202f54',borda:'#30436d'},
+    roxo:{bg:'#272038',panel:'#302744',card:'#34284a',borda:'#453860'}
+  };
+  var PALETAS_CLARAS = {
+    atual:{bg:'#dde1e6',panel:'#f5f6f8',card:'#f1f2f5',borda:'#cfd4da'},
+    azul:{bg:'#e7edf5',panel:'#f2f6fb',card:'#f1f4f9',borda:'#d3ddea'},
+    verde:{bg:'#e9f3ef',panel:'#f3faf7',card:'#f1f6f3',borda:'#d2e5dd'},
+    lilas:{bg:'#f0edf7',panel:'#f8f5fc',card:'#f5f2f9',borda:'#ded6ee'},
+    areia:{bg:'#f3efe9',panel:'#faf7f2',card:'#f7f4ef',borda:'#e3dccf'}
+  };
+  function aplicarPaleta(){
+    var claro = document.body.classList.contains('light');
+    var nome = null;
+    try{ nome = localStorage.getItem(claro ? 'fp-bg-theme-light' : 'fp-bg-theme-dark'); }catch(e){}
+    var tabela = claro ? PALETAS_CLARAS : PALETAS_ESCURAS;
+    var p = tabela[nome] || tabela[claro ? 'lilas' : 'roxo'];
+    var r = document.documentElement.style;
+    r.setProperty('--bg', p.bg); r.setProperty('--bg-panel', p.panel);
+    r.setProperty('--card-bg', p.card); r.setProperty('--card-border', p.borda);
+  }
+  function alternarTema(){
+    document.body.classList.toggle('light');
+    try{ localStorage.setItem(CHAVE_TEMA, document.body.classList.contains('light') ? 'light' : 'dark'); }catch(e){}
+    aplicarPaleta();
+  }
+  function sincronizarTema(){
+    var claro = false;
+    try{ claro = localStorage.getItem(CHAVE_TEMA) === 'light'; }catch(e){}
+    document.body.classList.toggle('light', claro);
+    aplicarPaleta();
+  }
+  window.addEventListener('pageshow', sincronizarTema);
+  window.addEventListener('storage', function(e){ if(e.key === CHAVE_TEMA || /^fp-bg-theme/.test(e.key||'')) sincronizarTema(); });
+  aplicarPaleta();
+
+  /* Busca direta no Bulário (rota #/busca/ já existente) */
+  function buscarRemedio(ev){
+    ev.preventDefault();
+    var q = document.getElementById('busca').value.trim();
+    location.href = q ? '../bulario/#/busca/' + encodeURIComponent(q) : '../bulario/';
+  }
+
+  /* Modo Balcão fixo neste computador */
+  var CHAVE_FIXO = 'fp-modo-balcao-fixo';
+  try{ document.getElementById('fixar').checked = localStorage.getItem(CHAVE_FIXO) === '1'; }catch(e){}
+  try{ sessionStorage.removeItem('fp-sair-balcao'); }catch(e){}
+  function fixarModoBalcao(on){
+    try{ if(on) localStorage.setItem(CHAVE_FIXO, '1'); else localStorage.removeItem(CHAVE_FIXO); }catch(e){}
+  }
+  function sairModoBalcao(){
+    var fixo = false;
+    try{ fixo = localStorage.getItem(CHAVE_FIXO) === '1'; }catch(e){}
+    var msg = fixo
+      ? 'Abrir a página inicial completa?\n\nO Modo Balcão continua como tela inicial deste computador na próxima vez que o FarmaPrática for aberto.'
+      : 'Abrir a página inicial completa?';
+    if(!confirm(msg)) return;
+    try{ sessionStorage.setItem('fp-sair-balcao', '1'); }catch(e){}
+    location.href = '../index.html';
+  }
+
+  /* Modal "Quando chamar o farmacêutico" */
+  function abrirModal(){ document.getElementById('modal').classList.add('aberto'); }
+  function fecharModal(){ document.getElementById('modal').classList.remove('aberto'); }
+
+  /* Atalhos: 1 a 4 abrem os botões; "/" vai para a busca; Esc fecha o modal */
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ fecharModal(); return; }
+    var t = e.target;
+    if(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+    if(e.ctrlKey || e.altKey || e.metaKey) return;
+    if(e.key === '/'){ e.preventDefault(); document.getElementById('busca').focus(); return; }
+    var card = document.querySelector('.card[data-tecla="' + e.key + '"]');
+    if(card){ location.href = card.getAttribute('href'); }
+  });
+</script>
+</body>
+</html>

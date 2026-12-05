@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<script>/* 05/12/2026: Modo Balcão fixo neste computador (opção marcada na própria tela do balcão) */
+try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.test(location.search) && !sessionStorage.getItem('fp-sair-balcao')){ location.replace('balcao/'); } }catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FarmaPrática</title>
 <meta name="description" content="Ferramentas farmacêuticas reunidas em um só lugar: medicamentos intercambiáveis, guia de dispensação, cálculo de doses (todas as idades), validador de receitas e mais — para decisões mais rápidas e seguras no balcão.">
@@ -2602,6 +2604,23 @@
   .dash-chart-empty{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:12px;line-height:1.5;color:var(--text-gray-dim);margin:0;padding:0 8px;}
   @keyframes dashColGrow{from{transform:scaleY(0);}to{transform:scaleY(1);}}
   @media (max-width:520px){ .dash-chart-cols{gap:3px;} .dash-col-bar em{font-size:8.5px;} .dash-col-label{font-size:9.5px;} }
+
+  /* =====================================================================
+     05/12/2026: Modernização da página inicial (bloco único e reversível:
+     para voltar ao visual anterior, basta apagar este bloco).
+     1) Neon do cabeçalho e do banner com ciclo mais lento.
+     (Cards "game" restaurados a pedido do usuário em 05/12/2026; deste
+     bloco resta apenas o ajuste de velocidade do neon.)
+     ===================================================================== */
+  header::before{ animation-duration:14s !important; }
+  .institutional-banner::before{ animation-duration:12s !important; }
+
+
+  /* 05/12/2026: botão de acesso ao Modo Balcão no cabeçalho */
+  .header-actions .btn-balcao{ border-color:var(--red) !important; color:var(--text-white); }
+  .header-actions .btn-balcao svg{ color:var(--red); }
+  .header-actions .btn-balcao:hover{ background:var(--red-glow) !important; }
+  body.light .header-actions .btn-balcao{ color:#1d2127; }
 </style>
 </head>
 <body>
@@ -2759,6 +2778,10 @@
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8L6 18M18 6l1.8-1.8"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
       </button>
+      <a href="balcao/" class="btn btn-outline btn-balcao" title="Tela simplificada para o atendimento no balcão">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg>
+        Modo Balcão
+      </a>
       <a href="#" class="btn btn-primary" onclick="openGuideModal();return false;" title="Guia rápido de uso das ferramentas">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         Guia Rápido

@@ -820,6 +820,16 @@
     }
     .sidebar:hover .sidebar-subheading::before, .sidebar:focus-within .sidebar-subheading::before{ opacity:0; }
   }
+
+  /* 05/12/2026: campo de busca central da tela inicial isolado das regras do
+     menu lateral recolhido (que deixavam o texto com opacidade 0 e a caixa com
+     a largura do menu) e centralizado na página. */
+  .main .home-search-big{ margin:18px auto 0; max-width:680px; width:100%; position:relative; }
+  .main .home-search-big .search-box{ width:100%; padding:13px 16px; gap:10px; border-radius:13px; background:var(--panel); border-color:var(--border); }
+  .main .home-search-big .search-box:focus-within{ border-color:var(--red-bright); box-shadow:0 0 0 3px var(--red-glow); }
+  .main .home-search-big .search-box input{ opacity:1; transform:none; pointer-events:auto; font-size:.95rem; }
+  .main .home-search-big .search-box svg{ width:18px; height:18px; color:var(--text-dim); }
+  .main .home-search-big .autocomplete-drop{ top:calc(100% + 6px); left:0; right:0; z-index:30; }
 </style>
 </head>
 <body>
@@ -1225,12 +1235,15 @@ function viewQuiz(){
   return html;
 }
 /* ---------------- Busca / autocomplete ---------------- */
-function clearSearch(){
+function clearSearch(semFoco){
   state.search = '';
   document.getElementById('global-search').value = '';
   document.getElementById('clear-search').classList.remove('visivel');
   hideAutocomplete();
-  document.getElementById('global-search').focus();
+  /* 05/12/2026: ao abrir um termo pela sugestão, não devolver o foco ao campo
+     do menu lateral (o :focus-within fazia o menu expandir sozinho). */
+  if(!semFoco) document.getElementById('global-search').focus();
+  else if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
 }
 function hideAutocomplete(){
   ['ac-drop-sidebar','ac-drop-home'].forEach(id=>{
@@ -1265,13 +1278,18 @@ function renderAutocomplete(q, dropId){
   drop.classList.add('show');
   acIndex = -1;
 }
-function onSearchInput(v){
+function onSearchInput(v, origem){
   state.search = v;
   const clearBtn = document.getElementById('clear-search');
   if(clearBtn) clearBtn.classList.toggle('visivel', !!v);
-  const dropId = (state.view==='inicio') ? 'ac-drop-home' : 'ac-drop-sidebar';
-  renderAutocomplete(v, 'ac-drop-sidebar');
-  if(document.getElementById('ac-drop-home')) renderAutocomplete(v, 'ac-drop-home');
+  /* 05/12/2026: a lista de sugestões aparece só junto do campo em que se
+     digita (antes era renderizada também no menu lateral recolhido, o que
+     "quebrava" o layout ao pesquisar pela busca central). */
+  const alvo = (origem==='home' && document.getElementById('ac-drop-home')) ? 'ac-drop-home' : 'ac-drop-sidebar';
+  const outro = (alvo==='ac-drop-home') ? 'ac-drop-sidebar' : 'ac-drop-home';
+  const elOutro = document.getElementById(outro);
+  if(elOutro){ elOutro.classList.remove('show'); elOutro.innerHTML=''; }
+  renderAutocomplete(v, alvo);
 }
 function onSearchKeydown(ev){
   if(ev.key==='Enter'){
@@ -1283,13 +1301,13 @@ function onSearchKeydown(ev){
   }
 }
 function irParaTermoBusca(id){
-  clearSearch();
+  clearSearch(true);
   abrirTermo(id);
 }
 function syncHomeSearch(v){
   const el = document.getElementById('global-search');
   if(el) el.value = v;
-  onSearchInput(v);
+  onSearchInput(v, 'home');
 }
 
 /* ---------------- Render: Sidebar ---------------- */
