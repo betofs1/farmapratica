@@ -2615,108 +2615,283 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
   header::before{ animation-duration:14s !important; }
   .institutional-banner::before{ animation-duration:12s !important; }
 
+  /* 08/12/2026: Neon com ritmo "pausa + passagem" (substitui a rotação contínua).
+     A cabeça luminosa fica oculta ~7 s, depois percorre o contorno uma vez em
+     velocidade constante (sem desacelerar no centro das bordas longas).
+     O anel tênue de base do cabeçalho permanece sempre visível.
+     Controlado pelo script "neonRitmo" no fim do <body>; sem o script, vale o
+     comportamento anterior. */
+  @property --neon-a{ syntax:'<number>'; inherits:false; initial-value:1; }
+  @property --neon-tail{ syntax:'<angle>'; inherits:false; initial-value:150deg; }
+  /* cauda com comprimento fixo no contorno: o script envia o ângulo
+     equivalente (--neon-tail) para a posição atual da cabeça (em 360deg). */
+  html.neon-js header::before{
+    animation:none !important;
+    background:conic-gradient(from var(--neon-angle,0deg),
+      rgba(228,23,44,.22) 0deg,
+      rgba(228,23,44,.22) calc(360deg - var(--neon-tail)),
+      rgba(228,23,44,calc(.22 + .46*var(--neon-a))) calc(360deg - var(--neon-tail)*.35),
+      rgba(228,23,44,calc(.22 + .78*var(--neon-a))) calc(360deg - var(--neon-tail)*.1),
+      rgba(255,255,255,var(--neon-a)) calc(360deg - var(--neon-tail)*.02),
+      rgba(228,23,44,calc(.22 + .78*var(--neon-a))) 360deg);
+  }
+  html.neon-js .institutional-banner::before{
+    animation:none !important;
+    background:conic-gradient(from var(--neon-angle,0deg),
+      transparent 0deg, transparent calc(360deg - var(--neon-tail)),
+      rgba(228,23,44,calc(.4*var(--neon-a))) calc(360deg - var(--neon-tail)*.35),
+      rgba(228,23,44,var(--neon-a)) calc(360deg - var(--neon-tail)*.1),
+      rgba(255,255,255,var(--neon-a)) calc(360deg - var(--neon-tail)*.02),
+      rgba(228,23,44,var(--neon-a)) 360deg);
+  }
+
 
   /* 05/12/2026: botão de acesso ao Modo Balcão no cabeçalho */
   .header-actions .btn-balcao{ border-color:var(--red) !important; color:var(--text-white); }
   .header-actions .btn-balcao svg{ color:var(--red); }
   .header-actions .btn-balcao:hover{ background:var(--red-glow) !important; }
   body.light .header-actions .btn-balcao{ color:#1d2127; }
+
+  /* 08/12/2026: cards "game" estáveis com zoom do navegador (tema escuro).
+     O card era transparente e o miolo (.tools-hub-card-body) é uma camada à
+     parte; com zoom (110%, 125%...) a borda de 3/4 px vira fração de pixel e as
+     duas camadas arredondavam diferente, deixando frestas do fundo da página
+     entre o aro e o miolo, sobretudo nos cantos. Agora o próprio card recebe o
+     mesmo degradê do miolo, recortado na borda interna (padding-box), então
+     qualquer fresta mostra a cor do miolo. Visual idêntico em 100%. */
+  /* (preenchimento padding-box substituído pelo aro desenhado no fundo; ver bloco 'aro game' abaixo) */
+  .tools-hub-card-body{ -webkit-backface-visibility:hidden; backface-visibility:hidden; }
+
+  /* 08/12/2026: botão "Guia Rápido" oculto no modo mobile (mesmo ponto de
+     corte da barra inferior, 760px). O Guia continua no desktop. */
+  @media (max-width:760px){
+    .header-actions .btn-guia{ display:none !important; }
+  }
+  /* 08/12/2026: título "Ferramentas Farmacêuticas" com cálice de Hígia em SVG de
+     traço na cor da marca (substitui o PNG colorido images/icone-farmacia-colorido.png,
+     que continua na pasta images). Espaçamento simétrico: o texto fica num bloco
+     único e a sobra do letter-spacing após a última letra é compensada. */
+  .tools-hub-header h2 .hub-title-text{ margin-right:-1.5px; }
+  .tools-hub-header h2 svg.hub-pharm-icon{
+    width:26px; height:26px; color:var(--red);
+    filter:drop-shadow(0 0 6px var(--red-glow));
+  }
+  @media (max-width:640px){
+    .tools-hub-header h2 svg.hub-pharm-icon{ width:19px; height:19px; }
+    .tools-hub-header h2 .hub-title-text{ margin-right:-1px; }
+  }
+  /* ícones sempre ao lado do texto; em telas estreitas o texto quebra em 2 linhas */
+  .tools-hub-header h2{ flex-wrap:nowrap !important; }
+  .tools-hub-header h2 .hub-title-text{ min-width:0; text-align:center; }
+  @media (max-width:410px){
+    .tools-hub-header h2 .hub-title-text{ width:min-content; }
+  }
+  /* 08/12/2026: cards de ferramenta sem o círculo com seta; o espaço liberado
+     vai para letras maiores no título e na descrição (cards a partir de 160px;
+     abaixo disso valem as regras de celular, que já não mostravam a seta). */
+  .tools-hub-card .tools-hub-arrow{ display:none !important; }
+  @container (min-width:160px){
+    .tools-hub-card-body{ gap:3.6cqi; }
+    .tools-hub-icon{ width:min(24cqi, 54px); height:min(24cqi, 54px); }
+    .tools-hub-icon svg{ width:min(11.5cqi, 26px); height:min(11.5cqi, 26px); }
+    .tools-hub-card h3{ font-size:clamp(11px, 8.2cqi, 19px); line-height:1.32; height:2.64em; }
+    .tools-hub-card p{ font-size:clamp(9px, 6.6cqi, 15px); line-height:1.28; height:2.56em; }
+  }
+  /* =====================================================================
+     08/12/2026: Reestruturação da página inicial (rumo ao SaaS).
+     1) Sem menu lateral: a reserva de espaço dele é zerada (variável abaixo).
+     2) Menu do usuário no cabeçalho (#user-menu): Preferências, Meu uso,
+        Sobre e Sair (este último aguardando o login).
+     3) Saudação no formato original, sem o título "Ferramentas Farmacêuticas".
+     4) Cards com mais margem nas laterais (e um pouco menores).
+     5) Painel com Favoritos e Notas de Rotina; "Uso das ferramentas" está
+        na janela "Meu uso" (#usage-backdrop).
+     ===================================================================== */
+  :root{ --sidebar-width-collapsed:0px; }
+  body{ padding-left:0 !important; }
+  .sidebar, .sidebar-backdrop, .mobile-menu-btn{ display:none !important; }
+  .tools-hub-section{ margin-left:0 !important; width:auto !important; }
+
+  /* --- menu do usuário --- */
+  .user-menu{ position:relative; flex:none; }
+  .user-menu-btn{
+    width:40px;height:40px;border-radius:50%;padding:0;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid #6b7078;background:transparent;box-shadow:var(--shadow-btn);
+    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .user-menu-btn:hover, .user-menu.open .user-menu-btn{ transform:translateY(-2px); box-shadow:var(--shadow-btn-hover); border-color:var(--red); }
+  body.light .user-menu-btn{ border-color:#c7cbd1; }
+  body.light .user-menu-btn:hover, body.light .user-menu.open .user-menu-btn{ border-color:var(--red); }
+  .user-menu-avatar{
+    width:32px;height:32px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.3px;
+    color:var(--red);
+    background:linear-gradient(160deg, rgba(228,23,44,.24), rgba(228,23,44,.07));
+    box-shadow:inset 0 0 0 1px rgba(228,23,44,.25);
+  }
+  .user-menu-pop{
+    position:absolute;top:calc(100% + 10px);right:0;z-index:400;
+    width:250px;padding:6px;border-radius:14px;
+    background:var(--card-bg);border:1px solid var(--card-border);
+    box-shadow:0 18px 40px -12px rgba(0,0,0,.55), 0 4px 12px -6px rgba(0,0,0,.35);
+    opacity:0;visibility:hidden;transform:translateY(-6px);
+    transition:opacity .16s ease, transform .16s ease, visibility 0s linear .16s;
+  }
+  .user-menu.open .user-menu-pop{ opacity:1;visibility:visible;transform:none;transition:opacity .16s ease, transform .16s ease; }
+  body.light .user-menu-pop{ background:#fff; box-shadow:0 18px 40px -14px rgba(20,24,32,.28), 0 4px 12px -6px rgba(20,24,32,.15); }
+  .user-menu-head{ display:flex;align-items:center;gap:11px;padding:10px 10px 12px;margin-bottom:4px;border-bottom:1px solid var(--card-border); }
+  .user-menu-head .avatar-circle{ width:40px;height:40px;font-size:13px; }
+  .user-menu-id{ min-width:0; }
+  .user-menu-name{ font-family:var(--font-display);font-size:14px;font-weight:700;color:var(--text-white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+  .user-menu-status{ display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-gray-dim);margin-top:2px; }
+  .user-menu-status .dot-green{ width:6px;height:6px;border-radius:50%;background:#34c759;box-shadow:0 0 6px rgba(52,199,89,.6);flex:none; }
+  .user-menu-item{
+    width:100%;display:flex;align-items:center;gap:11px;
+    padding:10px 10px;border:0;border-radius:9px;background:transparent;cursor:pointer;
+    font:inherit;font-size:13.5px;font-weight:500;color:var(--text-white);text-align:left;
+    transition:background-color .12s ease;
+  }
+  .user-menu-item svg{ width:17px;height:17px;flex:none;color:var(--red); }
+  .user-menu-item:hover, .user-menu-item:focus-visible{ background:color-mix(in srgb, var(--red) 10%, transparent); outline:none; }
+  .user-menu-item.is-disabled{ cursor:default; opacity:.55; }
+  .user-menu-item.is-disabled:hover{ background:transparent; }
+  .user-menu-soon{ margin-left:auto;font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.2px;color:var(--text-gray-dim);
+    padding:2px 7px;border-radius:6px;border:1px solid var(--card-border); }
+  .user-menu-sep{ height:1px;background:var(--card-border);margin:4px 6px; }
+  body.light .user-menu-name, body.light .user-menu-item{ color:#1d2127; }
+
+  /* --- faixa de saudação: formato original; título "Ferramentas Farmacêuticas" removido --- */
+  #panel-mais{ margin-top:26px; }
+  @media (max-width:640px){ #panel-mais{ margin-top:18px; } }
+
+  /* --- TESTE 08/12/2026: estilo WeMEDS ---
+     Botões com tamanho máximo fixo, distribuídos de borda a borda da área de
+     conteúdo (sobra dividida entre eles); Favoritos/Notas e bloco inferior
+     com ~80% dessa largura, centralizados. Versão anterior (caixas alinhadas
+     aos botões das pontas): index_versao-caixas-alinhadas-20261208.html.bak */
+  :root{ --fp-grade:min(1560px, 100%); --fp-card-max:210px; }
+  .tools-hub-grid{
+    width:100% !important; max-width:var(--fp-grade) !important;
+    margin-left:auto !important; margin-right:auto !important;
+    grid-template-columns:repeat(6, minmax(0, var(--fp-card-max))) !important;
+    justify-content:space-between !important;
+    column-gap:18px !important; row-gap:clamp(18px, 1.7vw, 26px) !important;
+  }
+  @media (max-width:1199.98px){ .tools-hub-grid{ grid-template-columns:repeat(4, minmax(0, var(--fp-card-max))) !important; } }
+  @media (max-width:900px){ .tools-hub-grid{ grid-template-columns:repeat(3, minmax(0, 230px)) !important; } }
+  @media (max-width:640px){ .tools-hub-grid{ grid-template-columns:repeat(4, minmax(0,1fr)) !important; column-gap:10px !important; row-gap:12px !important; } }
+  @media (max-width:440px){ .tools-hub-grid{ grid-template-columns:repeat(3, minmax(0,1fr)) !important; } }
+  .dash, .dash-bottom{
+    width:100% !important; max-width:calc(var(--fp-grade) * .8) !important;
+    margin-left:auto !important; margin-right:auto !important; box-sizing:border-box;
+  }
+  @media (max-width:1199.98px){ .dash, .dash-bottom{ max-width:calc(var(--fp-grade) * .86) !important; } }
+  @media (max-width:640px){ .dash, .dash-bottom{ max-width:100% !important; } }
+  .dash-grid{ grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important; gap:22px !important; }
+  @media (max-width:760px){ .dash-grid{ grid-template-columns:minmax(0,1fr) !important; gap:14px !important; } }
+
+  /* --- bordas dos botões (aro "game") desenhadas SEM border ---
+     Com o zoom:.9 da página, o Chrome arredonda a espessura de borda para
+     pixels inteiros (4px vira 3, 3px vira 2) e o aro ficava fino e irregular,
+     com o miolo desencaixado nos cantos. Agora o FUNDO do card é o aro e o
+     miolo fica recuado (inset) por cima, com raio = raio do card − recuo.
+     Posição não sofre esse arredondamento: o aro fica uniforme em qualquer
+     zoom, tamanho de tela e tema. --hub-r controla o arredondamento. */
+  html body .tools-hub-grid .tools-hub-card{
+    --hub-r:26px; border:0 !important; border-radius:var(--hub-r) !important;
+  }
+  @media (max-width:768px){ html body .tools-hub-grid .tools-hub-card{ --hub-r:18px; } }
+
+  /* tema escuro: aro 4px em cima e 3px nas laterais/embaixo */
+  html body:not(.light) .tools-hub-grid .tools-hub-card{
+    --aro:color-mix(in srgb, var(--hub-color) 70%, var(--card-border));
+    --ai:4px; --al:3px;
+    background:var(--aro) !important;
+  }
+  html body:not(.light) .tools-hub-grid .tools-hub-card:hover{ --aro:var(--hub-color); }
+  html body:not(.light) .tools-hub-grid .tools-hub-card-body{
+    inset:var(--ai) var(--al) var(--al) var(--al) !important;
+    border-radius:calc(var(--hub-r) - var(--al)) / calc(var(--hub-r) - var(--ai)) calc(var(--hub-r) - var(--ai)) calc(var(--hub-r) - var(--al)) calc(var(--hub-r) - var(--al)) !important;
+  }
+  @media (max-width:768px){ html body:not(.light) .tools-hub-grid .tools-hub-card{ --ai:3px; --al:2px; } }
+
+  /* tema claro: aro colorido 3px (base mais escura) + filete branco 3px */
+  html body.light .tools-hub-grid .tools-hub-card{
+    --aro:color-mix(in srgb, var(--hub-color) 88%, #141821 12%);
+    --aro-base:color-mix(in srgb, var(--hub-color) 62%, #141821 38%);
+    --a:3px; --f:3px;
+    background:linear-gradient(to top, var(--aro-base) 0 var(--a), var(--aro) var(--a) 100%) !important;
+  }
+  html body.light .tools-hub-grid .tools-hub-card:hover{ --aro:var(--hub-color); }
+  html body.light .tools-hub-grid .tools-hub-card-body{
+    inset:calc(var(--a) + var(--f)) !important;
+    border-radius:calc(var(--hub-r) - var(--a) - var(--f)) !important;
+    box-shadow:0 0 0 var(--f) #ffffff !important;
+    overflow:hidden;
+  }
+  @media (max-width:768px){ html body.light .tools-hub-grid .tools-hub-card{ --a:2px; --f:1.5px; } }
+
+  /* botões minúsculos (celular de 320px): palavras longas como "Medicamentosas" podem hifenizar */
+  @container (max-width:99.98px){ .tools-hub-card h3{ hyphens:auto; -webkit-hyphens:auto; overflow-wrap:anywhere; } }
+
+  /* --- 08/12/2026: acabamento ---
+     1) faixa de saudação com a mesma largura da grade de botões;
+     2) Favoritos e Notas com a mesma altura fixa e rolagem interna;
+     3) modelos de nota num menu "Modelos" ao lado de "Nova nota". */
+  .dashboard-head{ width:100%; max-width:var(--fp-grade); margin-left:auto; margin-right:auto; }
+  .dash-grid > .dash-card{ height:420px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--card-border) transparent; }
+  .dash-grid > .dash-card .fav-list, .dash-grid > .dash-card .notes-list{ max-height:none !important; flex:1 1 auto; min-height:0; overflow-y:auto; }
+  #panel-favoritos .fav-list:has(.fav-empty){ min-height:0 !important; }
+  #panel-notas .notes-list:has(.notes-empty){ display:flex; flex-direction:column; justify-content:center; }
+  @media (max-width:760px){ .dash-grid > .dash-card{ height:380px; } }
+
+  .notes-actions{ display:flex; gap:8px; align-items:stretch; margin-bottom:12px; flex:none; }
+  .notes-actions .notes-add-btn{ flex:1; margin:0 !important; }
+  .note-presets{ position:relative; flex:none; display:flex; }
+  .note-presets-btn{
+    display:flex; align-items:center; gap:6px; padding:0 12px; border-radius:10px; cursor:pointer;
+    font:inherit; font-size:12.5px; font-weight:600; color:var(--text-gray);
+    background:transparent; border:1px dashed var(--card-border);
+    transition:background-color .12s ease, border-color .12s ease, color .12s ease;
+  }
+  .note-presets-btn svg{ width:14px; height:14px; transition:transform .15s ease; }
+  .note-presets-btn:hover, .note-presets.open .note-presets-btn{ color:var(--red); border-color:rgba(228,23,44,.45); background:rgba(228,23,44,.08); }
+  .note-presets.open .note-presets-btn svg{ transform:rotate(180deg); }
+  .note-presets-pop{
+    position:absolute; top:calc(100% + 6px); right:0; z-index:50; width:250px; padding:6px;
+    display:flex; flex-direction:column; gap:6px; border-radius:12px;
+    background:var(--card-bg); border:1px solid var(--card-border);
+    box-shadow:0 16px 34px -12px rgba(0,0,0,.5);
+    opacity:0; visibility:hidden; transform:translateY(-4px);
+    transition:opacity .14s ease, transform .14s ease, visibility 0s linear .14s;
+  }
+  .note-presets.open .note-presets-pop{ opacity:1; visibility:visible; transform:none; transition:opacity .14s ease, transform .14s ease; }
+  body.light .note-presets-pop{ background:#fff; box-shadow:0 16px 34px -14px rgba(20,24,32,.25); }
+  .note-presets-pop .note-category-chip{ width:100%; box-shadow:none; }
+  .note-presets-pop .note-category-chip:hover{ transform:none; }
+  /* com o menu aberto, a caixa de Notas não corta a lista suspensa */
+  #panel-notas:has(.note-presets.open){ overflow:visible; }
+
+  /* --- janela "Meu uso" --- */
+  .about-modal.usage-modal{ max-width:620px; text-align:left; padding:26px 24px 22px; max-height:calc(100vh - 40px); overflow:auto; }
+  .usage-modal > h3{ font-family:var(--font-display); }
+  .usage-modal > p.usage-modal-sub{ margin-bottom:16px; font-size:13px; }
+  .usage-modal .dash-card{ box-shadow:none; }
+
+  /* 08/12/2026: cabeçalho centralizado no modo mobile (marca + botões). */
+  @media (max-width:760px){
+    header .brand{ width:100%; justify-content:center; }
+    .header-actions-wrap{ width:100%; align-items:center !important; }
+    .header-actions{ justify-content:center; }
+  }
 </style>
 </head>
 <body>
 <script>try{ if(localStorage.getItem('farmapratica-theme')==='light'){ document.body.classList.add('light'); } }catch(e){}</script>
 
-<div class="sidebar-backdrop" id="sidebar-backdrop" onclick="closeMobileMenu()"></div>
-<aside class="sidebar" id="sidebar">
-  <div class="sidebar-top">
-
-    <a href="#" class="sidebar-item active" id="side-inicio" onclick="sidebarNav(this,null);return false;">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7"/><path d="M5 9v11h14V9"/></svg>
-      <span>Início</span>
-    </a>
-    <a href="#" class="sidebar-item" id="side-notas" onclick="sidebarNav(this,'panel-notas');return false;">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-      <span>Notas</span>
-      <span class="sidebar-badge-dot" id="sidebar-notes-dot" style="display:none;"></span>
-    </a>
-    <a href="#" class="sidebar-item" id="side-favoritos" onclick="sidebarNav(this,'panel-favoritos');return false;">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-      <span>Favoritos</span>
-    </a>
-
-    <div class="sidebar-divider"></div>
-    <div class="sidebar-subheading">Ferramentas Farmacêuticas</div>
-    <a href="farmadesk/" class="sidebar-item tool-shortcut" style="--ts-color:var(--red);" onclick="closeMobileMenu()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-      <span>Guia de Dispensação</span>
-    </a>
-    <a href="medinter/" class="sidebar-item tool-shortcut" style="--ts-color:var(--c-cyan);" onclick="closeMobileMenu()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
-      <span>Substituição de Med.</span>
-    </a>
-    <a href="dosespediatricas/" class="sidebar-item tool-shortcut" style="--ts-color:var(--c-magenta);" onclick="closeMobileMenu()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/></svg>
-      <span>Cálculo de Doses</span>
-    </a>
-    <a href="receitas/" class="sidebar-item tool-shortcut" style="--ts-color:var(--c-green);" onclick="closeMobileMenu()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
-      <span>Receitas</span>
-    </a>
-    <a href="consultacontrolados/" class="sidebar-item tool-shortcut" style="--ts-color:var(--c-blue);" onclick="closeMobileMenu()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h8"/><polyline points="14 2 14 8 20 8"/><circle cx="17" cy="17" r="3"/><line x1="19.5" y1="19.5" x2="22" y2="22"/></svg>
-      <span>Controle especial</span>
-    </a>
-    <a href="checklist/" class="sidebar-item tool-shortcut" style="--ts-color:var(--c-amber);" onclick="closeMobileMenu()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      <span>Checklist de Rotina e Autoinspeção</span>
-    </a>
-    <a href="interacoes/" class="sidebar-item tool-shortcut" style="--ts-color:var(--c-teal);" onclick="closeMobileMenu()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-      <span>Interações Med.</span>
-    </a>
-    <a href="exames/" class="sidebar-item tool-shortcut" style="--ts-color:var(--c-purple);" onclick="closeMobileMenu()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.58 16.5h12.85"/></svg>
-      <span>Exames Laboratoriais</span>
-    </a>
-    <a href="consultorio/" class="sidebar-item tool-shortcut" style="--ts-color:var(--c-indigo);" onclick="closeMobileMenu()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>
-      <span>Consultório Farm.</span>
-    </a>
-    <a href="bulario/" class="sidebar-item tool-shortcut" style="--ts-color:var(--c-orange);" onclick="closeMobileMenu()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
-      <span>Bulário Farmacêutico</span>
-    </a>
-    <a href="desafio/" class="sidebar-item tool-shortcut" style="--ts-color:var(--c-lime);" onclick="closeMobileMenu()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-      <span>Desafio Clínico</span>
-    </a>
-    <a href="dicionario/" class="sidebar-item tool-shortcut" style="--ts-color:var(--c-sky);" onclick="closeMobileMenu()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7"/><path d="M9 11h7"/></svg>
-      <span>Dicionário Farmacêutico</span>
-    </a>
-
-  </div>
-
-  <div class="sidebar-bottom">
-    <div class="sidebar-profile">
-      <div class="avatar-circle" id="profile-avatar">VF</div>
-      <div class="sidebar-profile-info">
-        <div class="sidebar-profile-name" id="profile-name">Valberto Ferreira</div>
-        <div class="sidebar-profile-status"><span class="dot-green"></span>Ativo</div>
-      </div>
-      <!-- Ação de perfil: nome exibido na saudação e no rodapé do menu (salvo neste navegador) -->
-      <div class="sidebar-profile-actions">
-        <button type="button" onclick="openProfileModal()" title="Personalizar nome" aria-label="Personalizar nome">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </button>
-      </div>
-    </div>
-    <a href="#" class="btn btn-outline" onclick="openAboutModal();return false;" title="Idealizado por Valberto Ferreira | CRF-RN 7652">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-      <span>Sobre</span>
-    </a>
-  </div>
-</aside>
+<!-- 08/12/2026: menu lateral removido; o perfil foi para o menu do usuário no cabeçalho (#user-menu). -->
 
 <header>
   <div class="brand">
@@ -2740,9 +2915,6 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
   <div class="mobile-search-backdrop" id="mobile-search-backdrop" onclick="closeMobileSearch()"></div>
   <div class="header-actions-wrap">
     <div class="header-actions">
-      <button class="mobile-menu-btn" onclick="toggleMobileMenu()" title="Abrir menu" aria-label="Abrir menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
       <div class="color-theme-wrap" id="color-theme-wrap">
         <button class="color-theme-toggle" onclick="toggleColorThemePopover()" title="Cor de fundo" aria-label="Escolher cor de fundo">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 22C6.5 22 2 17.5 2 12S6.5 2 12 2c4.5 0 8 3 8 6.5a4.5 4.5 0 0 1-4.5 4.5h-1.3a1.5 1.5 0 0 0-1 2.6c.4.4.7.9.7 1.5 0 1.1-.9 2-2 2-.6 0-1.1-.3-1.5-.6"/></svg>
@@ -2782,16 +2954,30 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg>
         Modo Balcão
       </a>
-      <a href="#" class="btn btn-primary" onclick="openGuideModal();return false;" title="Guia rápido de uso das ferramentas">
+      <a href="#" class="btn btn-primary btn-guia" onclick="openGuideModal();return false;" title="Guia rápido de uso das ferramentas">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         Guia Rápido
       </a>
-      <a href="#" class="btn btn-outline" onclick="openAboutModal();return false;" title="Idealizado por Valberto Ferreira | CRF-RN 7652">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-        Sobre
-      </a>
+      <div class="user-menu" id="user-menu">
+        <button type="button" class="user-menu-btn" id="user-menu-btn" onclick="toggleUserMenu(event)" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu-pop" title="Sua conta">
+          <span class="user-menu-avatar" id="user-menu-avatar">VF</span>
+        </button>
+        <div class="user-menu-pop" id="user-menu-pop" role="menu" aria-label="Sua conta">
+          <div class="user-menu-head">
+            <div class="avatar-circle" id="profile-avatar">VF</div>
+            <div class="user-menu-id">
+              <div class="user-menu-name" id="profile-name">Valberto Ferreira</div>
+              <div class="user-menu-status"><span class="dot-green"></span>Ativo</div>
+            </div>
+          </div>
+          <button type="button" class="user-menu-item" role="menuitem" onclick="closeUserMenu();openProfileModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Preferências</span></button>
+          <button type="button" class="user-menu-item" role="menuitem" onclick="closeUserMenu();openUsageModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg><span>Meu uso</span></button>
+          <button type="button" class="user-menu-item" role="menuitem" onclick="closeUserMenu();openAboutModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Sobre</span></button>
+          <div class="user-menu-sep" role="separator"></div>
+          <button type="button" class="user-menu-item is-disabled" role="menuitem" aria-disabled="true" title="Disponível quando o login for ativado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Sair</span><em class="user-menu-soon">em breve</em></button>
+        </div>
+      </div>
     </div>
-    <p class="header-credit">Idealizado por Valberto Ferreira | CRF-RN 7652</p>
   </div>
 </header>
 
@@ -2819,155 +3005,150 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
 
     <!-- Ferramentas Farmacêuticas — nova seção central, protagonista da página -->
     <section class="tools-hub-section" id="panel-mais">
-      <div class="tools-hub-header">
-        <h2><span class="hub-sparkle"><img src="images/icone-farmacia-colorido.png" alt="" class="hub-pharm-icon"></span> FERRAMENTAS <span class="hub-accent-word">FARMACÊUTICAS</span><span class="hub-sparkle"><img src="images/icone-farmacia-colorido.png" alt="" class="hub-pharm-icon"></span></h2>
-        <div class="hub-header-divider"></div>
-        <p>Escolha uma ferramenta abaixo e tenha mais agilidade, segurança e respaldo técnico na sua rotina de balcão.</p>
-      </div>
       <div class="tools-hub-grid">
 
         <!-- 1. Guia de Dispensação -->
-        <a href="farmadesk/" class="tools-hub-card" style="--hub-color:var(--red);" id="tool-guia">
+        <a href="farmadesk/" class="tools-hub-card" style="--hub-color:var(--red);" id="tool-guia" title="Guia de Dispensação Farmacêutica: Orientação farmacêutica: condições, alertas e encaminhamento.">
           <div class="tools-hub-card-body">
           <div class="tools-hub-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
           </div>
           <h3>Guia de Dispensação Farmacêutica</h3>
-          <p>Orientação farmacêutica: condições, alertas e encaminhamento.</p>
+          <p>Condições, alertas e quando encaminhar</p>
           <span class="tools-hub-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </div>
         </a>
 
         <!-- 2. Substituição de Medicamentos Equivalentes -->
-        <a href="medinter/" class="tools-hub-card" style="--hub-color:var(--c-cyan);" id="tool-medinter">
+        <a href="medinter/" class="tools-hub-card" style="--hub-color:var(--c-cyan);" id="tool-medinter" title="Substituição de Medicamentos: Equivalentes por nome comercial, princípio ativo ou registro MS.">
           <div class="tools-hub-card-body">
           <div class="tools-hub-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
           </div>
           <h3>Substituição de Medicamentos</h3>
-          <p>Equivalentes por nome comercial, princípio ativo ou registro MS.</p>
+          <p>Genéricos e similares intercambiáveis</p>
           <span class="tools-hub-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </div>
         </a>
 
         <!-- 3. Cálculo de Doses -->
-        <a href="dosespediatricas/" class="tools-hub-card" style="--hub-color:var(--c-magenta);" id="tool-calc">
+        <a href="dosespediatricas/" class="tools-hub-card" style="--hub-color:var(--c-magenta);" id="tool-calc" title="Cálculo de Doses: Doses por peso e idade para todas as faixas etárias (pediátrico e adulto) com múltiplas formulações.">
           <div class="tools-hub-card-body">
           <div class="tools-hub-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><rect x="8" y="10" width="2" height="2" fill="currentColor" stroke="none"/><rect x="14" y="10" width="2" height="2" fill="currentColor" stroke="none"/><rect x="8" y="14" width="2" height="2" fill="currentColor" stroke="none"/><rect x="14" y="14" width="2" height="2" fill="currentColor" stroke="none"/><rect x="8" y="18" width="8" height="2" fill="currentColor" stroke="none"/></svg>
           </div>
           <h3>Cálculo de Doses</h3>
-          <p>Doses por peso e idade para todas as faixas etárias (pediátrico e adulto) com múltiplas formulações.</p>
+          <p>Dose por peso, idade e apresentação</p>
           <span class="tools-hub-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </div>
         </a>
 
         <!-- 4. Validador de Receitas -->
-        <a href="receitas/" class="tools-hub-card" style="--hub-color:var(--c-green);" id="tool-validador">
+        <a href="receitas/" class="tools-hub-card" style="--hub-color:var(--c-green);" id="tool-validador" title="Conferência de Receitas: Validação de receituário: tipo, validade e retenção.">
           <span class="tools-hub-soon-badge">Beta</span>
           <div class="tools-hub-card-body">
           <div class="tools-hub-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
           </div>
           <h3>Conferência de Receitas</h3>
-          <p>Validação de receituário: tipo, validade e retenção.</p>
+          <p>Tipo, validade e retenção da receita</p>
           <span class="tools-hub-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </div>
         </a>
 
         <!-- 5. Consulta por Medicamentos de Controle Especial -->
-        <a href="consultacontrolados/" class="tools-hub-card" style="--hub-color:var(--c-blue);" id="tool-consulta">
+        <a href="consultacontrolados/" class="tools-hub-card" style="--hub-color:var(--c-blue);" id="tool-consulta" title="Medicamentos de Controle Especial: Tipo de receita, validade, retenção e quantidade máxima.">
           <div class="tools-hub-card-body">
           <div class="tools-hub-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h8"/><polyline points="14 2 14 8 20 8"/><circle cx="17" cy="17" r="3"/><line x1="19.5" y1="19.5" x2="22" y2="22"/></svg>
           </div>
           <h3>Medicamentos de Controle Especial</h3>
-          <p>Tipo de receita, validade, retenção e quantidade máxima.</p>
+          <p>Portaria 344/98: receita, prazo e limite</p>
           <span class="tools-hub-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </div>
         </a>
 
         <!-- 6. Checklist de Rotina -->
-        <a href="checklist/" class="tools-hub-card" style="--hub-color:var(--c-amber);" id="tool-checklist">
+        <a href="checklist/" class="tools-hub-card" style="--hub-color:var(--c-amber);" id="tool-checklist" title="Checklist de Rotina e Autoinspeção: Conferência diária: temperatura, validades e boas práticas.">
           <div class="tools-hub-card-body">
           <div class="tools-hub-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           </div>
           <h3>Checklist de Rotina e Autoinspeção</h3>
-          <p>Conferência diária: temperatura, validades e boas práticas.</p>
+          <p>Temperatura, validades e boas práticas</p>
           <span class="tools-hub-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </div>
         </a>
 
         <!-- 7. Interações Medicamentosas -->
-        <a href="interacoes/" class="tools-hub-card" style="--hub-color:var(--c-teal);" id="tool-interacoes">
+        <a href="interacoes/" class="tools-hub-card" style="--hub-color:var(--c-teal);" id="tool-interacoes" title="Interações Medicamentosas: Consulte interações entre princípios ativos.">
           <div class="tools-hub-card-body">
           <div class="tools-hub-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           </div>
           <h3>Interações Medicamentosas</h3>
-          <p>Consulte interações entre princípios ativos.</p>
+          <p>Com medicamentos, alimentos e álcool</p>
           <span class="tools-hub-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </div>
         </a>
 
         <!-- 8. Exames Laboratoriais -->
-        <a href="exames/" class="tools-hub-card" style="--hub-color:var(--c-purple);" id="tool-exames">
+        <a href="exames/" class="tools-hub-card" style="--hub-color:var(--c-purple);" id="tool-exames" title="Exames Laboratoriais: Valores de referência e interpretação para apoio na prática.">
           <div class="tools-hub-card-body">
           <div class="tools-hub-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.58 16.5h12.85"/></svg>
           </div>
           <h3>Exames Laboratoriais</h3>
-          <p>Valores de referência e interpretação para apoio na prática.</p>
+          <p>Valores de referência e interpretação</p>
           <span class="tools-hub-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </div>
         </a>
 
         <!-- 9. Consultório Farmacêutico -->
-        <a href="consultorio/" class="tools-hub-card" style="--hub-color:var(--c-indigo);" id="tool-consultorio">
+        <a href="consultorio/" class="tools-hub-card" style="--hub-color:var(--c-indigo);" id="tool-consultorio" title="Consultório Farmacêutico: Serviços clínicos e cuidados de saúde no consultório.">
           <span class="tools-hub-soon-badge">Beta</span>
           <div class="tools-hub-card-body">
           <div class="tools-hub-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>
           </div>
           <h3>Consultório Farmacêutico</h3>
-          <p>Serviços clínicos e cuidados de saúde no consultório.</p>
+          <p>Consultas, SOAP e plano de cuidado</p>
           <span class="tools-hub-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </div>
         </a>
 
         <!-- 10. Bulário Farmacêutico -->
-        <a href="bulario/" class="tools-hub-card" style="--hub-color:var(--c-orange);" id="tool-bulario">
+        <a href="bulario/" class="tools-hub-card" style="--hub-color:var(--c-orange);" id="tool-bulario" title="Bulário Farmacêutico: Consulta rápida a informações essenciais sobre medicamentos.">
           <div class="tools-hub-card-body">
           <div class="tools-hub-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
           </div>
           <h3>Bulário Farmacêutico</h3>
-          <p>Consulta rápida a informações essenciais sobre medicamentos.</p>
+          <p>O essencial da bula, em segundos</p>
           <span class="tools-hub-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </div>
         </a>
 
         <!-- 11. Desafio Clínico  -->
-        <a href="desafio/" class="tools-hub-card" style="--hub-color:var(--c-lime);" id="tool-desafio">
+        <a href="desafio/" class="tools-hub-card" style="--hub-color:var(--c-lime);" id="tool-desafio" title="Desafio Clínico: Pratique identificação de condições e tomada de decisão.">
           <div class="tools-hub-card-body">
           <div class="tools-hub-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
           </div>
           <h3>Desafio Clínico</h3>
-          <p>Pratique identificação de condições e tomada de decisão.</p>
+          <p>Casos práticos para treinar decisões</p>
           <span class="tools-hub-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </div>
         </a>
 
         <!-- 12. Dicionário Farmacêutico (em breve — sem página própria ainda) -->
-        <a href="dicionario/" class="tools-hub-card" style="--hub-color:var(--c-sky);" id="tool-dicionario">
+        <a href="dicionario/" class="tools-hub-card" style="--hub-color:var(--c-sky);" id="tool-dicionario" title="Dicionário Farmacêutico: Termos e definições essenciais da farmacologia e prática.">
           <div class="tools-hub-card-body">
           <div class="tools-hub-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7"/><path d="M9 11h7"/></svg>
           </div>
           <h3>Dicionário Farmacêutico</h3>
-          <p>Termos e definições essenciais da farmacologia e prática.</p>
+          <p>Termos da farmacologia e da prática</p>
           <span class="tools-hub-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
         </div>
         </a>
@@ -2994,24 +3175,32 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
             <div class="dash-title"><h3>Notas de Rotina</h3><p>Lembretes e checklists do balcão</p></div>
           </div>
           <!-- Chips de categoria: preenchem o título ao criar uma nova nota (atalhos, não uma segunda fonte de dados) -->
-          <div class="note-category-row">
-            <button type="button" class="note-category-chip" style="--chip-color:#e4172c" onclick="quickAddNotePreset('atividades')">
-              <span class="chip-title">Atividades do Dia</span><span class="chip-desc">Planejamento e lembretes da rotina</span>
-            </button>
-            <button type="button" class="note-category-chip" style="--chip-color:#3b82f6" onclick="quickAddNotePreset('estoque')">
-              <span class="chip-title">Controle de Estoque</span><span class="chip-desc">Pontos de atenção e conferências</span>
-            </button>
-            <button type="button" class="note-category-chip" style="--chip-color:#22c55e" onclick="quickAddNotePreset('orientacoes')">
-              <span class="chip-title">Orientações Farmacêuticas</span><span class="chip-desc">Dicas e lembretes para o balcão</span>
-            </button>
-            <button type="button" class="note-category-chip" style="--chip-color:#a855f7" onclick="quickAddNotePreset('documentos')">
-              <span class="chip-title">Documentos e Registros</span><span class="chip-desc">Anotações e registros importantes</span>
-            </button>
-          </div>
-          <button class="notes-add-btn" onclick="toggleNoteForm()">
+          <div class="notes-actions">
+            <button class="notes-add-btn" onclick="toggleNoteForm()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             <span id="notes-add-btn-label">Nova nota</span>
           </button>
+            <div class="note-presets" id="note-presets">
+              <button type="button" class="note-presets-btn" id="note-presets-btn" onclick="toggleNotePresets(event)" aria-haspopup="menu" aria-expanded="false" title="Criar nota a partir de um modelo">
+                <span>Modelos</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="note-presets-pop" role="menu" aria-label="Modelos de nota">
+            <button type="button" class="note-category-chip" role="menuitem" style="--chip-color:#e4172c" onclick="closeNotePresets();quickAddNotePreset('atividades')">
+              <span class="chip-title">Atividades do Dia</span><span class="chip-desc">Planejamento e lembretes da rotina</span>
+            </button>
+            <button type="button" class="note-category-chip" role="menuitem" style="--chip-color:#3b82f6" onclick="closeNotePresets();quickAddNotePreset('estoque')">
+              <span class="chip-title">Controle de Estoque</span><span class="chip-desc">Pontos de atenção e conferências</span>
+            </button>
+            <button type="button" class="note-category-chip" role="menuitem" style="--chip-color:#22c55e" onclick="closeNotePresets();quickAddNotePreset('orientacoes')">
+              <span class="chip-title">Orientações Farmacêuticas</span><span class="chip-desc">Dicas e lembretes para o balcão</span>
+            </button>
+            <button type="button" class="note-category-chip" role="menuitem" style="--chip-color:#a855f7" onclick="closeNotePresets();quickAddNotePreset('documentos')">
+              <span class="chip-title">Documentos e Registros</span><span class="chip-desc">Anotações e registros importantes</span>
+            </button>
+          </div>
+            </div>
+          </div>
           <div class="note-form" id="note-form" style="display:none;">
             <input type="text" id="note-title-input" placeholder="Título da nota">
             <div class="note-type-toggle">
@@ -3039,53 +3228,10 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
           </div>
         </article>
 
-        <article class="dash-card dash-usage" id="panel-uso">
-          <div class="dash-head">
-            <span class="dash-ico" style="--ic:#22c55e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>
-            <div class="dash-title"><h3>Uso das ferramentas</h3><p>Tempo registrado automaticamente</p></div>
-            <div class="dash-seg" id="usage-period-toggle" data-active="day" role="group" aria-label="Período">
-              <button type="button" class="dash-seg-btn active" id="usage-period-btn-day" onclick="setUsagePeriod('day')">Hoje</button>
-              <button type="button" class="dash-seg-btn" id="usage-period-btn-week" onclick="setUsagePeriod('week')">Semana</button>
-            </div>
-          </div>
-          <div class="dash-usage-top">
-            <div class="dash-kpi">
-              <span class="dash-kpi-value" id="usage-time-value">0h00m</span>
-              <span class="dash-kpi-label" id="usage-time-label">tempo usando as ferramentas hoje</span>
-              <span class="dash-delta is-none" id="usage-time-delta"><span class="dash-delta-ico" id="usage-time-delta-ico"></span><span id="usage-time-delta-text">ainda sem histórico suficiente</span></span>
-            </div>
-            <div class="dash-donut" id="usage-donut"></div>
-          </div>
-          <div id="usage-donut-wrap" class="dash-tool-list">
-            <!-- preenchido via JS com as 12 ferramentas -->
-          </div>
-        </article>
       </div>
     </section>
 
-    <!-- Banner institucional + atalhos (18/11/2026) -->
-    <div class="dash-bottom">
-      <section class="dash-banner">
-        <div class="dash-banner-text">
-          <span class="dash-eyebrow">FarmaPrática</span>
-          <h2>Da teoria à prática, em um só lugar.</h2>
-          <p>Ferramentas do dia a dia de balcão para decidir mais rápido, com respaldo técnico e legislação sempre à mão.</p>
-          <button type="button" class="dash-banner-cta" onclick="openAboutModal()">Conheça o projeto
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </button>
-        </div>
-        <div class="dash-banner-visual" aria-hidden="true"></div>
-      </section>
-
-      <aside class="dash-tips" aria-label="Atalhos e dicas">
-        <h3>Atalhos e dicas</h3>
-        <ul>
-          <li><span class="dash-tip-key"><kbd>Ctrl</kbd><kbd>K</kbd></span><span>Busca global por medicamento ou condição em todas as ferramentas.</span></li>
-          <li><span class="dash-tip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></span><span>O tema claro ou escuro escolhido vale para todas as ferramentas.</span></li>
-          <li><span class="dash-tip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span><span>Favorite itens dentro das ferramentas para encontrá-los aqui.</span></li>
-        </ul>
-      </aside>
-    </div>
+    <!-- 08/12/2026: bloco "Da teoria à prática" + "Atalhos e dicas" removido (o conteúdo já está na janela Sobre e no Guia Rápido). -->
 
   </div>
 </main>
@@ -3196,6 +3342,38 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
   </div>
 </div>
 
+
+<!-- 08/12/2026: "Meu uso" (aberto pelo menu do usuário): uso individual das ferramentas -->
+<div class="about-backdrop" id="usage-backdrop" onclick="if(event.target===this)closeUsageModal()">
+  <div class="about-modal usage-modal" role="dialog" aria-modal="true" aria-labelledby="usage-modal-title">
+    <button class="about-close" onclick="closeUsageModal()" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <h3 id="usage-modal-title">Meu <span>uso</span></h3>
+    <p class="usage-modal-sub">Seu tempo em cada ferramenta, registrado automaticamente neste navegador.</p>
+    <article class="dash-card dash-usage" id="panel-uso">
+          <div class="dash-head">
+            <span class="dash-ico" style="--ic:#22c55e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>
+            <div class="dash-title"><h3>Uso das ferramentas</h3><p>Tempo registrado automaticamente</p></div>
+            <div class="dash-seg" id="usage-period-toggle" data-active="day" role="group" aria-label="Período">
+              <button type="button" class="dash-seg-btn active" id="usage-period-btn-day" onclick="setUsagePeriod('day')">Hoje</button>
+              <button type="button" class="dash-seg-btn" id="usage-period-btn-week" onclick="setUsagePeriod('week')">Semana</button>
+            </div>
+          </div>
+          <div class="dash-usage-top">
+            <div class="dash-kpi">
+              <span class="dash-kpi-value" id="usage-time-value">0h00m</span>
+              <span class="dash-kpi-label" id="usage-time-label">tempo usando as ferramentas hoje</span>
+              <span class="dash-delta is-none" id="usage-time-delta"><span class="dash-delta-ico" id="usage-time-delta-ico"></span><span id="usage-time-delta-text">ainda sem histórico suficiente</span></span>
+            </div>
+            <div class="dash-donut" id="usage-donut"></div>
+          </div>
+          <div id="usage-donut-wrap" class="dash-tool-list">
+            <!-- preenchido via JS com as 12 ferramentas -->
+          </div>
+        </article>
+  </div>
+</div>
 <div class="about-backdrop" id="profile-backdrop" onclick="if(event.target===this)closeProfileModal()">
   <div class="about-modal profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-title">
     <button class="about-close" onclick="closeProfileModal()" aria-label="Fechar">
@@ -3455,13 +3633,34 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
   }
 
   // ---------- MENU MOBILE ----------
-  function toggleMobileMenu(){
-    document.getElementById('sidebar').classList.toggle('mobile-open');
-    document.getElementById('sidebar-backdrop').classList.toggle('mobile-open');
+  /* 08/12/2026: menu lateral removido; funções mantidas sem efeito para não quebrar chamadas antigas */
+  function toggleMobileMenu(){}
+  function closeMobileMenu(){}
+
+  // ---------- MENU DO USUÁRIO (cabeçalho) ----------
+  function toggleUserMenu(e){
+    if(e) e.stopPropagation();
+    var m=document.getElementById('user-menu'); if(!m) return;
+    var abrir=!m.classList.contains('open');
+    m.classList.toggle('open',abrir);
+    document.getElementById('user-menu-btn').setAttribute('aria-expanded',abrir?'true':'false');
   }
-  function closeMobileMenu(){
-    document.getElementById('sidebar').classList.remove('mobile-open');
-    document.getElementById('sidebar-backdrop').classList.remove('mobile-open');
+  function closeUserMenu(){
+    var m=document.getElementById('user-menu'); if(!m) return;
+    m.classList.remove('open');
+    var b=document.getElementById('user-menu-btn'); if(b) b.setAttribute('aria-expanded','false');
+  }
+  document.addEventListener('click',function(e){
+    var m=document.getElementById('user-menu');
+    if(m && m.classList.contains('open') && !m.contains(e.target)) closeUserMenu();
+  });
+  // ---------- MEU USO (janela) ----------
+  function openUsageModal(){
+    document.getElementById('usage-backdrop').classList.add('open');
+    try{ if(typeof renderUsageTimeCard==='function') renderUsageTimeCard(); if(typeof renderUsageBreakdown==='function') renderUsageBreakdown(); }catch(e){}
+  }
+  function closeUsageModal(){
+    var b=document.getElementById('usage-backdrop'); if(b) b.classList.remove('open');
   }
 
   // ---------- BUSCA GLOBAL (cross-tool) ----------
@@ -3867,6 +4066,8 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
       var parts = nome.replace(/^(dr|dra|farm)\.?\s+/i,'').split(/\s+/).filter(Boolean);
       av.textContent = ((parts[0]||'')[0] + (parts.length>1 ? parts[parts.length-1][0] : '')).toUpperCase();
     }
+    var ub = document.getElementById('user-menu-avatar');
+    if(ub && av) ub.textContent = av.textContent;
     if(typeof updateGreeting === 'function') updateGreeting();
   }
   function openProfileModal(){
@@ -3901,7 +4102,7 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
     document.getElementById('guide-backdrop').classList.remove('open');
   }
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape'){ closeAboutModal(); closeGuideModal(); closeProfileModal(); }
+    if(e.key === 'Escape'){ closeAboutModal(); closeGuideModal(); closeProfileModal(); closeUsageModal(); closeUserMenu(); }
   });
 
   // ---------- FONTES CONHECIDAS (ícones por ferramenta de origem) ----------
@@ -4254,6 +4455,20 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
     orientacoes: {title:'Orientações Farmacêuticas'},
     documentos:  {title:'Documentos e Registros'}
   };
+  // 08/12/2026: menu "Modelos" ao lado de "Nova nota"
+  function toggleNotePresets(e){
+    if(e) e.stopPropagation();
+    var w=document.getElementById('note-presets'); if(!w) return;
+    var abrir=!w.classList.contains('open'); w.classList.toggle('open',abrir);
+    var b=document.getElementById('note-presets-btn'); if(b) b.setAttribute('aria-expanded',abrir?'true':'false');
+  }
+  function closeNotePresets(){
+    var w=document.getElementById('note-presets'); if(!w) return;
+    w.classList.remove('open');
+    var b=document.getElementById('note-presets-btn'); if(b) b.setAttribute('aria-expanded','false');
+  }
+  document.addEventListener('click',function(e){ var w=document.getElementById('note-presets'); if(w&&w.classList.contains('open')&&!w.contains(e.target)) closeNotePresets(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeNotePresets(); });
   function quickAddNotePreset(key){
     var preset = NOTE_PRESETS[key];
     if(!preset) return;
@@ -4464,5 +4679,151 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
   // nativamente pelo navegador a cada repintura.
 </script>
 
+<script>
+/* 08/12/2026: neonRitmo, brilho que dá uma volta no contorno do cabeçalho e do banner.
+
+   ===== AJUSTES (altere só os números abaixo) =====================================
+   ESPERA_ANTES_DE_APARECER_MS  Tempo com o brilho apagado entre uma volta e outra
+                                (1000 = 1 segundo).
+   DURACAO_DA_VOLTA_MS          Quanto tempo o brilho leva para dar a volta inteira.
+                                Use 0 para calcular pela VELOCIDADE_SE_DURACAO_ZERO.
+   VELOCIDADE_SE_DURACAO_ZERO   Só vale com DURACAO_DA_VOLTA_MS = 0: velocidade do
+                                brilho em pixels por segundo.
+   PAUSA_NO_CENTRO              Quanto o brilho "segura" no meio das bordas compridas:
+                                0 = velocidade igual o tempo todo;
+                                1 = pausa forte no centro (efeito original).
+                                Valores intermediários (ex.: 0.5) ficam no meio-termo.
+   TEMPO_PARA_ACENDER_E_APAGAR_MS  Suavidade do acender (início) e do apagar (fim).
+   TAMANHO_DO_RASTRO_PX         Comprimento do rastro atrás da luz, em pixels
+                                (limitado automaticamente a 1/4 do contorno).
+   QUALIDADE_DO_MOVIMENTO       Número de pontos calculados por volta (mais = mais
+                                suave; 300 a 600 é suficiente).
+   ================================================================================ */
+(function(){
+  var ESPERA_ANTES_DE_APARECER_MS    = 5000;
+  var DURACAO_DA_VOLTA_MS            = 3000;
+  var VELOCIDADE_SE_DURACAO_ZERO     = 400;
+  var PAUSA_NO_CENTRO                = 1;
+  var TEMPO_PARA_ACENDER_E_APAGAR_MS = 1;
+  var TAMANHO_DO_RASTRO_PX           = 5000;
+  var QUALIDADE_DO_MOVIMENTO         = 600;
+
+  var anims=[];
+  if(!window.CSS||!CSS.supports||(!CSS.supports('mask-composite','exclude')&&!CSS.supports('-webkit-mask-composite','xor'))) return;
+  try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){}
+  if(!Element.prototype.animate) return;
+
+  /* ponto do contorno a "d" px do canto sup. esquerdo, sentido horário */
+  function ponto(w,h,d){
+    if(d<w) return [d,0]; d-=w;
+    if(d<h) return [w,d]; d-=h;
+    if(d<w) return [w-d,h]; d-=w;
+    return [0,h-d];
+  }
+  /* ângulo (0deg = para cima, horário) do ponto "d" visto do centro */
+  function ang(w,h,d){ var p=ponto(w,h,d), th=Math.atan2(p[0]-w/2,-(p[1]-h/2))*180/Math.PI; return th<0?th+360:th; }
+  /* inverso: distância no contorno do ponto atingido pelo ângulo "th" */
+  function dist(w,h,th){
+    var r=th*Math.PI/180, sx=Math.sin(r), sy=-Math.cos(r);
+    var t=Math.min(Math.abs(sx)>1e-9?(w/2)/Math.abs(sx):Infinity, Math.abs(sy)>1e-9?(h/2)/Math.abs(sy):Infinity);
+    var x=Math.min(w,Math.max(0,w/2+t*sx)), y=Math.min(h,Math.max(0,h/2+t*sy)), e=0.5;
+    if(y<=e) return x;
+    if(x>=w-e) return w+y;
+    if(y>=h-e) return w+h+(w-x);
+    return 2*w+h+(h-y);
+  }
+  function montar(el){
+    var w=el.offsetWidth, h=el.offsetHeight; if(!w||!h) return null;
+    var N=Math.max(60,QUALIDADE_DO_MOVIMENTO|0), FADE=TEMPO_PARA_ACENDER_E_APAGAR_MS;
+    var k=Math.max(0,Math.min(1,PAUSA_NO_CENTRO));
+    var per=2*(w+h);
+    var passe=DURACAO_DA_VOLTA_MS>0?DURACAO_DA_VOLTA_MS:Math.max(1000, per/VELOCIDADE_SE_DURACAO_ZERO*1000);
+    var T=ESPERA_ANTES_DE_APARECER_MS+passe;
+    var cauda=Math.min(TAMANHO_DO_RASTRO_PX, per*.25);
+    var th0=ang(w,h,0);
+    var kf=[], prev=null, acc=0, dAprev=0;
+    for(var i=0;i<=N;i++){
+      var u=i/N;
+      /* percurso angular (pausa no centro), desenrolado a partir do início */
+      var dA=(i===N)?per:dist(w,h,(th0+360*u)%360);
+      if(i>0){ while(dA<dAprev-per/2) dA+=per; } dAprev=dA;
+      /* mistura: 0 = velocidade constante, 1 = angular */
+      var dd=(1-k)*per*u+k*dA, d=((dd%per)+per)%per, th=ang(w,h,d);
+      if(prev!==null){ var df=th-prev; while(df<0) df+=360; if(df>180&&i===N) df-=360; acc+=df; } else acc=th;
+      prev=th;
+      /* rastro nasce com zero e cresce com o percurso (evita acender o lado esquerdo no início) */
+      var ce=Math.min(cauda,dd), tl=2;
+      if(ce>=1){ tl=th-ang(w,h,(d-ce+per)%per); while(tl<0) tl+=360; tl=Math.max(2,Math.min(tl,300)); }
+      var t=passe*u, a=FADE>0?Math.max(0,Math.min(1,t/FADE,(passe-t)/FADE)):((i===0||i===N)?0:1);
+      kf.push({offset:(ESPERA_ANTES_DE_APARECER_MS+t)/T,'--neon-angle':acc+'deg','--neon-tail':tl+'deg','--neon-a':a});
+    }
+    kf.unshift({offset:0,'--neon-angle':kf[0]['--neon-angle'],'--neon-tail':kf[0]['--neon-tail'],'--neon-a':0});
+    return el.animate(kf,{duration:T,iterations:Infinity,pseudoElement:'::before',easing:'linear'});
+  }
+  function iniciar(){
+    var alvo=[document.querySelector('header'),document.querySelector('.institutional-banner')];
+    var ok=false;
+    anims.forEach(function(a){ try{a.cancel();}catch(e){} }); anims=[];
+    try{
+      alvo.forEach(function(el){ if(!el) return; var a=montar(el); if(a){anims.push(a); ok=true;} });
+    }catch(e){ ok=false; anims.forEach(function(a){try{a.cancel();}catch(e2){}}); anims=[]; }
+    document.documentElement.classList.toggle('neon-js',ok);
+  }
+  var tmr; window.addEventListener('resize',function(){ clearTimeout(tmr); tmr=setTimeout(iniciar,300); });
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',iniciar); else iniciar();
+})();
+</script>
+<script>
+/* 08/12/2026: ajusteTextoCards, garante que título (até 2 linhas, ou 3 nos cards
+   estreitos) e descrição (até 2 linhas) caibam em cada card de ferramenta. O
+   tamanho definido no CSS é o máximo; se o texto não couber (tema claro, outra
+   fonte, zoom, largura da tela), a letra daquele card é reduzida aos poucos até
+   caber. Recalcula ao redimensionar, ao trocar o tema e quando as fontes carregam. */
+(function(){
+  var MIN_TITULO_PX=8, MIN_DESCRICAO_PX=9, PASSO=0.25;
+  /* compara tudo em getBoundingClientRect (mesma escala, já com o zoom:.9 da página) */
+  function cabeTitulo(h){
+    var r=document.createRange(); r.selectNodeContents(h); var t=r.getBoundingClientRect(), e=h.getBoundingClientRect();
+    return t.top>=e.top-0.5 && t.bottom<=e.bottom+0.5 && t.left>=e.left-0.5 && t.right<=e.right+0.5;
+  }
+  function cabeDescricao(p){
+    var e=p.getBoundingClientRect(), larg=p.clientWidth, old=p.style.cssText;
+    p.style.setProperty('-webkit-line-clamp','unset','important');
+    p.style.setProperty('display','block','important');
+    p.style.setProperty('height','auto','important');
+    var total=p.getBoundingClientRect().height, sw=p.scrollWidth;
+    p.style.cssText=old;
+    return total<=e.height+0.5 && sw<=larg+1;
+  }
+  /* min: menor letra aceitável; esconderSeNaoCouber: a descrição some (só naquele
+     tamanho de card) se nem com a letra mínima ela couber, liberando espaço. */
+  function ajustar(el,cabe,min,esconderSeNaoCouber){
+    el.style.removeProperty('font-size');
+    if(el.hasAttribute('data-oculto-ajuste')){ el.style.removeProperty('display'); el.removeAttribute('data-oculto-ajuste'); }
+    if(!el.clientHeight || getComputedStyle(el).display==='none') return;
+    var fs=parseFloat(getComputedStyle(el).fontSize), n=0;
+    while(!cabe(el) && fs>min && n<80){ fs=Math.max(min,fs-PASSO); n++; el.style.setProperty('font-size',fs+'px','important'); }
+    if(esconderSeNaoCouber && !cabe(el)){ el.style.setProperty('display','none','important'); el.setAttribute('data-oculto-ajuste',''); }
+  }
+  function tudo(){
+    document.querySelectorAll('.tools-hub-card').forEach(function(c){
+      var h=c.querySelector('h3'), p=c.querySelector('p');
+      if(p) ajustar(p,cabeDescricao,MIN_DESCRICAO_PX,true);
+      if(h) ajustar(h,cabeTitulo,MIN_TITULO_PX,false);
+    });
+  }
+  var pend=false;
+  function agendar(){ if(pend) return; pend=true; requestAnimationFrame(function(){ pend=false; try{ tudo(); }catch(e){} }); }
+  function iniciar(){
+    agendar();
+    try{ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(agendar); }catch(e){}
+    window.addEventListener('load',agendar);
+    window.addEventListener('resize',agendar);
+    try{ new MutationObserver(agendar).observe(document.body,{attributes:true,attributeFilter:['class']}); }catch(e){}
+    try{ var g=document.querySelector('.tools-hub-grid'); if(g&&window.ResizeObserver) new ResizeObserver(agendar).observe(g); }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',iniciar); else iniciar();
+})();
+</script>
 </body>
 </html>
