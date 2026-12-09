@@ -133,6 +133,10 @@
       "categoria": "Receituário e Dispensação"
     },
     {
+      "texto": "Dispensação por solicitação remota (telefone, internet ou aplicativo), quando realizada, com pedidos registrados, receita apresentada e avaliada pelo farmacêutico antes da entrega e sem venda remota de controlados",
+      "categoria": "Receituário e Dispensação"
+    },
+    {
       "texto": "Armário/cofre de controlados mantido fechado, com chaves sob responsabilidade do RT ou substituto",
       "categoria": "Medicamentos Controlados"
     },
@@ -149,7 +153,7 @@
       "categoria": "Medicamentos Controlados"
     },
     {
-      "texto": "Transmissão dos arquivos ao SNGPC realizada dentro do prazo vigente",
+      "texto": "Arquivos do SNGPC transmitidos no intervalo de no mínimo 1 e no máximo 7 dias consecutivos, mesmo sem movimentação de estoque no período",
       "categoria": "Medicamentos Controlados"
     },
     {
@@ -166,6 +170,10 @@
     },
     {
       "texto": "Notas fiscais de aquisição de controlados conferidas no recebimento e arquivadas junto à escrituração",
+      "categoria": "Medicamentos Controlados"
+    },
+    {
+      "texto": "Inutilização e descarte de controlados e antimicrobianos vencidos ou avariados conforme a legislação de resíduos de serviços de saúde, com a perda escriturada e o comprovante de destinação arquivado",
       "categoria": "Medicamentos Controlados"
     },
     {
@@ -225,6 +233,10 @@
       "categoria": "Estoque e Organização"
     },
     {
+      "texto": "Área de armazenamento protegida da luz solar direta, da umidade e do calor, com capacidade suficiente para guardar todas as categorias de produtos de forma ordenada",
+      "categoria": "Estoque e Organização"
+    },
+    {
       "texto": "Sala/espaço de serviços farmacêuticos organizado e com privacidade adequada",
       "categoria": "Serviços Farmacêuticos"
     },
@@ -262,6 +274,18 @@
     },
     {
       "texto": "Declaração de Serviço Farmacêutico entregue ao usuário após cada serviço prestado (PA, glicemia, administração de medicamentos, etc.), com cópia/registro mantido",
+      "categoria": "Serviços Farmacêuticos"
+    },
+    {
+      "texto": "Ambiente de serviços farmacêuticos separado da dispensação e da circulação geral, sem acesso ao sanitário por dentro dele, com lavatório (água corrente, sabonete líquido, toalha descartável e gel antisséptico) e lixeira com pedal e tampa",
+      "categoria": "Serviços Farmacêuticos"
+    },
+    {
+      "texto": "Limpeza do ambiente de serviços registrada diariamente no início e no fim do expediente, repetida antes de cada atendimento e reavaliada após cada serviço",
+      "categoria": "Serviços Farmacêuticos"
+    },
+    {
+      "texto": "Conjunto de materiais de primeiros socorros identificado e de fácil acesso no ambiente de serviços farmacêuticos",
       "categoria": "Serviços Farmacêuticos"
     },
     {
@@ -345,7 +369,7 @@
       "categoria": "Estrutura Física e Instalações"
     },
     {
-      "texto": "Sanitário de fácil acesso, com pia, água corrente, sabão líquido e lixeira, em boas condições de limpeza",
+      "texto": "Sanitário de fácil acesso, com pia, água corrente, sabonete líquido, toalha descartável de uso individual e lixeira com pedal e tampa, em boas condições de limpeza",
       "categoria": "Estrutura Física e Instalações"
     },
     {
@@ -382,6 +406,14 @@
     },
     {
       "texto": "Sinalização de atendimento prioritário (idosos, gestantes, pessoas com deficiência) visível e conhecida pela equipe",
+      "categoria": "Estrutura Física e Instalações"
+    },
+    {
+      "texto": "Ventilação e iluminação compatíveis com as atividades desenvolvidas em cada ambiente",
+      "categoria": "Estrutura Física e Instalações"
+    },
+    {
+      "texto": "Desratização e desinsetização executadas por empresa licenciada, com certificado de execução arquivado no estabelecimento",
       "categoria": "Estrutura Física e Instalações"
     },
     {
@@ -430,6 +462,10 @@
     },
     {
       "texto": "Dados pessoais e de saúde dos pacientes (receitas, cadastros, registros de serviços) protegidos, com acesso restrito e sigilo profissional",
+      "categoria": "Responsabilidade Técnica e Equipe"
+    },
+    {
+      "texto": "Registros de treinamento completos: atividade realizada, data, carga horária, conteúdo, funcionários treinados com assinatura, responsável pelo treinamento e resultado da avaliação",
       "categoria": "Responsabilidade Técnica e Equipe"
     },
     {

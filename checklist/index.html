@@ -1702,7 +1702,11 @@ const DATA = {
         { id:'r17', texto:'Bula impressa disponibilizada ao paciente sempre que solicitada, mesmo quando o estabelecimento adota bula digital (QR Code) do projeto-piloto da Anvisa', crit:'media',
           motivo:'A bula digital ainda é um piloto de implementação gradual; a dispensa da via impressa é restrita a hipóteses específicas, e a via física deve ser fornecida quando pedida pelo paciente, pelo prescritor ou pelo estabelecimento.',
           correcao:'Manter estoque de bulas impressas disponível e orientar a equipe a fornecê-las sempre que solicitado, independentemente do uso de QR Code.',
-          normas:['rdc885_2024'] }
+          normas:['rdc885_2024'] },
+        { id:'r18', texto:'Dispensação por solicitação remota (telefone, internet ou aplicativo), quando realizada, com pedidos registrados, receita apresentada e avaliada pelo farmacêutico antes da entrega e sem venda remota de controlados', crit:'alta',
+          motivo:'A RDC 44/2009 só permite a solicitação remota em farmácias e drogarias abertas ao público com farmacêutico presente, exige o registro dos pedidos e veda a comercialização de controlados solicitados por meio remoto.',
+          correcao:'Registrar cada pedido remoto, condicionar a entrega de medicamentos de prescrição à apresentação e avaliação da receita, bloquear controlados nos canais remotos e garantir transporte que preserve a qualidade.',
+          normas:['rdc44_2009','portaria344_1998'] }
       ]
     },
     {
@@ -1724,8 +1728,8 @@ const DATA = {
           motivo:'O arquivamento organizado é exigido para fins de fiscalização e rastreabilidade.',
           correcao:'Reorganizar o arquivo por data/tipo de receita e verificar o prazo mínimo de guarda aplicável.',
           normas:['portaria344_1998'] },
-        { id:'c5', texto:'Transmissão dos arquivos ao SNGPC realizada dentro do prazo vigente', crit:'alta',
-          motivo:'O atraso na transmissão, quando exigida, é infração sanitária passível de penalidade.',
+        { id:'c5', texto:'Arquivos do SNGPC transmitidos no intervalo de no mínimo 1 e no máximo 7 dias consecutivos, mesmo sem movimentação de estoque no período', crit:'alta',
+          motivo:'A transmissão ao SNGPC voltou a ser obrigatória (retomada gradual por região desde 2025, após a suspensão da RDC 586/2021); o atraso ou a falta de envio, mesmo sem movimentação, é infração sanitária.',
           correcao:'Regularizar a transmissão pendente e verificar a causa do atraso (conectividade, erro de sistema etc.).',
           normas:['rdc22_2014'] },
         { id:'c6', texto:'Antimicrobianos e agonistas de GLP-1 escriturados no SNGPC, com as receitas retidas arquivadas por 2 anos', crit:'alta',
@@ -1743,7 +1747,11 @@ const DATA = {
         { id:'c9', texto:'Notas fiscais de aquisição de controlados conferidas no recebimento e arquivadas junto à escrituração', crit:'media',
           motivo:'A entrada no estoque e no SNGPC depende de documento de aquisição válido; sem ele, não há rastreabilidade do produto controlado.',
           correcao:'Conferir NF, produto, lote e quantidade antes da entrada no armário de controlados e arquivar a nota junto aos registros do SNGPC.',
-          normas:['portaria344_1998','rdc22_2014'] }
+          normas:['portaria344_1998','rdc22_2014'] },
+        { id:'c10', texto:'Inutilização e descarte de controlados e antimicrobianos vencidos ou avariados conforme a legislação de resíduos de serviços de saúde, com a perda escriturada e o comprovante de destinação arquivado', crit:'alta',
+          motivo:'Medicamentos controlados descartados sem registro geram divergência entre estoque físico e escriturado e risco de desvio; o descarte inadequado também é infração ambiental e sanitária.',
+          correcao:'Segregar os itens, registrar a perda na escrituração (SNGPC), encaminhar para empresa de coleta licenciada conforme o PGRSS e arquivar o comprovante de destinação final.',
+          normas:['portaria344_1998','rdc22_2014','rdc222_2018'] }
       ]
     },
     {
@@ -1809,7 +1817,11 @@ const DATA = {
         { id:'e9', texto:'Termolábeis conferidos na chegada: transporte refrigerado verificado (embalagem térmica/indicador de temperatura) e armazenamento imediato em 2–8 °C', crit:'alta',
           motivo:'A quebra da cadeia de frio durante o transporte compromete a estabilidade do medicamento antes mesmo de chegar à prateleira.',
           correcao:'Recusar ou segregar o recebimento sem condições adequadas de transporte, registrar a ocorrência e contatar o distribuidor; armazenar os aceitos na geladeira sem demora.',
-          normas:['rdc430_2020','rdc44_2009'] }
+          normas:['rdc430_2020','rdc44_2009'] },
+        { id:'e10', texto:'Área de armazenamento protegida da luz solar direta, da umidade e do calor, com capacidade suficiente para guardar todas as categorias de produtos de forma ordenada', crit:'media',
+          motivo:'Luz, umidade e calor degradam medicamentos; falta de espaço leva a produtos empilhados ou misturados, o que compromete a integridade e a rastreabilidade.',
+          correcao:'Instalar proteção contra incidência solar (película, persiana), afastar produtos de fontes de calor e reorganizar ou ampliar o espaço de armazenamento.',
+          normas:['rdc44_2009','rdc430_2020'] }
       ]
     },
     {
@@ -1854,7 +1866,19 @@ const DATA = {
         { id:'s10', texto:'Declaração de Serviço Farmacêutico entregue ao usuário após cada serviço prestado (PA, glicemia, administração de medicamentos, etc.), com cópia/registro mantido', crit:'media',
           motivo:'A RDC 44/2009 exige a emissão da Declaração de Serviço Farmacêutico, documento que formaliza o atendimento, os valores obtidos e as orientações dadas.',
           correcao:'Adotar modelo de declaração com identificação do estabelecimento, do usuário, do serviço, dos resultados e do farmacêutico, e arquivar a via/registro conforme o POP.',
-          normas:['rdc44_2009','resolucaocff585_2013'] }
+          normas:['rdc44_2009','resolucaocff585_2013'] },
+        { id:'s11', texto:'Ambiente de serviços farmacêuticos separado da dispensação e da circulação geral, sem acesso ao sanitário por dentro dele, com lavatório (água corrente, sabonete líquido, toalha descartável e gel antisséptico) e lixeira com pedal e tampa', crit:'alta',
+          motivo:'A RDC 44/2009 exige ambiente próprio para os serviços, que garanta privacidade e higiene das mãos antes e depois de cada atendimento.',
+          correcao:'Adequar o espaço (divisória ou sala própria), instalar o lavatório com os itens de higiene e reposicionar o acesso ao sanitário, se necessário.',
+          normas:['rdc44_2009'] },
+        { id:'s12', texto:'Limpeza do ambiente de serviços registrada diariamente no início e no fim do expediente, repetida antes de cada atendimento e reavaliada após cada serviço', crit:'media',
+          motivo:'O ambiente de serviços recebe procedimentos com contato direto com o usuário; a limpeza registrada comprova a rotina exigida pela norma.',
+          correcao:'Incluir o ambiente de serviços no POP de limpeza, com planilha de registro de início e fim do expediente, e orientar a limpeza antes de cada atendimento.',
+          normas:['rdc44_2009'] },
+        { id:'s13', texto:'Conjunto de materiais de primeiros socorros identificado e de fácil acesso no ambiente de serviços farmacêuticos', crit:'media',
+          motivo:'Intercorrências podem ocorrer durante aferições, testes e administração de medicamentos, e o material precisa estar à mão.',
+          correcao:'Montar o kit de primeiros socorros, identificá-lo, deixá-lo no ambiente de serviços e conferir validade e reposição periodicamente.',
+          normas:['rdc44_2009'] }
       ]
     },
     {
@@ -1945,7 +1969,7 @@ const DATA = {
           motivo:'Superfícies inadequadas dificultam a limpeza e favorecem acúmulo de sujidade e proliferação de microrganismos.',
           correcao:'Realizar reparo ou revestimento adequado das superfícies comprometidas.',
           normas:['rdc44_2009'] },
-        { id:'ef4', texto:'Sanitário de fácil acesso, com pia, água corrente, sabão líquido e lixeira, em boas condições de limpeza', crit:'media',
+        { id:'ef4', texto:'Sanitário de fácil acesso, com pia, água corrente, sabonete líquido, toalha descartável de uso individual e lixeira com pedal e tampa, em boas condições de limpeza', crit:'media',
           motivo:'Condição básica de higiene para funcionários e, quando aplicável, para o público.',
           correcao:'Providenciar reparo/reposição dos itens faltantes e reforçar a rotina de limpeza.',
           normas:['rdc44_2009'] },
@@ -1984,7 +2008,15 @@ const DATA = {
         { id:'ef13', texto:'Sinalização de atendimento prioritário (idosos, gestantes, pessoas com deficiência) visível e conhecida pela equipe', crit:'baixa',
           motivo:'O atendimento prioritário é direito assegurado por lei e reduz o tempo de espera de públicos mais vulneráveis.',
           correcao:'Afixar a sinalização e orientar a equipe sobre o fluxo de priorização no atendimento.',
-          normas:['lei13146_2015'] }
+          normas:['lei13146_2015'] },
+        { id:'ef14', texto:'Ventilação e iluminação compatíveis com as atividades desenvolvidas em cada ambiente', crit:'media',
+          motivo:'Ventilação e iluminação inadequadas prejudicam a conservação dos produtos, a leitura de receitas e embalagens e o conforto da equipe e dos usuários.',
+          correcao:'Avaliar cada ambiente (dispensação, armazenamento, serviços), corrigir pontos com pouca luz ou abafados e manter luminárias e ventilação em manutenção.',
+          normas:['rdc44_2009'] },
+        { id:'ef15', texto:'Desratização e desinsetização executadas por empresa licenciada, com certificado de execução arquivado no estabelecimento', crit:'media',
+          motivo:'O programa de sanitização só tem validade quando feito por empresa licenciada nos órgãos competentes, e o certificado é a prova cobrada na fiscalização.',
+          correcao:'Contratar empresa licenciada, exigir o certificado de cada aplicação (produto, data e validade do serviço) e arquivá-lo junto aos registros de limpeza.',
+          normas:['rdc44_2009'] }
       ]
     },
     {
@@ -2037,7 +2069,11 @@ const DATA = {
         { id:'rt12', texto:'Dados pessoais e de saúde dos pacientes (receitas, cadastros, registros de serviços) protegidos, com acesso restrito e sigilo profissional', crit:'media',
           motivo:'Informações de saúde são dados sensíveis pela LGPD, e o sigilo é dever ético do farmacêutico.',
           correcao:'Restringir o acesso a documentos e sistemas, orientar a equipe sobre sigilo e LGPD e definir o descarte seguro de documentos com dados de pacientes.',
-          normas:['lei13709_2018','resolucaocff724_2022'] }
+          normas:['lei13709_2018','resolucaocff724_2022'] },
+        { id:'rt13', texto:'Registros de treinamento completos: atividade realizada, data, carga horária, conteúdo, funcionários treinados com assinatura, responsável pelo treinamento e resultado da avaliação', crit:'media',
+          motivo:'A fiscalização confere não só a existência do treinamento, mas se o registro comprova o que foi ensinado, a quem, por quem e com que aproveitamento.',
+          correcao:'Adotar uma ficha padrão de treinamento com todos esses campos, colher as assinaturas no dia e arquivar junto ao programa de capacitação.',
+          normas:['rdc44_2009'] }
       ]
     },
     {

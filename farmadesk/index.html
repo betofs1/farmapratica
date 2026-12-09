@@ -2797,6 +2797,17 @@ function render(filter){
   } else if(activeSystem && activeSystem !== 'all'){
     filtered = filtered.filter(c => c.systemSlug === activeSystem);
   }
+  // 08/12/2026: relevância na busca — condições com o termo no nome primeiro,
+  // depois nos sinônimos (tags), depois as que só citam o termo no texto.
+  // Dentro de cada grupo, mantém a ordem original.
+  if(q){
+    const peso = c => {
+      if(normalizeSearchText(c.title).includes(q)) return 0;
+      const tagsTxt = Array.isArray(c.tags) ? c.tags.join(' ') : (c.tags || '');
+      return normalizeSearchText(tagsTxt).includes(q) ? 1 : 2;
+    };
+    filtered = filtered.map((c, i) => [c, peso(c), i]).sort((x, y) => x[1] - y[1] || x[2] - y[2]).map(x => x[0]);
+  }
 
   setCount(filtered.length, allConditions.length, 'de ' + allConditions.length + ' condições');
   emptyEl.style.display = filtered.length ? 'none' : 'block';

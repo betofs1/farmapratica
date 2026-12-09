@@ -17,7 +17,7 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
 <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64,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">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     /* Paleta grafite médio/escuro — tema padrão (antigo "modo claro" aprovado) */
@@ -2886,6 +2886,238 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
     .header-actions-wrap{ width:100%; align-items:center !important; }
     .header-actions{ justify-content:center; }
   }
+
+  /* --- 08/12/2026: botões compactos inspirados no WeMEDS (web.wemeds.app) ---
+     Referência medida lá em 1920px: ícone 80x80, 48px entre colunas.
+     Aqui o quadrado foi aumentado para 136px para o NOME da ferramenta caber
+     dentro do botão, abaixo do ícone; descrição curta e seta ficam ocultas
+     (o texto continua no atributo title do botão). --fpz compensa o zoom:.9
+     da página para as medidas valerem em pixels reais.
+     Versão anterior: index_pre-botoes-tamanho-wemeds-20261208.html.bak */
+  :root{
+    --fpz:.9; --wm-tile:136px; --wm-gap:48px; --wm-row:26px;
+    --wm-ico:46px; --wm-svg:24px; --wm-ico-r:13px; --wm-fs:14px; --wm-lh:17px; --wm-pad:10px; --wm-r:24px;
+  }
+  @media (max-width:760px){ :root{ --fpz:1; } }
+  html body .tools-hub-grid{
+    grid-template-columns:repeat(6, calc(var(--wm-tile) / var(--fpz))) !important;
+    justify-content:center !important; justify-items:center !important;
+    column-gap:calc(var(--wm-gap) / var(--fpz)) !important;
+    row-gap:calc(var(--wm-row) / var(--fpz)) !important;
+  }
+  @media (max-width:1100px){ html body .tools-hub-grid{ grid-template-columns:repeat(4, calc(var(--wm-tile) / var(--fpz))) !important; } }
+  @media (max-width:900px){ html body .tools-hub-grid{ grid-template-columns:repeat(3, calc(var(--wm-tile) / var(--fpz))) !important; } }
+  html body .tools-hub-grid .tools-hub-card{
+    width:calc(var(--wm-tile) / var(--fpz)) !important; height:calc(var(--wm-tile) / var(--fpz)) !important;
+    min-width:0 !important; min-height:0 !important; max-width:none !important; aspect-ratio:1 / 1 !important;
+    padding:0 !important; overflow:visible !important;
+    --hub-r:calc(var(--wm-r) / var(--fpz));
+  }
+  html body .tools-hub-grid .tools-hub-card-body{
+    padding:calc(var(--wm-pad) / var(--fpz)) calc(4px / var(--fpz)) !important;
+    gap:calc(9px / var(--fpz)) !important;
+    display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important;
+  }
+  html body .tools-hub-grid .tools-hub-icon{
+    width:calc(var(--wm-ico) / var(--fpz)) !important; height:calc(var(--wm-ico) / var(--fpz)) !important;
+    border-radius:calc(var(--wm-ico-r) / var(--fpz)) !important; margin:0 !important; flex:none;
+  }
+  html body .tools-hub-grid .tools-hub-icon svg{ width:calc(var(--wm-svg) / var(--fpz)) !important; height:calc(var(--wm-svg) / var(--fpz)) !important; }
+  html body .tools-hub-grid .tools-hub-card h3{
+    position:static !important; transform:none !important; width:100% !important; height:auto !important;
+    margin:0 !important; padding:0 !important; flex:none;
+    font-family:'Manrope', 'Plus Jakarta Sans', sans-serif !important; font-size:calc(var(--wm-fs) / var(--fpz)) !important;
+    line-height:calc(var(--wm-lh) / var(--fpz)) !important; font-weight:700 !important; letter-spacing:-.012em !important;
+    font-feature-settings:'kern' 1, 'liga' 1; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
+    text-align:center !important; -webkit-line-clamp:unset !important; display:block !important; overflow:visible !important;
+    hyphens:manual !important; -webkit-hyphens:manual !important; overflow-wrap:normal !important;
+  }
+  html body .tools-hub-grid .tools-hub-card p,
+  html body .tools-hub-grid .tools-hub-arrow{ display:none !important; }
+  html body .tools-hub-grid .tools-hub-soon-badge{
+    top:calc(-6px / var(--fpz)) !important; right:calc(-8px / var(--fpz)) !important; left:auto !important;
+    font-size:calc(8.5px / var(--fpz)) !important; padding:calc(2px / var(--fpz)) calc(5px / var(--fpz)) !important;
+    z-index:3 !important; transform:none !important;
+  }
+  /* celular: 3 colunas ocupando a largura, quadrado do tamanho da coluna */
+  @media (max-width:640px){
+    :root{ --wm-ico:38px; --wm-svg:20px; --wm-ico-r:11px; --wm-fs:11.5px; --wm-lh:14px; --wm-pad:8px; --wm-row:12px; --wm-r:18px; }
+    html body .tools-hub-grid{ grid-template-columns:repeat(3, minmax(0,1fr)) !important; column-gap:10px !important; }
+    html body .tools-hub-grid .tools-hub-card{ width:100% !important; height:auto !important; max-width:150px !important; }
+    html body .tools-hub-grid .tools-hub-card-body{ padding:6px 3px !important; gap:7px !important; }
+  }
+  @media (max-width:400px){ :root{ --wm-fs:11px; --wm-lh:13.5px; } }
+  @media (max-width:380px){
+    :root{ --wm-ico:32px; --wm-svg:17px; --wm-fs:10.5px; --wm-lh:12.5px; }
+    html body .tools-hub-grid .tools-hub-card-body{ gap:5px !important; }
+  }
+  @media (max-width:340px){
+    :root{ --wm-ico:28px; --wm-svg:16px; --wm-ico-r:9px; --wm-fs:10px; --wm-lh:12px; }
+  }
+  @media (max-width:360px){ html body .tools-hub-grid .tools-hub-card h3{ hyphens:auto !important; -webkit-hyphens:auto !important; } }
+
+  /* --- 08/12/2026: ficha de descrição ao passar o cursor nos botões ---
+     Aparece abaixo do botão (acima, na última fileira), com filete e ponteiro
+     na cor da ferramenta, nome, descrição, destaques e a dica "Clique para abrir".
+     Só em aparelhos com cursor (hover:hover); no toque nada muda. Também abre
+     pelo teclado (Tab). Conteúdo montado pelo script "fichas dos botões". */
+  .hub-tip{ display:none; }
+  @media (hover:hover) and (pointer:fine){
+    html body .tools-hub-grid .tools-hub-card{ z-index:1; }
+    html body .tools-hub-grid .tools-hub-card:hover,
+    html body .tools-hub-grid .tools-hub-card:focus-visible{ z-index:40 !important; }
+    .hub-tip{
+      --tz:var(--fpz, 1);
+      display:block; position:absolute; left:50%; top:calc(100% + 14px / var(--tz));
+      width:calc(264px / var(--tz)); box-sizing:border-box; z-index:50;
+      padding:calc(14px / var(--tz)) calc(16px / var(--tz)) calc(12px / var(--tz));
+      border-radius:calc(14px / var(--tz)); text-align:left; pointer-events:none;
+      font-family:'Inter', sans-serif; color:#e9ebf2;
+      background:
+        linear-gradient(135deg, color-mix(in srgb, var(--hub-color) 16%, transparent) 0%, transparent 55%),
+        #1b1d29;
+      border:1px solid color-mix(in srgb, var(--hub-color) 40%, rgba(255,255,255,.08));
+      box-shadow:0 calc(18px / var(--tz)) calc(40px / var(--tz)) -12px rgba(0,0,0,.6), 0 0 0 1px rgba(0,0,0,.25);
+      opacity:0; visibility:hidden; transform:translate(-50%, calc(-6px / var(--tz))) scale(.97);
+      transform-origin:50% 0;
+      transition:opacity .16s ease, transform .2s cubic-bezier(.2,.8,.2,1), visibility 0s linear .2s;
+    }
+    /* ponteiro */
+    .hub-tip::before{
+      content:""; position:absolute; left:50%; top:calc(-7px / var(--tz));
+      width:calc(12px / var(--tz)); height:calc(12px / var(--tz)); transform:translateX(-50%) rotate(45deg);
+      background:color-mix(in srgb, var(--hub-color) 12%, #1b1d29);
+      border-left:1px solid color-mix(in srgb, var(--hub-color) 40%, rgba(255,255,255,.08));
+      border-top:1px solid color-mix(in srgb, var(--hub-color) 40%, rgba(255,255,255,.08));
+    }
+    /* filete superior na cor da ferramenta */
+    .hub-tip::after{
+      content:""; position:absolute; left:calc(16px / var(--tz)); right:calc(16px / var(--tz)); top:-1px; height:2px;
+      border-radius:2px; background:linear-gradient(90deg, transparent, var(--hub-color), transparent);
+    }
+    .tools-hub-card:hover .hub-tip,
+    .tools-hub-card:focus-visible .hub-tip{
+      opacity:1; visibility:visible; transform:translate(-50%, 0) scale(1);
+      transition:opacity .18s ease .12s, transform .22s cubic-bezier(.2,.8,.2,1) .12s, visibility 0s linear .12s;
+    }
+    /* última fileira: ficha acima do botão */
+    .tools-hub-card.tip-cima .hub-tip{ top:auto; bottom:calc(100% + 14px / var(--tz)); transform-origin:50% 100%; transform:translate(-50%, calc(6px / var(--tz))) scale(.97); }
+    .tools-hub-card.tip-cima:hover .hub-tip,
+    .tools-hub-card.tip-cima:focus-visible .hub-tip{ transform:translate(-50%, 0) scale(1); }
+    .tools-hub-card.tip-cima .hub-tip::before{ top:auto; bottom:calc(-7px / var(--tz)); border:0;
+      border-right:1px solid color-mix(in srgb, var(--hub-color) 40%, rgba(255,255,255,.08));
+      border-bottom:1px solid color-mix(in srgb, var(--hub-color) 40%, rgba(255,255,255,.08));
+      background:#1b1d29; }
+    /* ajuste quando a ficha passaria da borda da tela (definido pelo script) */
+    .tools-hub-card .hub-tip{ margin-left:var(--tip-dx, 0px); }
+    .tools-hub-card .hub-tip::before{ margin-left:calc(-1 * var(--tip-dx, 0px)); }
+
+    .hub-tip-topo{ display:flex; align-items:center; gap:calc(8px / var(--tz)); margin-bottom:calc(6px / var(--tz)); }
+    .hub-tip-ponto{ width:calc(8px / var(--tz)); height:calc(8px / var(--tz)); border-radius:50%; flex:none;
+      background:var(--hub-color); box-shadow:0 0 0 calc(3px / var(--tz)) color-mix(in srgb, var(--hub-color) 25%, transparent); }
+    .hub-tip-nome{ font-family:'Sora', 'Inter', sans-serif; font-size:calc(13.5px / var(--tz)); font-weight:700; line-height:1.25; color:#fff; }
+    .hub-tip-selo{ margin-left:auto; flex:none; font-size:calc(9px / var(--tz)); font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+      padding:calc(2px / var(--tz)) calc(6px / var(--tz)); border-radius:999px; color:var(--hub-color);
+      background:color-mix(in srgb, var(--hub-color) 16%, transparent); border:1px solid color-mix(in srgb, var(--hub-color) 35%, transparent); }
+    .hub-tip-desc{ display:block; margin:0; font-size:calc(12.5px / var(--tz)); line-height:1.5; color:#b9bdca; font-weight:400; }
+    .hub-tip-tags{ display:flex; flex-wrap:wrap; gap:calc(5px / var(--tz)); margin-top:calc(10px / var(--tz)); }
+    .hub-tip-tags span{ font-size:calc(10.5px / var(--tz)); font-weight:600; line-height:1; color:#d5d8e2;
+      padding:calc(5px / var(--tz)) calc(8px / var(--tz)); border-radius:calc(6px / var(--tz));
+      background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); }
+    .hub-tip-rodape{ display:flex; align-items:center; gap:calc(6px / var(--tz)); margin-top:calc(11px / var(--tz)); padding-top:calc(9px / var(--tz));
+      border-top:1px dashed rgba(255,255,255,.09); font-size:calc(10.5px / var(--tz)); font-weight:600; color:#8f94a3; }
+    .hub-tip-rodape kbd{ font-family:inherit; font-size:calc(10px / var(--tz)); font-weight:700; color:var(--hub-color);
+      padding:calc(2px / var(--tz)) calc(6px / var(--tz)); border-radius:calc(5px / var(--tz));
+      border:1px solid color-mix(in srgb, var(--hub-color) 40%, transparent); background:color-mix(in srgb, var(--hub-color) 10%, transparent); }
+
+    /* tema claro */
+    body.light .hub-tip{
+      color:#1f2430;
+      background:linear-gradient(135deg, color-mix(in srgb, var(--hub-color) 10%, transparent) 0%, transparent 55%), #ffffff;
+      border-color:color-mix(in srgb, var(--hub-color) 35%, #e3e6ec);
+      box-shadow:0 calc(18px / var(--tz)) calc(40px / var(--tz)) -14px rgba(20,24,33,.28), 0 1px 2px rgba(20,24,33,.06);
+    }
+    body.light .hub-tip::before{ background:color-mix(in srgb, var(--hub-color) 7%, #ffffff);
+      border-color:color-mix(in srgb, var(--hub-color) 35%, #e3e6ec); }
+    body.light .tools-hub-card.tip-cima .hub-tip::before{ background:#ffffff; }
+    body.light .hub-tip-nome{ color:#141821; }
+    body.light .hub-tip-desc{ color:#4a5160; }
+    body.light .hub-tip-tags span{ color:#3a4150; background:#f3f4f7; border-color:#e3e6ec; }
+    body.light .hub-tip-rodape{ color:#7a8091; border-top-color:#e3e6ec; }
+    body.light .hub-tip-selo, body.light .hub-tip-rodape kbd{ color:color-mix(in srgb, var(--hub-color) 75%, #141821); }
+  }
+  @media (prefers-reduced-motion:reduce){ .hub-tip{ transition:none !important; } }
+
+  /* --- 08/12/2026: mais espaço entre os botões e as caixas + borda com destaque ---
+     Favoritos (âmbar) e Notas (azul) ganham aro em degradê na cor da caixa,
+     um brilho que percorre a borda devagar (9s por volta) e um halo suave que
+     se intensifica ao passar o cursor. A borda é feita com fundos em camadas
+     (padding-box / border-box), então acompanha a rolagem interna sem falhas.
+     Com "reduzir movimento" no sistema, o brilho fica parado. */
+  html body .dash{ margin-top:calc(40px / var(--fpz, 1)) !important; }
+  @media (max-width:640px){ html body .dash{ margin-top:30px !important; } }
+
+  @property --dk-ang{ syntax:'<angle>'; inherits:false; initial-value:0deg; }
+  @keyframes dk-giro{ to{ --dk-ang:360deg; } }
+  #panel-favoritos{ --cx:var(--c-amber, #f59e0b); }
+  #panel-notas{ --cx:var(--c-blue, #3b82f6); }
+  html body .dash-grid > .dash-card{
+    --fundo:linear-gradient(180deg, color-mix(in srgb, var(--bg-panel) 92%, #ffffff 8%) 0%, var(--bg-panel) 100%);
+    --aro-base:var(--card-border);
+    border:2px solid transparent !important;
+    background:
+      var(--fundo) padding-box,
+      conic-gradient(from var(--dk-ang),
+        transparent 0deg,
+        color-mix(in srgb, var(--cx) 0%, transparent) 8deg,
+        color-mix(in srgb, var(--cx) 85%, #ffffff 15%) 46deg,
+        color-mix(in srgb, var(--cx) 0%, transparent) 86deg,
+        transparent 360deg) border-box,
+      linear-gradient(150deg,
+        color-mix(in srgb, var(--cx) 80%, transparent) 0%,
+        color-mix(in srgb, var(--cx) 22%, var(--aro-base)) 30%,
+        var(--aro-base) 55%,
+        color-mix(in srgb, var(--cx) 22%, var(--aro-base)) 78%,
+        color-mix(in srgb, var(--cx) 60%, transparent) 100%) border-box !important;
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--cx) 18%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--cx) 6%, transparent),
+      0 20px 44px -28px color-mix(in srgb, var(--cx) 55%, transparent),
+      0 14px 30px -22px rgba(0,0,0,.55) !important;
+    animation:dk-giro 9s linear infinite;
+    transition:box-shadow .35s ease;
+  }
+  #panel-notas{ animation-delay:-4.5s !important; }
+  html body .dash-grid > .dash-card:hover,
+  html body .dash-grid > .dash-card:focus-within{
+    --aro-base:color-mix(in srgb, var(--cx) 28%, var(--card-border));
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--cx) 26%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--cx) 14%, transparent),
+      0 0 26px -6px color-mix(in srgb, var(--cx) 38%, transparent),
+      0 22px 46px -26px color-mix(in srgb, var(--cx) 65%, transparent),
+      0 14px 30px -22px rgba(0,0,0,.55) !important;
+  }
+  /* tema claro */
+  html body.light .dash-grid > .dash-card{
+    --fundo:linear-gradient(180deg, #ffffff 0%, var(--lt-surface) 100%);
+    --aro-base:var(--lt-border);
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 0 0 1px color-mix(in srgb, var(--cx) 5%, transparent),
+      0 18px 36px -24px color-mix(in srgb, var(--cx) 45%, transparent),
+      0 1px 2px rgba(40,30,70,.05) !important;
+  }
+  html body.light .dash-grid > .dash-card:hover,
+  html body.light .dash-grid > .dash-card:focus-within{
+    --aro-base:color-mix(in srgb, var(--cx) 30%, var(--lt-border));
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 0 0 1px color-mix(in srgb, var(--cx) 12%, transparent),
+      0 0 22px -6px color-mix(in srgb, var(--cx) 30%, transparent),
+      0 20px 40px -22px color-mix(in srgb, var(--cx) 55%, transparent) !important;
+  }
+  @media (prefers-reduced-motion:reduce){ html body .dash-grid > .dash-card{ animation:none !important; --dk-ang:300deg; } }
 </style>
 </head>
 <body>
@@ -4806,6 +5038,8 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
     if(esconderSeNaoCouber && !cabe(el)){ el.style.setProperty('display','none','important'); el.setAttribute('data-oculto-ajuste',''); }
   }
   function tudo(){
+    /* 08/12/2026: desativado; o título fica abaixo do ícone (estilo WeMEDS) com tamanho fixo */
+    return;
     document.querySelectorAll('.tools-hub-card').forEach(function(c){
       var h=c.querySelector('h3'), p=c.querySelector('p');
       if(p) ajustar(p,cabeDescricao,MIN_DESCRICAO_PX,true);
@@ -4822,6 +5056,65 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
     try{ new MutationObserver(agendar).observe(document.body,{attributes:true,attributeFilter:['class']}); }catch(e){}
     try{ var g=document.querySelector('.tools-hub-grid'); if(g&&window.ResizeObserver) new ResizeObserver(agendar).observe(g); }catch(e){}
   }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',iniciar); else iniciar();
+})();
+</script>
+<script>
+/* 08/12/2026: fichas dos botões (descrição ao passar o cursor) */
+(function(){
+  var FICHAS={
+    'tool-guia':['Condições comuns do balcão com sinais de alerta, conduta e o momento certo de encaminhar.',['Sinais de alerta','Conduta','Encaminhamento']],
+    'tool-medinter':['Encontre equivalentes pelo nome comercial, princípio ativo ou registro no MS.',['Genéricos','Similares','Intercambiáveis']],
+    'tool-calc':['Dose por peso e idade, do pediátrico ao adulto, com várias apresentações.',['mg/kg','Pediatria','Apresentações']],
+    'tool-validador':['Confira tipo de receita, validade e retenção antes de dispensar.',['Tipo de receita','Validade','Retenção']],
+    'tool-consulta':['Tipo de receita, validade, retenção e quantidade máxima por prescrição.',['Portaria 344/98','Listas','Quantidade máxima']],
+    'tool-checklist':['Conferência diária da farmácia: temperatura, validades e boas práticas.',['Temperatura','Validades','Autoinspeção']],
+    'tool-interacoes':['Interações entre princípios ativos e também com alimentos e álcool.',['Fármaco e fármaco','Alimentos','Álcool']],
+    'tool-exames':['Valores de referência e interpretação dos principais exames na prática.',['Referência','Interpretação']],
+    'tool-consultorio':['Consultas, registro SOAP, acompanhamento e plano de cuidado do paciente.',['SOAP','Acompanhamento','Plano de cuidado']],
+    'tool-bulario':['O essencial da bula em segundos: indicação, posologia e alertas.',['Posologia','Contraindicações','Alertas']],
+    'tool-desafio':['Casos práticos para treinar a identificação de condições e a tomada de decisão.',['Casos clínicos','Treino']],
+    'tool-dicionario':['Termos e definições essenciais da farmacologia e da prática farmacêutica.',['Farmacologia','Glossário']]
+  };
+  function el(t,c,txt){ var e=document.createElement(t); if(c) e.className=c; if(txt!=null) e.textContent=txt; return e; }
+  function montar(){
+    document.querySelectorAll('.tools-hub-grid .tools-hub-card').forEach(function(card,i){
+      if(card.querySelector('.hub-tip')) return;
+      var h=card.querySelector('h3'), p=card.querySelector('p'), t=card.getAttribute('title')||'';
+      var nome=h?h.textContent.trim():'';
+      var f=FICHAS[card.id]||[(t.indexOf(': ')>-1?t.slice(t.indexOf(': ')+2):(p?p.textContent.trim():'')),[]];
+      var tip=el('span','hub-tip'); tip.id='hub-tip-'+(card.id||i); tip.setAttribute('role','tooltip');
+      var topo=el('span','hub-tip-topo'); topo.appendChild(el('span','hub-tip-ponto')); topo.appendChild(el('span','hub-tip-nome',nome));
+      if(card.querySelector('.tools-hub-soon-badge')) topo.appendChild(el('span','hub-tip-selo','Beta'));
+      tip.appendChild(topo); tip.appendChild(el('span','hub-tip-desc',f[0]));
+      if(f[1].length){ var tg=el('span','hub-tip-tags'); f[1].forEach(function(x){ tg.appendChild(el('span','',x)); }); tip.appendChild(tg); }
+      var rod=el('span','hub-tip-rodape'); rod.appendChild(el('kbd','','Clique')); rod.appendChild(document.createTextNode('para abrir a ferramenta'));
+      tip.appendChild(rod);
+      card.appendChild(tip);
+      card.setAttribute('aria-describedby',tip.id);
+      if(t){ card.setAttribute('data-title',t); card.removeAttribute('title'); }
+    });
+    posicionar();
+  }
+  /* última fileira abre para cima; corrige se a ficha passar da borda da tela */
+  function posicionar(){
+    var cards=[].slice.call(document.querySelectorAll('.tools-hub-grid .tools-hub-card'));
+    if(!cards.length) return;
+    var topos=cards.map(function(c){ return Math.round(c.offsetTop); }), ult=Math.max.apply(null,topos);
+    var z=parseFloat(getComputedStyle(document.body).zoom)||1;
+    cards.forEach(function(c,i){
+      c.classList.toggle('tip-cima', topos[i]===ult && topos[i]!==Math.min.apply(null,topos));
+      var tip=c.querySelector('.hub-tip'); if(!tip) return;
+      c.style.removeProperty('--tip-dx');
+      var r=c.getBoundingClientRect(), cx=(r.left+r.right)/2, w=tip.offsetWidth*z, m=12, dx=0;
+      var vw=document.documentElement.clientWidth;
+      if(cx-w/2<m) dx=m-(cx-w/2); else if(cx+w/2>vw-m) dx=(vw-m)-(cx+w/2);
+      if(dx) c.style.setProperty('--tip-dx',(dx/z)+'px');
+    });
+  }
+  var pend=false;
+  function agendar(){ if(pend) return; pend=true; requestAnimationFrame(function(){ pend=false; try{ posicionar(); }catch(e){} }); }
+  function iniciar(){ try{ montar(); }catch(e){} window.addEventListener('resize',agendar); window.addEventListener('load',agendar); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',iniciar); else iniciar();
 })();
 </script>
