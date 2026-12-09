@@ -511,6 +511,7 @@
   .status-chip.ok{ color: var(--green); background: rgba(46,155,111,.1); border-color: rgba(46,155,111,.3); }
   .status-chip.atencao{ color: var(--amber); background: rgba(245,158,11,.1); border-color: rgba(245,158,11,.3); }
   .status-chip.critico{ color: var(--red-bright); background: rgba(228,23,44,.1); border-color: rgba(228,23,44,.3); }
+  .status-chip.pendente{ color: var(--text-dim, #9aa0aa); background: rgba(148,155,170,.1); border-color: rgba(148,155,170,.3); }
 
   .btn-ghost{
     display:inline-flex;
@@ -1165,12 +1166,90 @@
   .rel-checkbox{ width:15px; height:15px; border:1.5px solid #333; border-radius:3px; margin:0 auto; }
   .rel-branco-norma{ margin-top:3px; font-size:.68rem; color:#888; }
 
+  /* ---------- Autoavaliação Anual (09/12/2026) ---------- */
+  .pin-row-footer .pin-card + .pin-card{ margin-top:8px; }
+  .pin-card.aa-pin .pin-ic{ color: var(--blue); }
+  .pin-card.aa-pin.alerta .pin-badge{ background: var(--amber); color:#2b1a00; }
+  .aa-intro{ font-size:.84rem; color: var(--text-gray); line-height:1.6; margin:0 0 18px; }
+  .aa-topo{ display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:14px; margin-bottom:14px; }
+  .aa-topo select, .aa-topo input{ width:100%; background: var(--card); border:1px solid var(--border); border-radius:8px; color: var(--text); padding:9px 11px; font-size:.85rem; font-family:inherit; outline:none; color-scheme: dark; }
+  body.light .aa-topo select, body.light .aa-topo input{ color-scheme: light; }
+  .aa-topo select:focus, .aa-topo input:focus{ border-color: var(--red-bright); box-shadow:0 0 0 3px var(--red-glow); }
+  .aa-alerta{ display:flex; align-items:flex-start; gap:10px; padding:11px 14px; border-radius:12px; font-size:.82rem; line-height:1.5; margin-bottom:14px; border:1px solid var(--border); color: var(--text-gray); }
+  .aa-alerta .ic{ width:17px; height:17px; flex:none; margin-top:1px; }
+  .aa-alerta.critico{ border-color: rgba(228,23,44,.4); background: rgba(228,23,44,.08); color: var(--text); }
+  .aa-alerta.critico .ic{ color: var(--red-bright); }
+  .aa-alerta.atencao{ border-color: rgba(245,158,11,.45); background: rgba(245,158,11,.08); color: var(--text); }
+  .aa-alerta.atencao .ic{ color: var(--amber); }
+  .aa-alerta.ok .ic{ color: var(--green); }
+  .aa-alerta.info .ic{ color: var(--blue); }
+  .aa-link{ background:none; border:none; padding:0; color: var(--red-bright); font:inherit; font-weight:700; text-decoration:underline; cursor:pointer; }
+  .aa-nc-txt{ color: var(--red-bright); font-weight:700; }
+  details.aa-ident summary{ cursor:pointer; list-style:none; margin-bottom:0; }
+  details.aa-ident summary::-webkit-details-marker{ display:none; }
+  details.aa-ident summary::after{ content:'▾'; margin-left:auto; transition:transform .2s; }
+  details.aa-ident[open] summary{ margin-bottom:14px; }
+  details.aa-ident:not([open]) summary::after{ transform:rotate(-90deg); }
+  .aa-sub{ font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.5px; color: var(--amber); margin:16px 0 8px; }
+  .aa-sub:first-of-type{ margin-top:0; }
+  .aa-secao{ margin:22px 0 8px; }
+  .aa-secao-titulo{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:.88rem; font-weight:800; text-transform:uppercase; letter-spacing:.4px; color: var(--amber); margin:0 0 12px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+  .aa-secao-titulo small{ font-size:.74rem; color: var(--text-dim); font-weight:700; letter-spacing:0; }
+  .aa-q{ background: var(--card); border:1px solid var(--border); border-left:3px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:10px; transition:border-color .15s; }
+  .aa-q.respondida{ border-left-color: var(--green); }
+  .aa-q.nc{ border-left-color: var(--red-bright); background: linear-gradient(90deg, rgba(228,23,44,.06), transparent 60%), var(--card); }
+  .aa-q.bloqueada{ opacity:.62; }
+  .aa-q-texto{ font-size:.9rem; line-height:1.5; color: var(--text); margin-bottom:10px; }
+  .aa-ops{ display:flex; flex-wrap:wrap; gap:8px; }
+  .aa-op{ min-width:84px; padding:8px 14px; border-radius:9px; border:1px solid var(--border); background: var(--panel); color: var(--text-gray); font:inherit; font-size:.82rem; font-weight:700; cursor:pointer; transition:background .15s, border-color .15s, color .15s; }
+  .aa-op:hover:not(:disabled){ border-color: var(--text-dim); color: var(--text); }
+  .aa-op:disabled{ cursor:not-allowed; }
+  .aa-op.sim.ativo{ background: rgba(46,155,111,.16); border-color: var(--green); color: var(--green); }
+  .aa-op.nao.ativo{ background: rgba(228,23,44,.14); border-color: var(--red-bright); color: var(--red-bright); }
+  .aa-op.na.ativo{ background: rgba(148,155,170,.16); border-color: var(--text-dim); color: var(--text); }
+  .aa-multi{ display:flex; flex-direction:column; gap:6px; }
+  .aa-opc{ display:flex; align-items:flex-start; gap:10px; font-size:.85rem; color: var(--text-gray); cursor:pointer; padding:6px 8px; border-radius:8px; }
+  .aa-opc:hover{ background: var(--hover-tint); }
+  .aa-opc input{ width:17px; height:17px; margin-top:1px; accent-color: var(--green); flex:none; }
+  .aa-nota{ margin-top:9px; font-size:.76rem; color: var(--text-dim); line-height:1.5; }
+  .aa-rotina{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px; font-size:.72rem; color: var(--text-dim); font-weight:700; }
+  .aa-rotina > .ic{ width:14px; height:14px; }
+  .aa-item{ font:inherit; font-weight:600; font-size:.72rem; color: var(--text-gray); background: var(--panel); border:1px solid var(--border); border-radius:20px; padding:3px 10px; cursor:pointer; text-align:left; }
+  .aa-item:hover{ border-color: var(--text-dim); }
+  .aa-item.ok{ color: var(--green); border-color: rgba(46,155,111,.4); }
+  .aa-correcao{ margin-top:10px; font-size:.8rem; line-height:1.5; color: var(--text-gray); padding:9px 12px; border-radius:9px; background: rgba(228,23,44,.07); border:1px dashed rgba(228,23,44,.35); }
+  .aa-correcao strong{ color: var(--red-bright); }
+  .aa-aviso{ margin-top:18px; }
+  #aa-toast{ position:fixed; left:50%; bottom:24px; transform:translate(-50%, 20px); max-width:min(520px, calc(100% - 32px)); background:#1d1e22; color:#fff; padding:12px 18px; border-radius:12px; font-size:.84rem; line-height:1.45; box-shadow:0 12px 30px rgba(0,0,0,.35); opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:9999; }
+  #aa-toast.show{ opacity:1; transform:translate(-50%, 0); }
+  @media (max-width:600px){ .aa-op{ flex:1; min-width:0; } .aa-q{ padding:12px 13px; } }
+  /* impressão do formulário */
+  .aa-print{ font-family: Arial, Helvetica, sans-serif; color:#000; font-size:10.5pt; line-height:1.4; }
+  .aa-p-cab{ text-align:center; font-size:9.5pt; font-weight:700; margin-bottom:10px; }
+  .aa-p-titulo{ text-align:center; font-weight:800; font-size:12pt; border:1.5px solid #000; padding:8px; margin:0 0 14px; }
+  .aa-p-titulo small{ font-size:10pt; }
+  .aa-p-tab{ width:100%; border-collapse:collapse; margin-bottom:10px; }
+  .aa-p-tab th, .aa-p-tab td{ border:1px solid #000; padding:3px 6px; text-align:left; font-size:9.5pt; }
+  .aa-p-tab th{ background:#eee; }
+  .aa-p-rot{ font-size:8.5pt; text-transform:uppercase; }
+  .aa-p-sec{ font-weight:800; margin:16px 0 6px; break-after:avoid; page-break-after:avoid; }
+  .aa-p-q{ margin:0 0 9px; page-break-inside:avoid; break-inside:avoid; }
+  .aa-p-op{ margin-left:4px; }
+  .aa-p-data{ margin:22px 0 34px; }
+  .aa-p-ass{ margin-bottom:30px; font-size:9.5pt; page-break-inside:avoid; }
+  .aa-p-linha{ width:300px; border-bottom:1px solid #000; height:34px; margin-bottom:4px; }
+  .aa-p-rodape{ margin-top:18px; font-size:8pt; color:#555; border-top:1px solid #999; padding-top:6px; }
+
   @media print{
+    /* 09/12/2026: o resto da página sai do fluxo (antes ficava só invisível e
+       gerava páginas em branco no fim da impressão) */
+    body > *:not(#relatorio-impressao){ display:none !important; }
+    body{ background:#fff !important; }
     body *{ visibility:hidden; }
     #relatorio-impressao, #relatorio-impressao *{ visibility:visible; }
     #relatorio-impressao{
       display:block;
-      position:absolute;
+      position:static;
       top:0; left:0; width:100%;
       background:#fff;
       color:#000;
@@ -1253,6 +1332,10 @@
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="17" rx="1.5"/><path d="M9 4.5V3.5A1.5 1.5 0 0 1 10.5 2h3A1.5 1.5 0 0 1 15 3.5v1"/><path d="M9 11h6"/><path d="M9 15h6"/></svg>
           <span><b>Checklist em Branco</b><small>Para imprimir e marcar à mão, offline</small></span>
         </button>
+        <button onclick="document.getElementById('menu-imprimir').classList.remove('open'); aaImprimir();">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5h-7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h4.5"/><path d="M13.5 2.5l5 5V10"/><path d="M13.5 2.5v5h5"/><path d="M8 11.5h5M8 15h2.5"/><circle cx="17" cy="15" r="3"/><path d="m15.4 17.6-.9 3.9 2.5-1.3 2.5 1.3-.9-3.9"/></svg>
+          <span><b>Autoavaliação Anual (SUVISA/RN)</b><small>Formulário da renovação da Licença Sanitária</small></span>
+        </button>
       </div>
     </div>
     <a href="../" class="home-btn-desktop" title="Voltar para a página inicial do FarmaPrática" aria-label="Voltar para a página inicial do FarmaPrática"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg></a>
@@ -1302,7 +1385,7 @@ const NORMAS = {
   lei6437_1977: {
     tipo: 'Lei Federal', numero: 'nº 6.437/1977', orgao: 'Presidência da República',
     titulo: 'Infrações à legislação sanitária federal e respectivas sanções',
-    contexto: 'Define as infrações sanitárias, as penalidades (advertência, multa, interdição, cancelamento de autorização) e o rito do processo administrativo sanitário — base dos autos de infração lavrados pela vigilância sanitária.',
+    contexto: 'Define as infrações sanitárias, as penalidades (advertência, multa, interdição, cancelamento de autorização) e o rito do processo administrativo sanitário, base dos autos de infração lavrados pela vigilância sanitária.',
     link: 'https://www.planalto.gov.br/ccivil_03/leis/l6437.htm'
   },
   in360_2025: {
@@ -1332,7 +1415,7 @@ const NORMAS = {
   rdc22_2014: {
     tipo: 'RDC', numero: 'nº 22/2014', orgao: 'Anvisa',
     titulo: 'Sistema Nacional de Gerenciamento de Produtos Controlados (SNGPC)',
-    contexto: 'Publicada em 2014, revogou a RDC 27/2007 e passou a regulamentar o SNGPC — o sistema obrigatório de escrituração eletrônica de medicamentos controlados usado por farmácias e drogarias, definindo prazos de transmissão, guarda de dados e responsabilidades do farmacêutico.',
+    contexto: 'Publicada em 2014, revogou a RDC 27/2007 e passou a regulamentar o SNGPC, o sistema obrigatório de escrituração eletrônica de medicamentos controlados usado por farmácias e drogarias, definindo prazos de transmissão, guarda de dados e responsabilidades do farmacêutico.',
     link: 'https://portal.crfsp.org.br/325-legislacao/5508-resolucao-rdc-22-de-29-de-abril-de-2014-anvisa.html'
   },
   lei13021_2014: {
@@ -1356,7 +1439,7 @@ const NORMAS = {
   rdc222_2018: {
     tipo: 'RDC', numero: 'nº 222/2018', orgao: 'Anvisa',
     titulo: 'Boas Práticas de Gerenciamento de Resíduos de Serviços de Saúde (PGRSS)',
-    contexto: 'Publicada em 2018 em substituição à RDC 306/2004, exige que todo estabelecimento de saúde — incluindo farmácias que prestam serviços clínicos — mantenha um Plano de Gerenciamento de Resíduos de Serviços de Saúde (PGRSS), com regras de segregação, acondicionamento e descarte.',
+    contexto: 'Publicada em 2018 em substituição à RDC 306/2004, exige que todo estabelecimento de saúde, incluindo farmácias que prestam serviços clínicos, mantenha um Plano de Gerenciamento de Resíduos de Serviços de Saúde (PGRSS), com regras de segregação, acondicionamento e descarte.',
     link: 'https://www.gov.br/anvisa/pt-br/assuntos/servicosdesaude/gerenciamento-de-residuos'
   },
   rdc978_2025: {
@@ -1368,7 +1451,7 @@ const NORMAS = {
   resolucaocff585_2013: {
     tipo: 'Resolução CFF', numero: 'nº 585/2013', orgao: 'Conselho Federal de Farmácia',
     titulo: 'Atribuições clínicas do farmacêutico',
-    contexto: 'Editada em 2013 pelo CFF (não pela Anvisa), regulamenta as atribuições clínicas do farmacêutico — consultas, acompanhamento farmacoterapêutico, aferições e demais serviços de cuidado à saúde prestados em farmácias.',
+    contexto: 'Editada em 2013 pelo CFF (não pela Anvisa), regulamenta as atribuições clínicas do farmacêutico: consultas, acompanhamento farmacoterapêutico, aferições e demais serviços de cuidado à saúde prestados em farmácias.',
     link: 'https://www.cff.org.br/userfiles/file/resolucoes/585.pdf'
   },
   nr32: {
@@ -1380,25 +1463,25 @@ const NORMAS = {
   nr7: {
     tipo: 'Norma Regulamentadora', numero: 'NR-7', orgao: 'Ministério do Trabalho e Emprego',
     titulo: 'Programa de Controle Médico de Saúde Ocupacional (PCMSO)',
-    contexto: 'Norma trabalhista originalmente editada em 1978 para regulamentar os arts. 168 e 169 da CLT, com revisões em 2020 e 2022. Exige que todo empregador — incluindo farmácias — mantenha um programa de acompanhamento médico ocupacional de seus funcionários.',
+    contexto: 'Norma trabalhista originalmente editada em 1978 para regulamentar os arts. 168 e 169 da CLT, com revisões em 2020 e 2022. Exige que todo empregador, incluindo farmácias, mantenha um programa de acompanhamento médico ocupacional de seus funcionários.',
     link: 'https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-7-nr-7'
   },
   rdc471_2021: {
     tipo: 'RDC', numero: 'nº 471/2021', orgao: 'Anvisa',
     titulo: 'Prescrição, dispensação e controle de medicamentos antimicrobianos',
     contexto: 'Publicada em 2021 em substituição à RDC nº 20/2011, disciplina especificamente a venda de antibióticos: exige retenção de receita e escrituração da movimentação também no SNGPC (ou livro específico), de forma complementar à Portaria 344/98 e à RDC 22/2014.',
-    link: 'https://bvsms.saude.gov.br/bvs/saudelegis/anvisa/2020/rdc0471_23_02_2021.pdf'
+    link: 'https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&tipo=RDC&numeroAto=00000471&seqAto=000&valorAno=2021&orgao=RDC/DC/ANVISA/MS&codTipo=&desItem=&desItemFim=&cod_menu=1696&cod_modulo=134&pesquisa=true'
   },
   rdc275_2019: {
     tipo: 'RDC', numero: 'nº 275/2019', orgao: 'Anvisa',
     titulo: 'Autorização de Funcionamento (AFE) e Autorização Especial (AE) de farmácias e drogarias',
-    contexto: 'Publicada em 2019, detalha especificamente para farmácias e drogarias os critérios de concessão, alteração e cancelamento da AFE/AE junto à Anvisa — é a norma operacional que complementa a Lei nº 6.360/1976.',
+    contexto: 'Publicada em 2019, detalha especificamente para farmácias e drogarias os critérios de concessão, alteração e cancelamento da AFE/AE junto à Anvisa; é a norma operacional que complementa a Lei nº 6.360/1976.',
     link: 'https://bvsms.saude.gov.br/bvs/saudelegis/anvisa/2019/rdc0275_9_04_2019.pdf'
   },
   rdc768_2022: {
     tipo: 'RDC', numero: 'nº 768/2022', orgao: 'Anvisa',
     titulo: 'Regras para a rotulagem de medicamentos',
-    contexto: 'Publicada em dezembro de 2022 (alterada pela RDC 808/2023), revogou a RDC 71/2009 — que já havia substituído a RDC 333/2003. Define a destinação comercial, hospitalar e governamental das embalagens e os dizeres obrigatórios, como "PROIBIDA A VENDA" para medicamentos de destinação governamental; produtos com destinação hospitalar ou governamental não podem ser vendidos ao consumidor final em farmácias e drogarias.',
+    contexto: 'Publicada em dezembro de 2022 (alterada pela RDC 808/2023), revogou a RDC 71/2009, que já havia substituído a RDC 333/2003. Define a destinação comercial, hospitalar e governamental das embalagens e os dizeres obrigatórios, como "PROIBIDA A VENDA" para medicamentos de destinação governamental; produtos com destinação hospitalar ou governamental não podem ser vendidos ao consumidor final em farmácias e drogarias.',
     link: 'https://www.in.gov.br/en/web/dou/-/resolucao-rdc-n-768-de-12-de-dezembro-de-2022-450312757'
   },
   lei9787_1999: {
@@ -1470,25 +1553,25 @@ const NORMAS = {
   portariaconsolidacao5_2017: {
     tipo: 'Portaria de Consolidação', numero: 'GM/MS nº 5/2017', orgao: 'Ministério da Saúde',
     titulo: 'Consolidação das normas sobre as ações e os serviços de saúde do SUS (inclui o Programa Farmácia Popular do Brasil)',
-    contexto: 'Publicada em 2017, reuniu em texto único centenas de portarias do SUS, entre elas as regras do Programa Farmácia Popular do Brasil (PFPB) — o credenciamento de drogarias privadas para dispensar medicamentos subsidiados ou gratuitos.',
+    contexto: 'Publicada em 2017, reuniu em texto único centenas de portarias do SUS, entre elas as regras do Programa Farmácia Popular do Brasil (PFPB): o credenciamento de drogarias privadas para dispensar medicamentos subsidiados ou gratuitos.',
     link: 'https://www.gov.br/saude/pt-br/composicao/sectics/farmacia-popular/legislacao'
   },
   portariaconsolidacao4_2017: {
     tipo: 'Portaria de Consolidação', numero: 'GM/MS nº 4/2017', orgao: 'Ministério da Saúde',
     titulo: 'Consolidação das normas sobre os sistemas e os subsistemas do SUS (Lista Nacional de Notificação Compulsória)',
-    contexto: 'Publicada em 2017 e atualizada pela Portaria GM/MS nº 420/2022, define quais doenças e agravos devem ser notificados às autoridades sanitárias — relevante quando um resultado de EAC realizado na farmácia indica suspeita de doença de notificação compulsória.',
+    contexto: 'Publicada em 2017 e atualizada pela Portaria GM/MS nº 420/2022, define quais doenças e agravos devem ser notificados às autoridades sanitárias, relevante quando um resultado de EAC realizado na farmácia indica suspeita de doença de notificação compulsória.',
     link: 'https://bvsms.saude.gov.br/bvs/saudelegis/gm/2017/prc0004_03_10_2017.html'
   },
   rdc1000_2025: {
     tipo: 'RDC', numero: 'nº 1.000/2025', orgao: 'Anvisa',
     titulo: 'Receituário de medicamentos sujeitos a controle especial (físico e eletrônico)',
-    contexto: 'Publicada em dezembro de 2025, atualiza — sem revogar — a Portaria SVS/MS nº 344/1998: institui o modelo único de Notificação B2 (versão 3, obrigatório desde 17/05/2026), exige Receita de Controle Especial obrigatória para as Listas C1 e C5 (não mais aceita em receita privativa comum), veda o uso de receita de controle especial para antimicrobianos e agonistas de GLP-1 (dispensação exclusiva em receita privativa) e valida o receituário eletrônico das Notificações A, B, B1 e B2 em todo o território nacional.',
+    contexto: 'Publicada em dezembro de 2025, atualiza, sem revogar, a Portaria SVS/MS nº 344/1998: institui o modelo único de Notificação B2 (versão 3, obrigatório desde 17/05/2026), exige Receita de Controle Especial obrigatória para as Listas C1 e C5 (não mais aceita em receita privativa comum), veda o uso de receita de controle especial para antimicrobianos e agonistas de GLP-1 (dispensação exclusiva em receita privativa) e valida o receituário eletrônico das Notificações A, B, B1 e B2 em todo o território nacional.',
     link: 'https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&tipo=RDC&numeroAto=00001000&seqAto=000&valorAno=2025&orgao=RDC%2FDC%2FANVISA%2FMS&codTipo=&desItem=&desItemFim=&cod_menu=1696&cod_modulo=134&pesquisa=true'
   },
   lei13146_2015: {
     tipo: 'Lei Federal', numero: 'nº 13.146/2015', orgao: 'Presidência da República',
     titulo: 'Estatuto da Pessoa com Deficiência (Lei Brasileira de Inclusão)',
-    contexto: 'Sancionada em 2015, assegura o direito à acessibilidade em edificações de uso público e de uso coletivo — incluindo farmácias e drogarias —, com parâmetros técnicos detalhados pela norma ABNT NBR 9050. É item recorrente de fiscalização pela vigilância sanitária municipal e por órgãos de defesa da pessoa com deficiência.',
+    contexto: 'Sancionada em 2015, assegura o direito à acessibilidade em edificações de uso público e de uso coletivo (incluindo farmácias e drogarias), com parâmetros técnicos detalhados pela norma ABNT NBR 9050. É item recorrente de fiscalização pela vigilância sanitária municipal e por órgãos de defesa da pessoa com deficiência.',
     link: 'http://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm'
   },
   lei10962_2004: {
@@ -1497,10 +1580,16 @@ const NORMAS = {
     contexto: 'Publicada em 2004, obriga o comerciante a afixar o preço de venda em cada produto exposto ou em gôndolas/prateleiras de forma legível. É item clássico de fiscalização do Procon e da vigilância sanitária municipal em farmácias e drogarias, complementar ao Código de Defesa do Consumidor.',
     link: 'https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.962.htm'
   },
+  rdc812_2023: {
+    tipo: 'RDC', numero: 'nº 812/2023', orgao: 'Anvisa',
+    titulo: 'Entrega remota de medicamentos sujeitos a controle especial',
+    contexto: 'Publicada em agosto de 2023, alterou a Portaria SVS/MS nº 344/1998 e a RDC 44/2009: permite a entrega remota de controlados feita pelo estabelecimento dispensador, com retenção da via original da receita, mas mantém vedada a comercialização de controlados solicitados por meio remoto, inclusive pela internet.',
+    link: 'https://www.legisweb.com.br/legislacao/?id=449324'
+  },
   rdc885_2024: {
     tipo: 'RDC', numero: 'nº 885/2024', orgao: 'Anvisa',
     titulo: 'Bula digital de medicamentos (piloto)',
-    contexto: 'Publicada em julho de 2024, autoriza a disponibilização da bula em formato digital (acesso por QR Code) como projeto-piloto de implementação gradual. A dispensa da bula impressa é restrita a hipóteses específicas (ex.: amostra grátis); a via física continua devendo ser fornecida sempre que solicitada pelo paciente, pelo prescritor ou pelo próprio estabelecimento — convém acompanhar a evolução do piloto junto à Anvisa antes de tratar a bula impressa como dispensável na rotina.',
+    contexto: 'Publicada em julho de 2024, autoriza a disponibilização da bula em formato digital (acesso por QR Code) como projeto-piloto de implementação gradual. A dispensa da bula impressa é restrita a hipóteses específicas (ex.: amostra grátis); a via física continua devendo ser fornecida sempre que solicitada pelo paciente, pelo prescritor ou pelo próprio estabelecimento; convém acompanhar a evolução do piloto junto à Anvisa antes de tratar a bula impressa como dispensável na rotina.',
     link: 'https://www.gov.br/anvisa/pt-br/setorregulado/regularizacao/medicamentos/bulas-rotulos-e-nome-comercial/arquivos/BulaDigitalPerguntaseRespostas_v.1site.pdf'
   }
 };
@@ -1518,16 +1607,16 @@ const ICON_PATHS = {
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/>',
   'refresh-ccw': '<path d="M2.5 12a9.5 9.5 0 0 1 16.6-6.3L21.5 8"/><path d="M21.5 4v4h-4"/><path d="M21.5 12a9.5 9.5 0 0 1-16.6 6.3L2.5 16"/><path d="M2.5 20v-4h4"/>',
   'check-check': '<path d="m2.5 10.5 3.5 3.5L14 6"/><path d="m8.5 14 1.5 1.5L18 7.5"/>',
-  thermometer: '<path d="M10 14.5V4a2 2 0 1 1 4 0v10.5a4.5 4.5 0 1 1-4 0Z"/><path d="M12 8h1.5"/>',
-  pill: '<path d="M4.5 12 12 4.5a5.3 5.3 0 0 1 7.5 7.5L12 19.5A5.3 5.3 0 0 1 4.5 12Z"/><path d="M8.5 8.5l7 7"/>',
-  'file-text': '<path d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14.5 2.5V7H19"/><path d="M9 12.5h6"/><path d="M9 16h6"/>',
-  lock: '<rect x="4.5" y="10.5" width="15" height="10" rx="1.5"/><path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5"/>',
-  sparkles: '<path d="M11 2v4"/><path d="M11 14v4"/><path d="M4 9h4"/><path d="M14 9h4"/><path d="M6 6.5l2.2 2.2"/><path d="M13.8 8.7 16 6.5"/><path d="M6 11.5l2.2-2.2"/><path d="m18 18-1-2.5L14.5 15l2.5-1L18 11.5l1 2.5 2.5 1-2.5 1z"/>',
-  package: '<path d="M12 3 3.5 7.5v9L12 21l8.5-4.5v-9Z"/><path d="M3.5 7.5 12 12l8.5-4.5"/><path d="M12 12v9"/>',
-  activity: '<path d="M3 12h4l2.5 7L14 5l2.5 7H21"/>',
-  clipboard: '<rect x="5" y="4.5" width="14" height="17" rx="1.5"/><path d="M9 4.5V3.5A1.5 1.5 0 0 1 10.5 2h3A1.5 1.5 0 0 1 15 3.5v1"/><path d="M9 11h6"/><path d="M9 15h6"/>',
-  building: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/><path d="M10 21v-4h4v4"/>',
-  users: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16.5 6a3 3 0 0 1 0 6"/><path d="M21 20c0-2.7-1.8-5-4.3-5.7"/>',
+  thermometer: '<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0Z"/><path d="M12 17.5V9"/><circle cx="12" cy="17.5" r="1.3" fill="currentColor" stroke="none"/><path d="M17.5 5.5h2.5M17.5 9h1.5M17.5 12.5h2.5"/>',
+  pill: '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/><path d="M6.2 13.4l2.4-2.4" opacity=".55"/>',
+  'file-text': '<path d="M14.5 2.5h-8a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-12Z"/><path d="M14.5 2.5v5h5"/><path d="M8.5 18v-7h2.6a1.9 1.9 0 0 1 0 3.8H8.5"/><path d="m10.6 14.8 4.4 4"/><path d="m15.2 14.6-2.6 2.6"/>',
+  lock: '<path d="M12 21.5s7.5-3.3 7.5-9.6V5.6L12 2.5 4.5 5.6v6.3c0 6.3 7.5 9.6 7.5 9.6Z"/><rect x="9" y="11" width="6" height="5" rx="1.2"/><path d="M10.2 11V9.6a1.8 1.8 0 0 1 3.6 0V11"/>',
+  sparkles: '<path d="M8.5 10.5 10 7h4l1.5 3.5V20a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 8.5 20Z"/><path d="M10.5 7V3.5H15l1.5 1.5"/><path d="M8.5 14h7"/><path d="M19.5 4.5h.01M21.5 2.5h.01M21.5 6.5h.01M19.5 8.5h.01"/>',
+  package: '<rect x="3" y="12.5" width="8" height="8.5" rx="1.2"/><rect x="13" y="12.5" width="8" height="8.5" rx="1.2"/><rect x="8" y="3" width="8" height="8.5" rx="1.2"/><path d="M6 12.5v2.5M16 12.5v2.5M11 3v2.5"/>',
+  activity: '<path d="M5 3.5H4v5a5 5 0 0 0 10 0v-5h-1"/><path d="M9 13.5v1.5a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="11" r="2"/>',
+  clipboard: '<path d="M13.5 2.5h-7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h4.5"/><path d="M13.5 2.5l5 5V10"/><path d="M13.5 2.5v5h5"/><path d="M8 11.5h5M8 15h2.5"/><circle cx="17" cy="15" r="3"/><path d="m15.4 17.6-.9 3.9 2.5-1.3 2.5 1.3-.9-3.9"/>',
+  building: '<path d="M3.5 9.5 5 4h14l1.5 5.5"/><path d="M3.5 9.5a2.1 2.1 0 0 0 4.25 0 2.1 2.1 0 0 0 4.25 0 2.1 2.1 0 0 0 4.25 0 2.1 2.1 0 0 0 4.25 0"/><path d="M5 11.6V20.5h14v-8.9"/><path d="M10 20.5v-4h4v4"/><path d="M12 12.2v2.6M10.7 13.5h2.6"/>',
+  users: '<rect x="4" y="3.5" width="16" height="17.5" rx="2"/><path d="M9.5 3.5V5.5h5V3.5"/><circle cx="12" cy="11" r="2.6"/><path d="M7.8 17.8a4.4 4.4 0 0 1 8.4 0"/>',
   bell: '<path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z"/><path d="M10 19a2 2 0 0 0 4 0"/>',
   building2: '<path d="M3 21h18"/><path d="M5 21V6l7-3 7 3v15"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/>',
   sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/>',
@@ -1535,8 +1624,8 @@ const ICON_PATHS = {
   'bar-chart': '<path d="M4 20V10"/><path d="M12 20V4"/><path d="M20 20v-7"/><path d="M2 20h20"/>',
   'alert-circle': '<circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/>',
   'trending-up': '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 6h6v6"/>',
-  'test-tube': '<path d="M9 2.5h6"/><path d="M10 2.5v13.5a2 2 0 0 0 4 0V2.5"/><path d="M10 11h4"/>',
-  syringe: '<path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 15 5l-9.5 9.5a2 2 0 0 0 0 2.8L7 19l9.5-9.5"/><path d="M8.5 13.5 5 17l-2.5 4.5L7 19l3.5-3.5"/><path d="m11 8 2 2"/><path d="m13.5 5.5 2 2"/>',
+  'test-tube': '<path d="M9 3h6"/><path d="M10 3v6.3L4.9 18A2 2 0 0 0 6.6 21h10.8a2 2 0 0 0 1.7-3L14 9.3V3"/><path d="M7.4 15h9.2"/><path d="M10.5 18h.01M13.5 17.5h.01"/>',
+  syringe: '<path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3a2.4 2.4 0 0 1-3.4 0l-.6-.6a2.4 2.4 0 0 1 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/>',
   'arrow-left': '<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
   'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
 };
@@ -1671,19 +1760,19 @@ const DATA = {
           motivo:'A Lista C5 exige guarda documental prolongada pelo alto potencial de desvio de uso.',
           correcao:'Regularizar o arquivamento e verificar se todas as receitas anteriores foram mantidas pelo prazo exigido.',
           normas:['lei9965_2000','portaria344_1998','rdc1000_2025'] },
-        { id:'r14', texto:'Listas C1 e C5 dispensadas exclusivamente mediante Receita de Controle Especial — receita privativa comum recusada para essas listas, mesmo que completa', crit:'alta',
+        { id:'r14', texto:'Listas C1 e C5 dispensadas exclusivamente mediante Receita de Controle Especial; receita privativa comum recusada para essas listas, mesmo que completa', crit:'alta',
           motivo:'A RDC 1.000/2025 tornou obrigatório o uso da Receita de Controle Especial para as Listas C1 e C5; a receita privativa comum deixou de ser aceita para essas substâncias.',
           correcao:'Recusar a dispensação apresentada em receita privativa comum e orientar o paciente a obter a Receita de Controle Especial correta com o prescritor.',
           normas:['rdc1000_2025','portaria344_1998'] },
-        { id:'r10', texto:'Retinoides sistêmicos (Lista C2) dispensados com Notificação de Receita Especial válida por 30 dias (somente na UF emitente), quantidade para até 30 dias e Termo de Conhecimento de Risco (Anexos XV/XVI) — observar norma estadual mais restritiva para mulheres em idade fértil', crit:'alta',
-          motivo:'Os retinoides sistêmicos são altamente teratogênicos; a limitação a 30 dias de tratamento força a reavaliação mensal (com β-hCG nas mulheres em idade fértil). Alguns estados restringem ainda mais a validade — ex.: SP (Portaria CVS 23/2003), 7 dias para mulheres em idade fértil.',
+        { id:'r10', texto:'Retinoides sistêmicos (Lista C2) dispensados com Notificação de Receita Especial válida por 30 dias (somente na UF emitente), quantidade para até 30 dias e Termo de Conhecimento de Risco (Anexos XV/XVI); observar norma estadual mais restritiva para mulheres em idade fértil', crit:'alta',
+          motivo:'Os retinoides sistêmicos são altamente teratogênicos; a limitação a 30 dias de tratamento força a reavaliação mensal (com β-hCG nas mulheres em idade fértil). Alguns estados restringem ainda mais a validade, por exemplo SP (Portaria CVS 23/2003): 7 dias para mulheres em idade fértil.',
           correcao:'Recusar a dispensação fora do prazo e confirmar o Termo de Consentimento e Conhecimento de Risco arquivado.',
           normas:['portaria344_1998'] },
         { id:'r11', texto:'Sibutramina (Notificação B2) dispensada apenas até 15 mg/dia, por no máximo 30 dias, com Termo de Responsabilidade do Prescritor anexado', crit:'alta',
           motivo:'A sibutramina tem restrições específicas de posologia e exige responsabilização formal do prescritor.',
           correcao:'Recusar a dispensação sem o Termo de Responsabilidade ou fora da posologia/prazo máximo.',
           normas:['portaria344_1998','rdc1000_2025'] },
-        { id:'r15', texto:'Talão de Notificação de Receita B2 já no modelo versão 3 (obrigatório desde 17/05/2026), com todos os campos preenchidos — inclusive endereço completo do paciente e CPF/passaporte (ou "NÃO POSSUI")', crit:'alta',
+        { id:'r15', texto:'Talão de Notificação de Receita B2 já no modelo versão 3 (obrigatório desde 17/05/2026), com todos os campos preenchidos, inclusive endereço completo do paciente e CPF/passaporte (ou "NÃO POSSUI")', crit:'alta',
           motivo:'A RDC 1.000/2025 unificou o modelo de Notificação B2 e passou a exigir o preenchimento integral de todos os campos como condição para a dispensação; talão incompleto ou no modelo antigo pode ser recusado.',
           correcao:'Substituir os talões pelo modelo versão 3 e devolver ao paciente/prescritor qualquer receita com campo em branco, orientando o preenchimento correto (inclusive "NÃO POSSUI" quando o paciente não tiver CPF).',
           normas:['rdc1000_2025'] },
@@ -1706,7 +1795,7 @@ const DATA = {
         { id:'r18', texto:'Dispensação por solicitação remota (telefone, internet ou aplicativo), quando realizada, com pedidos registrados, receita apresentada e avaliada pelo farmacêutico antes da entrega e sem venda remota de controlados', crit:'alta',
           motivo:'A RDC 44/2009 só permite a solicitação remota em farmácias e drogarias abertas ao público com farmacêutico presente, exige o registro dos pedidos e veda a comercialização de controlados solicitados por meio remoto.',
           correcao:'Registrar cada pedido remoto, condicionar a entrega de medicamentos de prescrição à apresentação e avaliação da receita, bloquear controlados nos canais remotos e garantir transporte que preserve a qualidade.',
-          normas:['rdc44_2009','portaria344_1998'] }
+          normas:['rdc44_2009','portaria344_1998','rdc812_2023'] }
       ]
     },
     {
@@ -2059,7 +2148,7 @@ const DATA = {
           correcao:'Orientar os funcionários pendentes a procurar uma sala de vacinação para atualização do calendário.',
           normas:['nr32'] },
         { id:'rt10', texto:'Toda a equipe, inclusive limpeza e manutenção, recebe capacitação sobre biossegurança, higiene pessoal e descarte de EPIs conforme o PGRSS', crit:'media',
-          motivo:'A capacitação de toda a equipe — não só do farmacêutico — reduz riscos de contaminação e reforça a qualidade dos serviços prestados.',
+          motivo:'A capacitação de toda a equipe, não só do farmacêutico, reduz riscos de contaminação e reforça a qualidade dos serviços prestados.',
           correcao:'Programar treinamento abrangendo toda a equipe e manter registro com conteúdo, data e assinaturas.',
           normas:['rdc44_2009','nr32'] },
         { id:'rt11', texto:'Atos privativos do farmacêutico (avaliação da prescrição, dispensação de controlados e antimicrobianos, serviços farmacêuticos) não são delegados a balconistas ou outros colaboradores', crit:'alta',
@@ -2105,7 +2194,7 @@ const DATA = {
           normas:['lei13709_2018','rdc978_2025'] },
         { id:'eac7', texto:'Resultados que indiquem suspeita de doença de notificação compulsória são notificados às autoridades sanitárias', crit:'alta',
           motivo:'A notificação compulsória é essencial para a vigilância epidemiológica de doenças de interesse à saúde pública.',
-          correcao:'Notificar a vigilância epidemiológica municipal (SINAN/e-SUS Notifica) assim que identificada a suspeita — imediatamente (até 24 h) nos agravos de notificação imediata — e orientar o paciente a procurar o serviço de saúde.',
+          correcao:'Notificar a vigilância epidemiológica municipal (SINAN/e-SUS Notifica) assim que identificada a suspeita (imediatamente, em até 24 h, nos agravos de notificação imediata) e orientar o paciente a procurar o serviço de saúde.',
           normas:['portariaconsolidacao4_2017'] }
       ]
     },
@@ -2162,7 +2251,7 @@ let historico = carregarJSON(K_HIST, []);       // [{data, percentual}]
 let ncManual = carregarJSON(K_NC, []);          // [{id, texto, gravidade, status}]
 let lastReset = carregarJSON(K_RESET, {});      // { diario:'YYYY-MM-DD', semanal:'YYYY-Www', mensal:'YYYY-MM' }
 let estabelecimento = carregarJSON(K_EST, { nome:'', cnpj:'', rt:'' });
-const NORMAS_ATUALIZADO_EM = 'agosto de 2026';
+const NORMAS_ATUALIZADO_EM = 'dezembro de 2026';
 
 function sparklineSVG(hist){
   if(!hist || hist.length < 2){
@@ -2203,7 +2292,7 @@ function marcarItem(id, valor){
   estado[id] = { checked: valor, ts: valor ? new Date().toISOString() : null };
 }
 function dataHoraFormatada(iso){
-  if(!iso) return '—';
+  if(!iso) return '-';
   const d = new Date(iso);
   return d.toLocaleDateString('pt-BR') + ' às ' + d.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' });
 }
@@ -2211,7 +2300,9 @@ function dataHoraFormatada(iso){
 let categoriaAtual = null; // null = dashboard, 'nc' = não conformidades, 'fontes' = fonte de dados
 
 // ---------- Reset automático por período ----------
-function hojeISO(d){ return d.toISOString().slice(0,10); }
+/* 08/12/2026: data LOCAL (antes usava toISOString, em UTC: no Brasil o dia
+   "virava" às 21h e a rotina diária era zerada antes da meia-noite) */
+function hojeISO(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 function semanaISO(d){
   const dt = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
   const dayNum = (dt.getUTCDay() + 6) % 7;
@@ -2241,7 +2332,8 @@ function resetarPeriodo(freq){
   const semanaAtual = semanaISO(agora);
   const mesAtual = mesISO(agora);
 
-  if(lastReset.diario && lastReset.diario !== diaAtual){
+  /* data salva "no futuro" vem da versão antiga em UTC (após 21h): não zera de novo */
+  if(lastReset.diario && lastReset.diario !== diaAtual && lastReset.diario < diaAtual){
     const pct = percentualPeriodo('diario');
     historico.unshift({ data: lastReset.diario, percentual: pct });
     historico = historico.slice(0, 14);
@@ -2434,6 +2526,15 @@ function renderSidebar(filtro=''){
   ncBtn.innerHTML = `<span class="pin-ic">${svg('alert-triangle')}</span><span class="pin-label">Não Conformidades</span><span class="pin-badge">${ncAbertas}</span>`;
   ncBtn.onclick = () => { revelarConteudoMobile(); categoriaAtual = 'nc'; renderSidebar(); renderMain(); };
   pinRow2.appendChild(ncBtn);
+  const aaBtn = document.createElement('button');
+  const aaReg = aaDados.anos[String(new Date().getFullYear())];
+  const aaRes = aaReg ? aaResumo(aaReg) : { pct:0 };
+  const aaDias = aaDiasLicenca();
+  aaBtn.className = 'pin-card aa-pin' + (categoriaAtual === 'autoaval' ? ' active' : '') + (aaDias !== null && aaDias <= 60 ? ' alerta' : '');
+  aaBtn.innerHTML = `<span class="pin-ic">${svg('clipboard')}</span><span class="pin-text"><span class="pin-label">Autoavaliação Anual</span><span class="pin-desc">Renovação da Licença Sanitária</span></span><span class="pin-badge">${aaDias !== null && aaDias <= 60 ? (aaDias < 0 ? 'vencida' : aaDias + 'd') : aaRes.pct + '%'}</span>`;
+  aaBtn.title = 'Formulário de Autoavaliação da SUVISA/RN para a renovação da Licença Sanitária';
+  aaBtn.onclick = abrirAutoavaliacao;
+  pinRow2.appendChild(aaBtn);
   lista.appendChild(pinRow2);
 
   // Aviso de Uso — só aparece no mobile (ver .sidebar-aviso no CSS), como
@@ -2445,7 +2546,7 @@ function renderSidebar(filtro=''){
   avisoMobile.className = 'sidebar-aviso aviso-responsabilidade';
   avisoMobile.innerHTML = `
     <div class="aviso-titulo">${svg('alert-circle')} Aviso de Uso</div>
-    <p>Este checklist é uma <strong>ferramenta de apoio operacional</strong> para a rotina do farmacêutico responsável técnico e de sua equipe. Ele não substitui a leitura integral das normas citadas — use o painel <strong>"Fonte de Dados"</strong> para acessá-las diretamente.</p>
+    <p>Este checklist é uma <strong>ferramenta de apoio operacional</strong> para a rotina do farmacêutico responsável técnico e de sua equipe. Ele não substitui a leitura integral das normas citadas. Use o painel <strong>"Fonte de Dados"</strong> para acessá-las diretamente.</p>
     <p>Os dados marcados são armazenados <strong>apenas neste navegador</strong>, sem envio a servidores externos.</p>
   `;
   lista.appendChild(avisoMobile);
@@ -2518,6 +2619,7 @@ function abrirEstabelecimentoHeader(){
 function statusCategoria(cat){
   const { total, marcados } = contagemCategoria(cat);
   const altasAbertas = cat.itens.filter(i => i.crit === 'alta' && !estaMarcado(i.id)).length;
+  if(marcados === 0) return { classe:'pendente', label:'⚪ Não iniciada' };
   if(altasAbertas > 0) return { classe:'critico', label:'🔴 Não Conforme' };
   if(marcados < total) return { classe:'atencao', label:'🟡 Atenção' };
   return { classe:'ok', label:'🟢 Conforme' };
@@ -2669,6 +2771,7 @@ function renderMain(abrirItem=false, itemIdParaAbrir=null){
   if(categoriaAtual === 'hoje'){ renderRotinaHoje(el); return; }
   if(categoriaAtual === 'nc'){ renderNaoConformidades(el); return; }
   if(categoriaAtual === 'fontes'){ renderFontesDados(el); return; }
+  if(categoriaAtual === 'autoaval'){ renderAutoavaliacao(el); return; }
 
   const cat = DATA.categorias.find(c => c.id === categoriaAtual);
   const { total, marcados } = contagemCategoria(cat);
@@ -2701,7 +2804,7 @@ function renderMain(abrirItem=false, itemIdParaAbrir=null){
     </div>
 
     <div class="itens-grid" id="itens-grid"></div>
-    <div class="fonte-tag">${svg('book-open')} Base normativa consolidada a partir de RDCs, portarias e resoluções vigentes — veja o painel "Fonte de Dados" no menu para os links oficiais.</div>
+    <div class="fonte-tag">${svg('book-open')} Base normativa consolidada a partir de RDCs, portarias e resoluções vigentes. Veja o painel "Fonte de Dados" no menu para os links oficiais.</div>
     ${navRowHTML(proxCat)}
   `;
 
@@ -2742,7 +2845,8 @@ function renderRotinaHoje(el){
   const marcados = itens.filter(i => estaMarcado(i.id)).length;
   const pct = total ? Math.round((marcados/total)*100) : 0;
   const altasAbertas = itens.filter(i => i.crit === 'alta' && !estaMarcado(i.id)).length;
-  const status = altasAbertas > 0 ? { classe:'critico', label:'🔴 Não Conforme' }
+  const status = marcados === 0 ? { classe:'pendente', label:'⚪ Não iniciada' }
+    : altasAbertas > 0 ? { classe:'critico', label:'🔴 Não Conforme' }
     : marcados < total ? { classe:'atencao', label:'🟡 Atenção' }
     : { classe:'ok', label:'🟢 Conforme' };
   const todosMarcados = marcados === total;
@@ -2794,7 +2898,7 @@ function renderDashboard(el){
   const ncAbertas = contarNaoConformidadesAbertas();
   const estabResumo = (estabelecimento.nome || estabelecimento.rt)
     ? [estabelecimento.nome, estabelecimento.rt].filter(Boolean).join(' · ')
-    : 'Nome, CNPJ e responsável técnico — toque para preencher';
+    : 'Nome, CNPJ e responsável técnico: toque para preencher';
 
   el.innerHTML = `
     <div class="main-header">
@@ -2837,7 +2941,7 @@ function renderDashboard(el){
 
     <div class="dash-resumo-global">
       <h3>Conformidade geral de hoje</h3>
-      <p>${marcadosGeral} de ${totalGeral} itens conferidos em todas as rotinas · ${ncAbertas} pendência(s) em aberto</p>
+      <p>${marcadosGeral} de ${totalGeral} itens conferidos em todas as rotinas · ${ncAbertas} item(ns) de criticidade alta ou média em aberto</p>
       <div class="progress-track"><div class="progress-fill" style="width:${pctGeral}%"></div></div>
     </div>
 
@@ -2851,7 +2955,7 @@ function renderDashboard(el){
 
     <div class="aviso-responsabilidade">
       <div class="aviso-titulo"><span class="ic-inline">${svg('alert-circle')}</span> Aviso de Uso</div>
-      <p>Este checklist é uma <strong>ferramenta de apoio operacional</strong> para a rotina do farmacêutico responsável técnico e de sua equipe. Ele não substitui a leitura integral das normas citadas, que devem ser sempre consultadas em sua versão vigente e integral — use o painel <strong>"Fonte de Dados"</strong> no menu para acessá-las diretamente.</p>
+      <p>Este checklist é uma <strong>ferramenta de apoio operacional</strong> para a rotina do farmacêutico responsável técnico e de sua equipe. Ele não substitui a leitura integral das normas citadas, que devem ser sempre consultadas em sua versão vigente e integral. Use o painel <strong>"Fonte de Dados"</strong> no menu para acessá-las diretamente.</p>
       <p>Os dados marcados são armazenados <strong>apenas no navegador do dispositivo utilizado</strong> (armazenamento local), não havendo envio a servidores externos.</p>
     </div>
 
@@ -3041,7 +3145,7 @@ function renderFontesDados(el){
       </div>
     </div>
     <p style="font-size:.84rem; color:var(--text-gray); line-height:1.6; margin-bottom:22px;">
-      Esta lista reúne todas as legislações, resoluções e normas citadas nos itens do checklist, com o órgão emissor e uma breve explicação de origem. Use os links para consultar o texto oficial e completo sempre que precisar — recomenda-se revisão periódica, já que normas sanitárias são atualizadas com frequência.
+      Esta lista reúne todas as legislações, resoluções e normas citadas nos itens do checklist, com o órgão emissor e uma breve explicação de origem. Use os links para consultar o texto oficial e completo sempre que precisar. Recomenda-se revisão periódica, já que normas sanitárias são atualizadas com frequência.
     </p>
     <div id="fontes-lista"></div>
     ${navRowHTML(null)}
@@ -3057,7 +3161,7 @@ function renderFontesDados(el){
       item.className = 'fonte-item';
       item.innerHTML = `
         <div class="fi-main">
-          <div class="fi-sigla">${n.tipo} ${n.numero} — ${n.orgao}</div>
+          <div class="fi-sigla">${n.tipo} ${n.numero} · ${n.orgao}</div>
           <div class="fi-titulo">${n.titulo}</div>
           <div class="fi-contexto">${n.contexto}</div>
         </div>
@@ -3134,7 +3238,7 @@ function gerarRelatorioPDF(){
         <td>${item.texto}</td>
         <td class="rel-crit-${item.crit}">${rotuloCrit[item.crit]}</td>
         <td class="${ok ? 'rel-ok' : 'rel-nok'}">${ok ? '✔ Conforme' : '✘ Não conforme'}</td>
-        <td>${ok ? dataHoraFormatada(ts) : '—'}</td>
+        <td>${ok ? dataHoraFormatada(ts) : '-'}</td>
         <td>${normasTxt}</td>
       </tr>`;
     });
@@ -3172,7 +3276,7 @@ function gerarRelatorioPDF(){
     <div class="rel-assinatura">
       <div class="rel-assin-campo">
         <div class="rel-assin-linha"></div>
-        <div class="rel-assin-label">Assinatura do Farmacêutico Responsável Técnico${estabelecimento.rt ? ' — ' + estabelecimento.rt : ''}</div>
+        <div class="rel-assin-label">Assinatura do Farmacêutico Responsável Técnico${estabelecimento.rt ? ': ' + estabelecimento.rt : ''}</div>
       </div>
       <div class="rel-assin-campo">
         <div class="rel-assin-linha"></div>
@@ -3250,10 +3354,370 @@ function imprimirChecklistBranco(){
   `;
 
   html += `<div class="rel-footer">
-    Formulário gerado pela ferramenta de Checklist de Rotina e Autoinspeção do FarmaPrática para uso offline. Após o preenchimento, repasse os resultados para o aplicativo assim que possível — os dados marcados no papel não são sincronizados automaticamente.
+    Formulário gerado pela ferramenta de Checklist de Rotina e Autoinspeção do FarmaPrática para uso offline. Após o preenchimento, repasse os resultados para o aplicativo assim que possível. Os dados marcados no papel não são sincronizados automaticamente.
   </div>`;
 
   document.getElementById('relatorio-impressao').innerHTML = html;
+  window.print();
+}
+
+// =====================================================================
+// AUTOAVALIAÇÃO ANUAL (renovação da Licença Sanitária) - 09/12/2026
+// Estrutura do "Formulário de Autoavaliação para Drogarias (farmácias sem
+// manipulação de fórmulas)" da SESAP/CPS/SUVISA RN, Setor de Produtos.
+// Respostas salvas por ano, só neste navegador. Cada pergunta pode ter:
+//   tipo: 'sn' (Sim/Não), 'snna' (Sim/Não/Não se aplica),
+//         'info' (Sim/Não sem resposta "certa"), 'multi' (lista para marcar),
+//         'multi-info' (lista informativa)
+//   esperado: resposta conforme ('sim' ou 'nao'); depende: { q, valor }
+//   itens: ids dos itens da rotina relacionados (sugestão e correção)
+// =====================================================================
+const K_AA = 'checklistFarmacia_autoavaliacao';
+const AA_SECOES = [
+  { id:'cg', titulo:'1. Condições gerais', perguntas:[
+    { id:'g1', tipo:'multi', texto:'A drogaria possui os seguintes documentos no estabelecimento:', opcoes:[
+      'Autorização de Funcionamento de Empresa (AFE) expedida pela Anvisa',
+      'Alvará Sanitário expedido pelo órgão estadual ou municipal de vigilância sanitária, segundo a legislação vigente',
+      'Certidão de Regularidade Técnica, emitida pelo Conselho Regional de Farmácia do RN',
+      'Manual de Boas Práticas Farmacêuticas, conforme a legislação vigente e as especificidades do estabelecimento'], itens:['d2','d1','rt2','d5'] },
+    { id:'g2', tipo:'sn', esperado:'sim', texto:'A drogaria possui a assistência de farmacêutico responsável técnico ou de seu substituto durante todo o horário de funcionamento do estabelecimento, nos termos da legislação vigente?', itens:['rt1'] },
+    { id:'g3', tipo:'multi', texto:'A drogaria possui os seguintes ambientes:', opcoes:[
+      'Atividades administrativas','Recebimento e armazenamento dos produtos','Dispensação de medicamentos','Depósito de material de limpeza','Sanitário'], itens:['ef1'] },
+    { id:'g4', tipo:'sn', esperado:'sim', texto:'As áreas internas e externas permanecem em boas condições físicas e estruturais?', itens:['ef1'] },
+    { id:'g5', tipo:'sn', esperado:'sim', texto:'As instalações possuem superfícies internas (piso, paredes e teto) lisas e impermeáveis, em perfeitas condições, resistentes aos agentes sanitizantes e facilmente laváveis?', itens:['ef3'] },
+    { id:'g6', tipo:'sn', esperado:'sim', texto:'Os ambientes são mantidos em boas condições de higiene e protegidos contra a entrada de insetos, roedores ou outros animais?', itens:['ef8','l2'] },
+    { id:'g7', tipo:'sn', esperado:'sim', texto:'As condições de ventilação e iluminação são compatíveis com as atividades desenvolvidas em cada ambiente?', itens:['ef14'] },
+    { id:'g8', tipo:'sn', esperado:'sim', texto:'O estabelecimento possui equipamentos de combate a incêndio em quantidade suficiente, conforme legislação específica?', itens:['ef7'] },
+    { id:'g9', tipo:'sn', esperado:'sim', texto:'O programa de sanitização, incluindo desratização e desinsetização, é executado por empresa licenciada para este fim perante os órgãos competentes?', itens:['ef15'] },
+    { id:'g10', tipo:'sn', esperado:'sim', texto:'São mantidos, no estabelecimento, os registros da execução das atividades relativas ao programa de sanitização?', itens:['ef15'] },
+    { id:'g11', tipo:'sn', esperado:'sim', texto:'Os materiais de limpeza e germicidas em estoque são regularizados junto à Anvisa e estão armazenados em área ou local especificamente designado e identificado?', itens:['ef6'] },
+    { id:'g12', tipo:'sn', esperado:'sim', texto:'O sanitário é de fácil acesso, possui pia com água corrente, dispõe de toalha de uso individual e descartável, sabonete líquido e lixeira com pedal e tampa, e permanece em boas condições de higiene e limpeza?', itens:['ef4'] },
+    { id:'g13', tipo:'sn', esperado:'sim', texto:'Há local específico para guarda dos pertences dos funcionários no ambiente destinado às atividades administrativas?', itens:['ef5'] },
+    { id:'g14', tipo:'sn', esperado:'sim', texto:'O estabelecimento é abastecido com água potável?', itens:['ef9'] },
+    { id:'g15', tipo:'sn', esperado:'sim', texto:'A caixa d’água está devidamente protegida contra a entrada de animais, sujidades ou outros contaminantes, com procedimento escrito para a sua limpeza e registros que comprovem a realização?', itens:['ef9'] },
+    { id:'g16', tipo:'sn', esperado:'sim', texto:'O acesso às instalações da drogaria é independente, de forma a não permitir a comunicação com residências ou qualquer outro local distinto do estabelecimento?', itens:['ef2'] }
+  ]},
+  { id:'sf', titulo:'2. Serviços farmacêuticos', perguntas:[
+    { id:'sf0', tipo:'info', texto:'Realiza prestação de serviços farmacêuticos? Se não realiza, as demais perguntas desta seção ficam como "Não se aplica".' },
+    { id:'sf1', tipo:'snna', esperado:'sim', depende:{q:'sf0',valor:'sim'}, texto:'O ambiente destinado aos serviços farmacêuticos é diverso daquele destinado à dispensação e à circulação de pessoas em geral?', itens:['s11','s1'] },
+    { id:'sf2', tipo:'snna', esperado:'sim', depende:{q:'sf0',valor:'sim'}, texto:'O ambiente para os serviços que demandam atendimento individualizado garante a privacidade e o conforto dos usuários, com dimensões, mobiliário e infraestrutura compatíveis com as atividades e serviços oferecidos?', itens:['s1'] },
+    { id:'sf3', tipo:'snna', esperado:'sim', depende:{q:'sf0',valor:'sim'}, texto:'O ambiente é provido de lavatório com água corrente, toalha de uso individual e descartável, sabonete líquido, gel bactericida e lixeira com pedal e tampa?', itens:['s11'] },
+    { id:'sf4', tipo:'snna', esperado:'nao', depende:{q:'sf0',valor:'sim'}, texto:'O acesso ao sanitário, caso exista, se dá através do ambiente destinado aos serviços farmacêuticos?', itens:['s11'], dica:'A resposta conforme é "Não": o sanitário não deve ser acessado por dentro do ambiente de serviços.' },
+    { id:'sf5', tipo:'snna', esperado:'sim', depende:{q:'sf0',valor:'sim'}, texto:'O conjunto de materiais para primeiros socorros está identificado e de fácil acesso nesse ambiente?', itens:['s13'] },
+    { id:'sf6', tipo:'snna', esperado:'sim', depende:{q:'sf0',valor:'sim'}, texto:'O procedimento de limpeza do espaço para a prestação de serviços farmacêuticos é registrado e realizado diariamente no início e ao término do horário de funcionamento?', itens:['s12'] },
+    { id:'sf7', tipo:'snna', esperado:'sim', depende:{q:'sf0',valor:'sim'}, texto:'O ambiente é limpo antes de todos os atendimentos nele realizados?', itens:['s12'] },
+    { id:'sf8', tipo:'snna', esperado:'sim', depende:{q:'sf0',valor:'sim'}, texto:'Após a prestação de cada serviço é verificada a necessidade de realizar novo procedimento de limpeza?', itens:['s12'] }
+  ]},
+  { id:'rh', titulo:'3. Recursos humanos', perguntas:[
+    { id:'rh1', tipo:'sn', esperado:'sim', texto:'Os funcionários permanecem identificados e com uniformes limpos e em boas condições de uso?', itens:['rt4'] },
+    { id:'rh2', tipo:'sn', esperado:'sim', texto:'O uniforme ou a identificação usada pelo farmacêutico o distingue dos demais funcionários?', itens:['rt3'] },
+    { id:'rh3', tipo:'sn', esperado:'sim', texto:'São mantidos registros de cursos e treinamentos dos funcionários?', itens:['rt5'] },
+    { id:'rh4', tipo:'multi', texto:'Os registros dos cursos ou treinamentos realizados contêm as seguintes informações:', opcoes:[
+      'Descrição das atividades de capacitação realizadas','Data da realização e carga horária','Conteúdo ministrado','Trabalhadores treinados e suas respectivas assinaturas',
+      'Identificação e assinatura do profissional, equipe ou empresa que executou o curso ou treinamento','Resultado da avaliação'], itens:['rt13'] }
+  ]},
+  { id:'cd', titulo:'4. Comercialização e dispensação de produtos', perguntas:[
+    { id:'cd1', tipo:'sn', esperado:'sim', texto:'Somente são adquiridos produtos regularizados junto à Anvisa, conforme a legislação vigente?', itens:['m10'] },
+    { id:'cd2', tipo:'sn', esperado:'sim', texto:'A aquisição de produtos é feita por meio de distribuidores legalmente autorizados e licenciados conforme a legislação sanitária vigente?', itens:['e7','m10'] },
+    { id:'cd3', tipo:'sn', esperado:'sim', texto:'O nome, o número do lote e o fabricante dos produtos adquiridos estão discriminados na nota fiscal de compra e são conferidos no momento do recebimento?', itens:['e4','c9'] },
+    { id:'cd4', tipo:'sn', esperado:'sim', texto:'Havendo suspeita de que produtos tenham sido falsificados, corrompidos, adulterados, alterados ou estejam impróprios para o uso, eles são imediatamente separados, em ambiente seguro e diverso da área de dispensação, com identificação clara de que não se destinam ao uso ou à comercialização?', itens:['m3','m11','e8'] },
+    { id:'cd5', tipo:'sn', esperado:'sim', texto:'Todos os produtos são armazenados de forma ordenada, seguindo as especificações do fabricante e sob condições que garantam a manutenção de sua identidade, integridade, qualidade, segurança, eficácia e rastreabilidade?', itens:['e1'] },
+    { id:'cd6', tipo:'sn', esperado:'sim', texto:'O ambiente destinado ao armazenamento tem capacidade suficiente para assegurar o armazenamento ordenado das diversas categorias de produtos?', itens:['e10'] },
+    { id:'cd7', tipo:'sn', esperado:'sim', texto:'O ambiente de armazenamento é mantido limpo e protegido da ação direta da luz solar, da umidade e do calor, de modo a preservar a integridade química, física e microbiológica dos produtos?', itens:['e10','t2'] },
+    { id:'cd8', tipo:'snna', esperado:'sim', texto:'Para os produtos que exigem armazenamento abaixo da temperatura ambiente, são obedecidas as especificações da embalagem, com a temperatura do local medida e registrada diariamente?', itens:['t1'] },
+    { id:'cd9', tipo:'sn', esperado:'sim', texto:'Os produtos são armazenados em gavetas, prateleiras ou suporte equivalente, afastados do piso, da parede e do teto, de modo a permitir fácil limpeza e inspeção?', itens:['e2','e3'] },
+    { id:'cd10', tipo:'info', texto:'O estabelecimento realiza dispensação de medicamentos sujeitos a controle especial?' },
+    { id:'cd11', tipo:'snna', esperado:'sim', depende:{q:'cd10',valor:'sim'}, texto:'Se sim, dispõe de sistema segregado (armário resistente ou sala própria) com chave para o seu armazenamento, sob a guarda do farmacêutico, observando as demais condições da legislação específica?', itens:['c1'] },
+    { id:'cd12', tipo:'info', texto:'O estabelecimento realiza dispensação de medicamentos antimicrobianos?' },
+    { id:'cd13', tipo:'snna', esperado:'sim', texto:'Os dados da escrituração no SNGPC de medicamentos sujeitos a controle especial e antimicrobianos são transmitidos eletronicamente no intervalo de no mínimo 1 e no máximo 7 dias consecutivos, ainda que não tenha havido movimentação no período, seguindo as demais exigências da legislação específica?', itens:['c5','c2'] },
+    { id:'cd14', tipo:'sn', esperado:'sim', texto:'A inutilização e o descarte desses produtos obedecem às exigências da legislação específica para o gerenciamento de resíduos de serviços de saúde?', itens:['c10','l4'] },
+    { id:'cd15', tipo:'sn', esperado:'sim', texto:'Na área destinada aos medicamentos há cartaz exposto, visível ao público e legível a partir da área de circulação comum, com a orientação "MEDICAMENTOS PODEM CAUSAR EFEITOS INDESEJADOS. EVITE A AUTOMEDICAÇÃO: INFORME-SE COM O FARMACÊUTICO"?', itens:['r13'] },
+    { id:'cd16', tipo:'snna', esperado:'sim', texto:'Para o fracionamento de medicamentos são cumpridos os critérios e condições estabelecidos na legislação específica?', itens:['m7','m4'] },
+    { id:'cd17', tipo:'sn', esperado:'sim', texto:'É vedada a captação de receitas contendo prescrições magistrais na drogaria, ainda que em filiais da mesma empresa, bem como a intermediação entre empresas?', itens:['m8'], dica:'A resposta conforme é "Sim": a pergunta confirma que a captação é proibida no estabelecimento (Lei 11.951/2009).' },
+    { id:'cd18', tipo:'info', texto:'É realizada a dispensação de medicamentos por solicitação remota?' },
+    { id:'cd19', tipo:'snna', esperado:'sim', depende:{q:'cd18',valor:'sim'}, texto:'Se sim, cumpre integralmente a legislação vigente?', itens:['r18'] },
+    { id:'cd20', tipo:'multi-info', depende:{q:'sf0',valor:'sim'}, texto:'Serviços farmacêuticos prestados:', opcoes:[
+      'Atenção farmacêutica','Atenção farmacêutica domiciliar','Aferição de parâmetros fisiológicos e bioquímicos','Administração de medicamentos','Perfuração do lóbulo auricular para colocação de brincos'] },
+    { id:'cd21', tipo:'snna', esperado:'sim', depende:{q:'sf0',valor:'sim'}, texto:'Cumpre todas as exigências da RDC 44, de 17 de agosto de 2009, e das legislações específicas para a prestação de serviços farmacêuticos?', itens:['s1','s4'] },
+    { id:'cd22', tipo:'snna', esperado:'sim', depende:{q:'sf0',valor:'sim'}, texto:'É emitida a declaração de serviços farmacêuticos prestados?', itens:['s10'] }
+  ]},
+  { id:'pop', titulo:'5. Procedimentos operacionais padrão', perguntas:[
+    { id:'pop1', tipo:'sn', esperado:'sim', texto:'A empresa possui todos os procedimentos operacionais padrão (POPs) preconizados na RDC 44, de agosto de 2009?', itens:['d4'] }
+  ]}
+];
+const AA_PERGUNTAS = AA_SECOES.flatMap(s => s.perguntas.map(p => ({...p, secao:s.id})));
+const AA_ROTULO = { sim:'Sim', nao:'Não', na:'Não se aplica' };
+
+let aaDados = carregarJSON(K_AA, { anos:{}, licencaVence:'' });
+if(!aaDados.anos) aaDados.anos = {};
+let aaAno = String(new Date().getFullYear());
+
+function aaEsc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function aaSalvar(){ salvarJSON(K_AA, aaDados); }
+function aaRegistro(ano){
+  ano = ano || aaAno;
+  if(!aaDados.anos[ano]){
+    aaDados.anos[ano] = { respostas:{}, multi:{}, ident:{
+      razao:'', fantasia: estabelecimento.nome || '', cnpj: estabelecimento.cnpj || '', ie:'', endereco:'', bairro:'', municipio:'', telefone:'', email:'', assistente:'', protocolo:'',
+      rlNome:'', rlCpf:'', rlEmail:'', rtNome: estabelecimento.rt || '', rtCpf:'', rtCrf:'', rtEmail:'' }, data:'' };
+  }
+  return aaDados.anos[ano];
+}
+/* resposta efetiva: dependente de um "Não" vira "Não se aplica" */
+function aaBloqueada(p, reg){
+  if(!p.depende) return false;
+  const pai = reg.respostas[p.depende.q];
+  return pai !== undefined && pai !== p.depende.valor;
+}
+function aaResposta(p, reg){
+  if(aaBloqueada(p, reg)) return 'na';
+  if(p.tipo === 'multi' || p.tipo === 'multi-info') return reg.multi[p.id] ? 'ok' : undefined;
+  return reg.respostas[p.id];
+}
+function aaNaoConforme(p, reg){
+  const r = aaResposta(p, reg);
+  if(p.tipo === 'multi') return !!reg.multi[p.id] && !aaBloqueada(p, reg) && reg.multi[p.id].length < p.opcoes.length;
+  if(!p.esperado || r === undefined || r === 'na') return false;
+  return r !== p.esperado;
+}
+function aaResumo(reg){
+  let resp = 0, nc = 0;
+  AA_PERGUNTAS.forEach(p => { if(aaResposta(p, reg) !== undefined) resp++; if(aaNaoConforme(p, reg)) nc++; });
+  return { total: AA_PERGUNTAS.length, resp, nc, pct: Math.round(resp / AA_PERGUNTAS.length * 100) };
+}
+/* sugestão da rotina: "sim" se todos os itens relacionados estão conferidos */
+function aaSugestao(p){
+  if(!p.itens || !p.itens.length) return null;
+  const itens = p.itens.map(id => TODOS_ITENS.find(i => i.id === id)).filter(Boolean);
+  const ok = itens.filter(i => estaMarcado(i.id)).length;
+  return { itens, ok, todos: ok === itens.length };
+}
+function aaDiasLicenca(){
+  if(!aaDados.licencaVence) return null;
+  const [a,m,d] = aaDados.licencaVence.split('-').map(Number);
+  const alvo = new Date(a, m-1, d); const hoje = new Date(); hoje.setHours(0,0,0,0);
+  return Math.round((alvo - hoje) / 86400000);
+}
+function aaAvisoLicenca(){
+  const dias = aaDiasLicenca();
+  if(dias === null) return '';
+  const data = aaDados.licencaVence.split('-').reverse().join('/');
+  if(dias < 0) return `<div class="aa-alerta critico">${svg('alert-triangle')} <span>A Licença Sanitária venceu em <strong>${data}</strong> (há ${-dias} dia(s)). Regularize a renovação junto à vigilância sanitária.</span></div>`;
+  if(dias <= 60) return `<div class="aa-alerta atencao">${svg('calendar-days')} <span>A Licença Sanitária vence em <strong>${data}</strong>: faltam <strong>${dias} dia(s)</strong>. Conclua a autoavaliação e reúna os documentos para a renovação.</span></div>`;
+  return `<div class="aa-alerta ok">${svg('calendar-days')} <span>Licença Sanitária válida até <strong>${data}</strong> (${dias} dias).</span></div>`;
+}
+
+function abrirAutoavaliacao(){
+  revelarConteudoMobile();
+  categoriaAtual = 'autoaval';
+  renderSidebar(document.getElementById('busca').value);
+  renderMain();
+  scrollConteudoTopo();
+}
+
+function renderAutoavaliacao(el){
+  const reg = aaRegistro();
+  const res = aaResumo(reg);
+  const anos = Array.from(new Set([...Object.keys(aaDados.anos), aaAno, String(new Date().getFullYear())])).sort().reverse();
+  const anoAnt = String(Number(aaAno) - 1);
+  const podeCopiar = aaDados.anos[anoAnt] && Object.keys(reg.respostas).length === 0 && Object.keys(reg.multi).length === 0;
+  const id = reg.ident;
+  const campo = (k, rot, ph, extra) => `<div class="estab-campo${extra ? ' ' + extra : ''}"><label for="aa-${k}">${rot}</label><input id="aa-${k}" data-ident="${k}" value="${aaEsc(id[k])}" placeholder="${aaEsc(ph || '')}" autocomplete="off"></div>`;
+
+  el.innerHTML = `
+    <div class="main-header">
+      <div>
+        <h2><span class="ic-inline">${svg('clipboard')}</span> Autoavaliação Anual</h2>
+        <div class="tags-row">
+          <span class="cat-tag">${svg('calendar-days')} Renovação da Licença Sanitária</span>
+          <span class="status-chip ${res.resp === 0 ? 'pendente' : res.nc ? 'critico' : res.resp < res.total ? 'atencao' : 'ok'}">${res.resp === 0 ? '⚪ Não iniciada' : res.nc ? '🔴 ' + res.nc + ' não conformidade(s)' : res.resp < res.total ? '🟡 Em andamento' : '🟢 Concluída'}</span>
+        </div>
+      </div>
+      <div class="main-header-actions">
+        <button class="btn-ghost primario" id="aa-sugerir">${svg('check-check')} Aplicar sugestões da rotina</button>
+        <button class="btn-ghost" id="aa-imprimir">${svg('printer')} Imprimir formulário</button>
+      </div>
+    </div>
+
+    <p class="aa-intro">Formulário de Autoavaliação para Drogarias (farmácias sem manipulação de fórmulas) da <strong>SUVISA/RN</strong>, exigido na renovação da Licença Sanitária. Responda uma vez por ano, revise as não conformidades e imprima no formato do formulário para assinatura e protocolo. As respostas ficam salvas por ano, apenas neste navegador.</p>
+
+    <div class="aa-topo">
+      <div class="estab-campo"><label for="aa-ano">Ano da autoavaliação</label>
+        <select id="aa-ano">${anos.map(a => `<option value="${a}"${a === aaAno ? ' selected' : ''}>${a}</option>`).join('')}<option value="__novo">Outro ano…</option></select></div>
+      <div class="estab-campo"><label for="aa-vence">Vencimento da Licença Sanitária</label><input type="date" id="aa-vence" value="${aaEsc(aaDados.licencaVence)}"></div>
+      <div class="estab-campo"><label for="aa-data">Data de preenchimento</label><input type="date" id="aa-data" value="${aaEsc(reg.data)}"></div>
+    </div>
+    ${aaAvisoLicenca()}
+    ${podeCopiar ? `<div class="aa-alerta info">${svg('refresh-ccw')} <span>Existe autoavaliação de ${anoAnt}. <button class="aa-link" id="aa-copiar">Copiar respostas e identificação de ${anoAnt}</button> para revisar só o que mudou.</span></div>` : ''}
+
+    <div class="resumo-bar">
+      <div class="resumo-top">
+        <div class="resumo-info"><b>${res.resp}/${res.total}</b> perguntas respondidas${res.nc ? ` · <span class="aa-nc-txt">${res.nc} não conformidade(s)</span>` : ''}</div>
+        <div class="resumo-info"><b>${res.pct}%</b></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill ${res.pct === 100 ? 'full' : ''}" style="width:${res.pct}%"></div></div>
+    </div>
+
+    <details class="estab-card aa-ident" ${id.razao || id.rtNome ? '' : 'open'}>
+      <summary class="estab-head">${svg('building2')} <span class="estab-head-txt">Identificação (estabelecimento, responsável legal e responsável técnico)</span></summary>
+      <div class="aa-sub">Estabelecimento</div>
+      <div class="estab-grid">
+        ${campo('razao','Razão social')}${campo('fantasia','Nome fantasia')}${campo('cnpj','CNPJ','00.000.000/0000-00')}${campo('ie','Inscrição estadual')}
+        ${campo('endereco','Endereço')}${campo('bairro','Bairro')}${campo('municipio','Município')}${campo('telefone','Telefone')}
+        ${campo('email','E-mail')}${campo('assistente','Assistente técnico')}${campo('protocolo','Nº protocolo SUVISA / data')}
+      </div>
+      <div class="aa-sub">Responsável legal</div>
+      <div class="estab-grid">${campo('rlNome','Nome')}${campo('rlCpf','CPF')}${campo('rlEmail','E-mail')}</div>
+      <div class="aa-sub">Responsável técnico</div>
+      <div class="estab-grid">${campo('rtNome','Nome')}${campo('rtCpf','CPF')}${campo('rtCrf','CRF/RN nº')}${campo('rtEmail','E-mail')}</div>
+      <div class="estab-nota">Os dados ficam salvos apenas neste navegador e aparecem no formulário impresso.</div>
+    </details>
+
+    <div id="aa-secoes"></div>
+    <div class="aviso-responsabilidade aa-aviso">
+      <div class="aviso-titulo">${svg('alert-circle')} Antes de protocolar</div>
+      <p>Confira se a SUVISA/RN não publicou uma versão mais nova do formulário. As sugestões da rotina indicam apenas que os itens relacionados foram conferidos no checklist; a resposta final é do responsável técnico.</p>
+    </div>
+    ${navRowHTML(null)}
+  `;
+
+  const box = document.getElementById('aa-secoes');
+  AA_SECOES.forEach(sec => {
+    const div = document.createElement('section');
+    div.className = 'aa-secao';
+    const nSec = sec.perguntas.length, rSec = sec.perguntas.filter(p => aaResposta(p, reg) !== undefined).length;
+    div.innerHTML = `<h3 class="aa-secao-titulo"><span>${sec.titulo}</span><small>${rSec}/${nSec}</small></h3>`;
+    sec.perguntas.forEach(p => div.appendChild(aaCartao(p, reg)));
+    box.appendChild(div);
+  });
+
+  // eventos
+  el.querySelectorAll('[data-ident]').forEach(inp => inp.addEventListener('input', () => { reg.ident[inp.dataset.ident] = inp.value; aaSalvar(); }));
+  document.getElementById('aa-vence').onchange = e => { aaDados.licencaVence = e.target.value; aaSalvar(); renderSidebar(); renderMain(); };
+  document.getElementById('aa-data').onchange = e => { reg.data = e.target.value; aaSalvar(); };
+  document.getElementById('aa-ano').onchange = e => {
+    let v = e.target.value;
+    if(v === '__novo'){ v = (prompt('Informe o ano da autoavaliação (ex.: 2027):', String(Number(aaAno) + 1)) || '').trim(); if(!/^20\d\d$/.test(v)){ renderMain(); return; } }
+    aaAno = v; renderMain();
+  };
+  const cp = document.getElementById('aa-copiar');
+  if(cp) cp.onclick = () => {
+    const ant = aaDados.anos[anoAnt];
+    aaDados.anos[aaAno] = { respostas: {...ant.respostas}, multi: JSON.parse(JSON.stringify(ant.multi)), ident: {...ant.ident, protocolo:''}, data:'' };
+    aaSalvar(); renderMain();
+  };
+  document.getElementById('aa-sugerir').onclick = () => {
+    let n = 0;
+    AA_PERGUNTAS.forEach(p => {
+      if(p.tipo !== 'sn' && p.tipo !== 'snna') return;
+      if(reg.respostas[p.id] !== undefined || aaBloqueada(p, reg)) return;
+      if(p.depende && reg.respostas[p.depende.q] !== p.depende.valor) return;
+      const s = aaSugestao(p);
+      if(s && s.todos && p.esperado){ reg.respostas[p.id] = p.esperado; n++; }
+    });
+    aaSalvar(); renderMain();
+    aaToast(n ? `${n} resposta(s) preenchida(s) a partir dos itens conferidos na rotina. Revise antes de imprimir.` : 'Nenhuma pergunta em branco tem todos os itens relacionados conferidos na rotina.');
+  };
+  document.getElementById('aa-imprimir').onclick = aaImprimir;
+  wireNavRow(null);
+}
+
+function aaCartao(p, reg){
+  const card = document.createElement('div');
+  const bloq = aaBloqueada(p, reg);
+  const r = aaResposta(p, reg);
+  const nc = aaNaoConforme(p, reg);
+  card.className = 'aa-q' + (r !== undefined ? ' respondida' : '') + (nc ? ' nc' : '') + (bloq ? ' bloqueada' : '');
+  let corpo = '';
+  if(p.tipo === 'multi' || p.tipo === 'multi-info'){
+    const marc = reg.multi[p.id] || [];
+    corpo = `<div class="aa-multi">${p.opcoes.map((o, i) => `<label class="aa-opc"><input type="checkbox" data-i="${i}" ${marc.includes(i) ? 'checked' : ''} ${bloq ? 'disabled' : ''}><span>${aaEsc(o)}</span></label>`).join('')}</div>`;
+  } else {
+    const ops = p.tipo === 'snna' ? ['sim','nao','na'] : ['sim','nao'];
+    corpo = `<div class="aa-ops" role="radiogroup">${ops.map(o => `<button type="button" class="aa-op ${o}${r === o ? ' ativo' : ''}" data-v="${o}" ${bloq ? 'disabled' : ''} aria-pressed="${r === o}">${AA_ROTULO[o]}</button>`).join('')}</div>`;
+  }
+  const sug = aaSugestao(p);
+  let extra = '';
+  if(bloq) extra += `<div class="aa-nota">Não se aplica, conforme a resposta anterior.</div>`;
+  if(p.dica) extra += `<div class="aa-nota">${aaEsc(p.dica)}</div>`;
+  if(sug && !bloq){
+    extra += `<div class="aa-rotina">${svg('check-check')} Na rotina: ${sug.itens.map(i => `<button type="button" class="aa-item ${estaMarcado(i.id) ? 'ok' : ''}" data-item="${i.id}" title="${aaEsc(i.texto)}">${estaMarcado(i.id) ? '✓' : '○'} ${aaEsc(i.texto.length > 58 ? i.texto.slice(0, 56) + '…' : i.texto)}</button>`).join('')}</div>`;
+  }
+  if(nc){
+    const corr = (sug ? sug.itens.map(i => i.correcao).filter(Boolean) : []);
+    extra += `<div class="aa-correcao"><strong>Não conforme.</strong> ${corr.length ? aaEsc(corr[0]) : 'Corrija antes de protocolar ou registre o plano de adequação.'}</div>`;
+  }
+  card.innerHTML = `<div class="aa-q-texto">${aaEsc(p.texto)}</div>${corpo}${extra}`;
+  card.querySelectorAll('.aa-op').forEach(b => b.onclick = () => {
+    const v = b.dataset.v;
+    if(reg.respostas[p.id] === v) delete reg.respostas[p.id]; else reg.respostas[p.id] = v;
+    aaSalvar(); aaRerender();
+  });
+  card.querySelectorAll('.aa-opc input').forEach(cb => cb.onchange = () => {
+    const sel = new Set(reg.multi[p.id] || []);
+    cb.checked ? sel.add(Number(cb.dataset.i)) : sel.delete(Number(cb.dataset.i));
+    reg.multi[p.id] = [...sel].sort((a, b) => a - b);
+    aaSalvar(); aaRerender();
+  });
+  card.querySelectorAll('.aa-item').forEach(b => b.onclick = () => {
+    const it = TODOS_ITENS.find(i => i.id === b.dataset.item);
+    if(!it) return;
+    categoriaAtual = it.catId; renderSidebar(); renderMain(true, it.id);
+  });
+  return card;
+}
+function aaRerender(){
+  const y = window.scrollY, main = document.querySelector('.main'), my = main ? main.scrollTop : 0;
+  renderSidebar(document.getElementById('busca').value); renderMain();
+  window.scrollTo(0, y); if(main) main.scrollTop = my;
+}
+function aaToast(msg){
+  let t = document.getElementById('aa-toast');
+  if(!t){ t = document.createElement('div'); t.id = 'aa-toast'; t.setAttribute('role','status'); document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 4200);
+}
+
+function aaImprimir(){
+  const reg = aaRegistro(); const id = reg.ident;
+  const v = t => t ? aaEsc(t) : '';
+  const marca = (p, o) => {
+    const r = aaResposta(p, reg);
+    return `(${r === o ? 'X' : '&nbsp;'}) ${AA_ROTULO[o]}`;
+  };
+  const linha = (rot, val) => `<tr><td><span class="aa-p-rot">${rot}:</span> ${v(val)}</td></tr>`;
+  let h = `
+    <div class="aa-print">
+      <div class="aa-p-cab">Secretaria Estadual da Saúde Pública (SESAP) · Coordenadoria de Promoção à Saúde (CPS)<br>Subcoordenadoria de Vigilância Sanitária (SUVISA) · Setor de Produtos</div>
+      <div class="aa-p-titulo">FORMULÁRIO DE AUTOAVALIAÇÃO PARA DROGARIAS<br><small>(FARMÁCIAS SEM MANIPULAÇÃO DE FÓRMULAS)</small></div>
+      <table class="aa-p-tab"><tr><th>1. IDENTIFICAÇÃO DO ESTABELECIMENTO</th></tr>
+        ${linha('Razão social', id.razao)}${linha('Nome fantasia', id.fantasia)}${linha('CNPJ', id.cnpj)}${linha('Inscrição estadual', id.ie)}
+        ${linha('Endereço', id.endereco)}${linha('Bairro', id.bairro)}${linha('Município', id.municipio)}${linha('Telefone', id.telefone)}
+        ${linha('E-mail', id.email)}${linha('Assistente técnico', id.assistente)}${linha('Nº protocolo/SUVISA/data', id.protocolo)}</table>
+      <table class="aa-p-tab"><tr><th>2. IDENTIFICAÇÃO DO RESPONSÁVEL LEGAL</th></tr>${linha('Nome', id.rlNome)}${linha('CPF', id.rlCpf)}${linha('E-mail', id.rlEmail)}</table>
+      <table class="aa-p-tab"><tr><th>3. IDENTIFICAÇÃO DO RESPONSÁVEL TÉCNICO</th></tr>${linha('Nome', id.rtNome)}${linha('CPF', id.rtCpf)}${linha('Registro no conselho de classe: CRF/RN nº', id.rtCrf)}${linha('E-mail', id.rtEmail)}</table>`;
+  AA_SECOES.forEach(sec => {
+    h += `<div class="aa-p-sec">${aaEsc(sec.titulo.toUpperCase())}</div>`;
+    sec.perguntas.forEach(p => {
+      h += `<div class="aa-p-q"><div>${aaEsc(p.texto)}</div>`;
+      if(p.tipo === 'multi' || p.tipo === 'multi-info'){
+        const m = aaBloqueada(p, reg) ? [] : (reg.multi[p.id] || []);
+        h += p.opcoes.map((o, i) => `<div class="aa-p-op">(${m.includes(i) ? 'X' : '&nbsp;'}) ${aaEsc(o)}</div>`).join('');
+      } else {
+        const ops = p.tipo === 'snna' || p.depende ? ['sim','nao','na'] : ['sim','nao'];
+        h += `<div class="aa-p-op">${ops.map(o => marca(p, o)).join('&nbsp;&nbsp;&nbsp;')}</div>`;
+      }
+      h += `</div>`;
+    });
+  });
+  const dataTxt = reg.data ? reg.data.split('-').reverse().join('/') : '____/____/________';
+  h += `
+      <div class="aa-p-data">Data: ${dataTxt}</div>
+      <div class="aa-p-ass"><div class="aa-p-linha"></div>Responsável Técnico (assinatura e carimbo)<br>CPF: ${v(id.rtCpf)} &nbsp; CRF: ${v(id.rtCrf)}</div>
+      <div class="aa-p-ass"><div class="aa-p-linha"></div>Responsável Legal (assinatura e carimbo)<br>CPF: ${v(id.rlCpf)}</div>
+      <div class="aa-p-rodape">Preenchido com apoio do Checklist de Rotina e Autoinspeção do FarmaPrática. Confira se este conteúdo corresponde ao modelo vigente exigido pela SUVISA/RN antes de protocolar.</div>
+    </div>`;
+  document.getElementById('relatorio-impressao').innerHTML = h;
   window.print();
 }
 
