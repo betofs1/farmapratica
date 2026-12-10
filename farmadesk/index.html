@@ -2106,7 +2106,7 @@
     html body .wc-item{ padding: 10px 12px !important; gap: 10px !important; }
     html body .wc-item > svg{ width: 28px !important; height: 28px !important; padding: 6px !important; }
     html body .wc-item strong{ font-size: 12.5px !important; }
-    html body .wc-item span{ font-size: 11.5px !important; line-height: 1.4 !important; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+    html body .wc-item span{ font-size: 11.5px !important; line-height: 1.4 !important; display: block; overflow: visible; }
     html body .wc-item{ padding: 8px 12px !important; align-items:center !important; }
     html body .wc-item strong{ display:block; margin-bottom:1px; }
     /* menu lateral um pouco mais baixo, para terminar junto com a caixa do corpo */
@@ -2114,7 +2114,6 @@
     html body .sys-btn .m1-ico{ width: 26px !important; height: 26px !important; }
     html body #sysList{ padding-top: 12px !important; }
     html body #sysList::before{ padding-bottom: 8px !important; margin-bottom: 4px !important; }
-    html body .wc-item:hover span{ -webkit-line-clamp: unset; display: block; }
   }
   /* 09/12/2026: total de condições em destaque no topo do menu lateral */
   .m1-sys-topo{ display:none; }
@@ -2125,6 +2124,42 @@
     html body .m1-sys-topo b{ display:inline-flex; align-items:baseline; gap:5px; padding: 4px 11px 4px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color:#fff;
       background: linear-gradient(135deg, #e4172c, #a10f1f); box-shadow: 0 6px 16px -8px rgba(228,23,44,.9), inset 0 1px 0 rgba(255,255,255,.2); }
     html body .m1-sys-topo b em{ font-style: normal; font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
+  }
+  /* 10/12/2026: cabeçalho em linha única, no padrão das outras ferramentas:
+     marca colada à esquerda, busca no centro, botões à direita */
+  @media (min-width: 901px){
+    html body header.top{ display:grid !important; grid-template-columns: minmax(max-content, 1fr) minmax(320px, 600px) minmax(max-content, 1fr);
+      align-items:center; column-gap: 24px; padding: 16px 40px !important; min-height: 92px;
+      border-bottom: 2px solid #e4172c !important; border-radius: 0 0 20px 20px !important; }
+    html body header.top::after{ display:none !important; }
+    html body header.top .top-row{ display: contents !important; }
+    html body header.top .brand{ grid-column: 1; justify-self: start; margin: 0 !important; }
+    html body header.top .controls{ grid-column: 2; grid-row: 1; margin: 0 !important; padding: 0 !important; max-width: none !important; width: 100%; }
+    html body header.top .top-actions{ grid-column: 3; grid-row: 1; justify-self: end; margin: 0 !important; flex-wrap: nowrap !important; white-space: nowrap; }
+    html body header.top .search-wrap{ min-height: 50px; padding-top: 5px !important; padding-bottom: 5px !important; }
+    html body.fd-scrolled header.top{ padding: 10px 40px !important; min-height: 72px; }
+    html body.fd-scrolled .controls{ margin-top: 0 !important; }
+  }
+  @media (min-width: 901px) and (max-width: 1500px){ html body header.top .study-counter-label{ display:none !important; } }
+  @media (min-width: 901px) and (max-width: 1280px){
+    html body header.top{ grid-template-columns: auto minmax(260px, 1fr) auto; column-gap: 16px; padding-left: 24px !important; padding-right: 24px !important; }
+    html body header.top .study-counter-label{ display:none; }
+    html body header.top .search-shortcut-hint{ display:none !important; }
+    html body header.top .clear-btn{ font-size:0 !important; gap:0 !important; padding: 0 10px !important; }
+    html body header.top .clear-btn svg{ margin:0 !important; }
+    html body header.top .btn-top-label{ display:none !important; }
+    html body header.top .quick-mode-btn{ padding: 0 !important; width: 38px; justify-content:center; }
+  }
+  /* 10/12/2026: corpo e avisos fixos (nada muda de tamanho ao passar o mouse) */
+  @media (min-width: 901px){
+    html body .mc-dica{ white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; max-width: 230px; height: 26px; line-height: 16px; box-sizing: border-box; }
+    html body .welcome-panel .mapa-corpo{ align-self: start !important; }
+    html body .mc-figura{ display:flex; flex-direction:column; align-items:center; }
+    html body .wc-item, html body .wc-item:hover{ transform: none !important; }
+  html body .mc-dica{ width: 100% !important; max-width: 100% !important; text-align: center; flex: none; }
+  html body .mc-figura{ width: 100% !important; min-width: 0 !important; max-width: 100% !important; justify-self: stretch !important; overflow: hidden; }
+  html body .mc-dica{ min-width: 0 !important; }
+  html body .mc-svg{ display: block; flex: none; margin-left: auto; margin-right: auto; }
   }
 </style>
 </head>
@@ -2713,16 +2748,31 @@ function realcarMapa(slug, on){
   const dica = document.getElementById('mc-dica');
   if(dica){
     const s = systems.find(x => x.slug === slug);
-    dica.innerHTML = on && s ? '<b>' + s.label + '</b> · ' + countFor(slug) + ' condições' : 'Toque numa região do corpo';
+    dica.innerHTML = on && s ? '<b>' + s.label.replace(/^Sistema /, '') + '</b> · ' + countFor(slug) + ' condições' : 'Toque numa região do corpo';
   }
 }
 function alinharLateral(){
   const sb = document.querySelector('aside.sidebar'), fav = document.querySelector('aside.fav-sidebar'), main = document.querySelector('.layout > main'), cards = document.getElementById('cards');
   if(!sb || !main || !cards) return;
   const alvos = [sb, fav].filter(Boolean);
-  if(window.innerWidth <= 900){ alvos.forEach(a => a.style.marginTop = ''); return; }
+  if(window.innerWidth <= 900){
+    alvos.forEach(a => a.style.marginTop = '');
+    const sl0 = document.getElementById('sysList'); if(sl0) sl0.style.minHeight = '';
+    const wp0 = document.querySelector('#cards .welcome-panel'); if(wp0) wp0.style.minHeight = '';
+    return;
+  }
   const d = Math.max(0, cards.offsetTop - main.offsetTop);
   alvos.forEach(a => a.style.marginTop = d + 'px');
+  // 10/12/2026: texto completo dos avisos ao passar o mouse (dica do navegador), sem mexer no layout
+  document.querySelectorAll('#cards .wc-item').forEach(i => { if(!i.title) i.title = i.innerText.replace(/\s+/g, ' ').trim(); });
+  // 10/12/2026: caixa do corpo e caixa do menu com a mesma altura (bordas alinhadas)
+  const wp = document.querySelector('#cards .welcome-panel'), sl = document.getElementById('sysList');
+  if(sl) sl.style.minHeight = '';
+  if(wp) wp.style.minHeight = '';
+  if(wp && sl){
+    const alt = Math.max(wp.offsetHeight, sl.offsetHeight);
+    wp.style.minHeight = alt + 'px'; sl.style.minHeight = alt + 'px';
+  }
 }
 window.addEventListener('resize', () => { clearTimeout(window._alT); window._alT = setTimeout(alinharLateral, 80); });
 function abrirSistemaMapa(slug){
@@ -3132,28 +3182,21 @@ function renderBase(filter){
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
             <div>
               <strong>Como usar</strong>
-              <span>Clique em uma categoria no menu para listar as condições. Depois, clique sobre uma condição para expandi-la.</span>
+              <span>Escolha um sistema no menu ou uma região do corpo e clique na condição para abri-la.</span>
             </div>
           </div>
           <div class="wc-item wc-modo-balcao">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
             <div>
               <strong>Modo Balcão</strong>
-              <span>O botão de raio no topo oculta os rótulos e mostra só Indicações e Posologia nos cards abertos, pensado para consultas rápidas no balcão.</span>
+              <span>O botão de raio no topo mostra só Indicações e Posologia, para consultas rápidas.</span>
             </div>
           </div>
           <div class="wc-item">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             <div>
               <strong>Atenção: prescrição médica</strong>
-              <span>Alguns medicamentos listados neste guia exigem prescrição médica. Eles estão incluídos apenas como referência informacional para o profissional farmacêutico, e não devem ser dispensados sem a devida receita. Cada medicamento traz um selo de categoria de venda (MIP, Prescrição, Retenção, Controlado…) — toque em “Legenda dos selos” para entender.</span>
-            </div>
-          </div>
-          <div class="wc-item">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-            <div>
-              <strong>Conteúdo em desenvolvimento</strong>
-              <span>Este guia está em atualização contínua. As informações devem ser sempre confirmadas na bula oficial vigente (ANVISA) antes de qualquer orientação ao paciente.</span>
+              <span>Alguns medicamentos exigem receita e aparecem só como referência. Veja o selo de venda de cada um em “Legenda dos selos”.</span>
             </div>
           </div>
         </div>
