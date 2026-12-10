@@ -17,7 +17,7 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
 <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64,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">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     /* Paleta grafite médio/escuro — tema padrão (antigo "modo claro" aprovado) */
@@ -44,17 +44,17 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
     --heading-shadow:0 2px 12px rgba(0,0,0,.3);
     --body-text-shadow:0 1px 6px rgba(0,0,0,.25);
     /* Cores de destaque por ferramenta (cartões "Ferramentas Farmacêuticas") */
-    --c-blue:#51a1d6; --c-blue-dark:#2476ae; --c-blue-glow:rgba(81,161,214,0.18);
-    --c-cyan:#51d687; --c-cyan-dark:#24ae5b; --c-cyan-glow:rgba(81,214,135,0.18);
-    --c-purple:#8751d6; --c-purple-dark:#5b24ae; --c-purple-glow:rgba(135,81,214,0.18);
-    --c-amber:#d68751; --c-amber-dark:#ae5b24; --c-amber-glow:rgba(214,135,81,0.18);
-    --c-green:#a1d651; --c-green-dark:#76ae24; --c-green-glow:rgba(161,214,81,0.18);
-    --c-magenta:#d651a1; --c-magenta-dark:#ae2476; --c-magenta-glow:rgba(214,81,161,0.18);
-    --c-teal:#5fd651; --c-teal-dark:#31ae24; --c-teal-glow:rgba(95,214,81,0.18);
-    --c-indigo:#515fd6; --c-indigo-dark:#2431ae; --c-indigo-glow:rgba(81,95,214,0.18);
-    --c-orange:#c951d6; --c-orange-dark:#a024ae; --c-orange-glow:rgba(201,81,214,0.18);
-    --c-lime:#d6c951; --c-lime-dark:#aea024; --c-lime-glow:rgba(214,201,81,0.18);
-    --c-sky:#51d6c9; --c-sky-dark:#24aea0; --c-sky-glow:rgba(81,214,201,0.18);
+    --c-blue:#eab308; --c-blue-dark:#a16207; --c-blue-glow:rgba(234,179,8,0.18);
+    --c-cyan:#10b981; --c-cyan-dark:#047857; --c-cyan-glow:rgba(16,185,129,0.18);
+    --c-purple:#a855f7; --c-purple-dark:#7e22ce; --c-purple-glow:rgba(168,85,247,0.18);
+    --c-amber:#4338ca; --c-amber-dark:#312e81; --c-amber-glow:rgba(67,56,202,0.18);
+    --c-green:#64748b; --c-green-dark:#334155; --c-green-glow:rgba(100,116,139,0.18);
+    --c-magenta:#f97316; --c-magenta-dark:#c2410c; --c-magenta-glow:rgba(249,115,22,0.18);
+    --c-teal:#84cc16; --c-teal-dark:#4d7c0f; --c-teal-glow:rgba(132,204,22,0.18);
+    --c-indigo:#06b6d4; --c-indigo-dark:#0e7490; --c-indigo-glow:rgba(6,182,212,0.18);
+    --c-orange:#ec4899; --c-orange-dark:#be185d; --c-orange-glow:rgba(236,72,153,0.18);
+    --c-lime:#3b82f6; --c-lime-dark:#1d4ed8; --c-lime-glow:rgba(59,130,246,0.18);
+    --c-sky:#b7791f; --c-sky-dark:#7c4a12; --c-sky-glow:rgba(183,121,31,0.18);
     --sidebar-width:256px;
     --sidebar-width-collapsed:64px;
     --shadow-card:0 2px 5px -2px rgba(0,0,0,.32), 0 14px 32px -10px rgba(0,0,0,.4), 0 36px 70px -28px rgba(0,0,0,.4);
@@ -2563,6 +2563,22 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
   .fp-footer-col a:hover{color:var(--text-white);}
   .fp-footer-bottom{max-width:1400px;margin:0 auto;padding:14px 28px 22px;border-top:1px solid color-mix(in srgb, var(--card-border) 70%, transparent);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--text-gray-dim);}
   @media (max-width:760px){ .fp-footer{margin-bottom:76px;} }
+  /* 09/12/2026: rodapé reorganizado */
+  .fpf-v2{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr) !important;gap:32px !important;align-items:start;}
+  .fpf-v2 .fp-footer-col h4{display:flex;align-items:center;gap:8px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid color-mix(in srgb, var(--card-border) 80%, transparent);}
+  .fpf-v2 .fp-footer-col h4::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);flex:none;}
+  .fpf-lista{gap:9px !important;}
+  .fpf-lista a{display:inline-flex;align-items:center;gap:8px;}
+  .fpf-lista a::before{content:"";width:4px;height:4px;border-radius:50%;background:color-mix(in srgb, var(--text-gray-dim) 70%, transparent);flex:none;transition:background .15s ease, transform .15s ease;}
+  .fpf-lista a:hover::before{background:var(--red);transform:scale(1.5);}
+  .fpf-contato{gap:10px !important;}
+  .fpf-contato a{display:inline-flex;align-items:center;gap:10px;}
+  .fpf-ico{width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--card-border);color:var(--text-gray);flex:none;transition:color .15s ease,border-color .15s ease;}
+  .fpf-ico svg{width:14px;height:14px;}
+  .fpf-contato a:hover .fpf-ico{color:var(--red);border-color:var(--red);}
+  .fpf-selo{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.3px;color:var(--text-gray);border:1px solid var(--card-border);border-radius:999px;padding:5px 11px;}
+  @media (max-width:1100px){ .fpf-v2{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;} }
+  @media (max-width:560px){ .fpf-v2{grid-template-columns:minmax(0,1fr) !important;gap:24px !important;} }
 
   /* ---------- Tema claro: superfícies em "pérola lilás", sem branco absoluto ---------- */
   body.light{ --lt-surface:#f3f2f7; --lt-surface-2:#e9e7f0; --lt-border:#d8d5e2; }
@@ -2935,7 +2951,7 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
   html body .tools-hub-grid .tools-hub-card p,
   html body .tools-hub-grid .tools-hub-arrow{ display:none !important; }
   html body .tools-hub-grid .tools-hub-soon-badge{
-    top:calc(-6px / var(--fpz)) !important; right:calc(-8px / var(--fpz)) !important; left:auto !important;
+    top:calc(7px / var(--fpz)) !important; right:calc(7px / var(--fpz)) !important; left:auto !important;
     font-size:calc(8.5px / var(--fpz)) !important; padding:calc(2px / var(--fpz)) calc(5px / var(--fpz)) !important;
     z-index:3 !important; transform:none !important;
   }
@@ -2945,6 +2961,7 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
     html body .tools-hub-grid{ grid-template-columns:repeat(3, minmax(0,1fr)) !important; column-gap:10px !important; }
     html body .tools-hub-grid .tools-hub-card{ width:100% !important; height:auto !important; max-width:150px !important; }
     html body .tools-hub-grid .tools-hub-card-body{ padding:6px 3px !important; gap:7px !important; }
+    html body .tools-hub-grid .tools-hub-soon-badge{ top:4px !important; right:4px !important; font-size:6.5px !important; padding:1px 4px !important; }
   }
   @media (max-width:400px){ :root{ --wm-fs:11px; --wm-lh:13.5px; } }
   @media (max-width:380px){
@@ -2955,6 +2972,13 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
     :root{ --wm-ico:28px; --wm-svg:16px; --wm-ico-r:9px; --wm-fs:10px; --wm-lh:12px; }
   }
   @media (max-width:360px){ html body .tools-hub-grid .tools-hub-card h3{ hyphens:auto !important; -webkit-hyphens:auto !important; } }
+  /* 09/12/2026: nome dos botões em negrito, branco e com sombra para destacar do fundo */
+  html body .tools-hub-grid .tools-hub-card h3,
+  html body.light .tools-hub-grid .tools-hub-card h3{
+    font-weight:800 !important; color:#ffffff !important; letter-spacing:-.005em !important;
+    text-shadow:0 1px 1px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.35) !important;
+    -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  }
 
   /* --- 08/12/2026: ficha de descrição ao passar o cursor nos botões ---
      Aparece abaixo do botão (acima, na última fileira), com filete e ponteiro
@@ -3118,6 +3142,14 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
       0 20px 40px -22px color-mix(in srgb, var(--cx) 55%, transparent) !important;
   }
   @media (prefers-reduced-motion:reduce){ html body .dash-grid > .dash-card{ animation:none !important; --dk-ang:300deg; } }
+  /* 09/12/2026: Favoritos e Notas em tom neutro (branco-gelo/cinza claro) no aro, brilho e ícone do título;
+     só o conteúdo de dentro continua colorido */
+  html body #panel-favoritos, html body #panel-notas{ --cx:#e2e8f0 !important; }
+  html body.light #panel-favoritos, html body.light #panel-notas{ --cx:#94a3b8 !important; }
+  html body #panel-favoritos .dash-head .dash-ico, html body #panel-notas .dash-head .dash-ico{ --ic:#e2e8f0 !important; }
+  html body.light #panel-favoritos .dash-head .dash-ico, html body.light #panel-notas .dash-head .dash-ico{ --ic:#64748b !important; }
+  html body #panel-favoritos .dash-title h3, html body #panel-notas .dash-title h3{ color:#f1f5f9 !important; }
+  html body.light #panel-favoritos .dash-title h3, html body.light #panel-notas .dash-title h3{ color:#1e293b !important; }
 </style>
 </head>
 <body>
@@ -3277,7 +3309,6 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
 
         <!-- 4. Validador de Receitas -->
         <a href="receitas/" class="tools-hub-card" style="--hub-color:var(--c-green);" id="tool-validador" title="Conferência de Receitas: Validação de receituário: tipo, validade e retenção.">
-          <span class="tools-hub-soon-badge">Beta</span>
           <div class="tools-hub-card-body">
           <div class="tools-hub-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
@@ -3469,27 +3500,28 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
 </main>
 
 <footer class="fp-footer">
-  <div class="fp-footer-inner">
+  <!-- 09/12/2026: rodapé reorganizado em 4 colunas (marca, 2 grupos de ferramentas, contato) -->
+  <div class="fp-footer-inner fpf-v2">
     <div class="fp-footer-brand">
       <h3>Farma<span>Prática</span></h3>
       <p>Ferramentas farmacêuticas reunidas em um só lugar, para decisões mais rápidas e seguras no balcão.</p>
-      <div class="fp-footer-social">
-        <a href="https://instagram.com/betofs1" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-        <a href="https://wa.me/5584999326141" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
-        <a href="mailto:betofs1@live.com" title="E-mail" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2 7 12 13 22 7"/></svg></a>
-      </div>
+      <span class="fpf-selo">12 ferramentas · uso profissional</span>
     </div>
-    <nav class="fp-footer-col fp-footer-tools" aria-label="Ferramentas">
-      <h4>Ferramentas</h4>
-      <ul><li><a href="farmadesk/">Guia de Dispensação</a></li><li><a href="medinter/">Substituição de Medicamentos</a></li><li><a href="dosespediatricas/">Cálculo de Doses</a></li><li><a href="receitas/">Conferência de Receitas</a></li><li><a href="consultacontrolados/">Medicamentos de Controle Especial</a></li><li><a href="checklist/">Checklist de Rotina</a></li><li><a href="interacoes/">Interações Medicamentosas</a></li><li><a href="exames/">Exames Laboratoriais</a></li><li><a href="consultorio/">Consultório Farmacêutico</a></li><li><a href="bulario/">Bulário Farmacêutico</a></li><li><a href="desafio/">Desafio Clínico</a></li><li><a href="dicionario/">Dicionário Farmacêutico</a></li></ul>
+    <nav class="fp-footer-col" aria-label="Ferramentas de balcão e dispensação">
+      <h4>Balcão e dispensação</h4>
+      <ul class="fpf-lista"><li><a href="farmadesk/">Guia de Dispensação</a></li><li><a href="medinter/">Substituição de Medicamentos</a></li><li><a href="dosespediatricas/">Cálculo de Doses</a></li><li><a href="receitas/">Conferência de Receitas</a></li><li><a href="consultacontrolados/">Medicamentos de Controle Especial</a></li><li><a href="checklist/">Checklist de Rotina</a></li></ul>
+    </nav>
+    <nav class="fp-footer-col" aria-label="Ferramentas de consulta e clínica">
+      <h4>Consulta e clínica</h4>
+      <ul class="fpf-lista"><li><a href="interacoes/">Interações Medicamentosas</a></li><li><a href="exames/">Exames Laboratoriais</a></li><li><a href="bulario/">Bulário Farmacêutico</a></li><li><a href="consultorio/">Consultório Farmacêutico</a></li><li><a href="dicionario/">Dicionário Farmacêutico</a></li><li><a href="desafio/">Desafio Clínico</a></li></ul>
     </nav>
     <div class="fp-footer-col">
-      <h4>Institucional</h4>
-      <ul>
-        <li><a href="#" onclick="openAboutModal();return false;">Sobre o FarmaPrática</a></li>
-        <li><a href="mailto:betofs1@live.com">betofs1@live.com</a></li>
-        <li><a href="https://instagram.com/betofs1" target="_blank" rel="noopener">Instagram @betofs1</a></li>
-        <li><a href="https://wa.me/5584999326141" target="_blank" rel="noopener">WhatsApp (84) 99932-6141</a></li>
+      <h4>Contato</h4>
+      <ul class="fpf-contato">
+        <li><a href="#" onclick="openAboutModal();return false;"><span class="fpf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>Sobre o FarmaPrática</a></li>
+        <li><a href="https://wa.me/5584999326141" target="_blank" rel="noopener"><span class="fpf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>(84) 99932-6141</a></li>
+        <li><a href="https://instagram.com/betofs1" target="_blank" rel="noopener"><span class="fpf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>@betofs1</a></li>
+        <li><a href="mailto:betofs1@live.com"><span class="fpf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2 7 12 13 22 7"/></svg></span>betofs1@live.com</a></li>
       </ul>
     </div>
   </div>
@@ -3940,16 +3972,16 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
 
   var SEARCH_SOURCES_META = {
     guia:      {label:'Guia de Dispensação',   color:'#e4172c'},
-    bulario:   {label:'Bulário Farmacêutico',  color:'#c951d6'},
-    medinter:  {label:'Medicamentos Intercambiáveis', color:'#3b82f6'},
-    receitas:  {label:'Conferência de Receitas', color:'#a1d651'},
-    interacoes:{label:'Interações Medicamentosas', color:'#5fd651'},
-    calc:      {label:'Cálculo de Doses', color:'#22c55e'},
-    exames:    {label:'Exames Laboratoriais', color:'#8751d6'},
-    consulta:  {label:'Consulta Controlados',  color:'#f59e0b'},
-    checklist: {label:'Checklist de Rotina e Autoinspeção',   color:'#06b6d4'},
-    dicionario:{label:'Dicionário Farmacêutico', color:'#6366f1'},
-    desafio:   {label:'Desafio Clínico',       color:'#d6c951'}
+    bulario:   {label:'Bulário Farmacêutico',  color:'#ec4899'},
+    medinter:  {label:'Medicamentos Intercambiáveis', color:'#10b981'},
+    receitas:  {label:'Conferência de Receitas', color:'#64748b'},
+    interacoes:{label:'Interações Medicamentosas', color:'#84cc16'},
+    calc:      {label:'Cálculo de Doses', color:'#f97316'},
+    exames:    {label:'Exames Laboratoriais', color:'#a855f7'},
+    consulta:  {label:'Consulta Controlados',  color:'#eab308'},
+    checklist: {label:'Checklist de Rotina e Autoinspeção',   color:'#4338ca'},
+    dicionario:{label:'Dicionário Farmacêutico', color:'#b7791f'},
+    desafio:   {label:'Desafio Clínico',       color:'#3b82f6'}
   };
 
   function loadSearchData(){
@@ -4355,17 +4387,17 @@ try{ if(localStorage.getItem('fp-modo-balcao-fixo')==='1' && !/[?&]completo=1/.t
   // Cor de destaque de cada ferramenta de origem (mesma cor usada no card da ferramenta
   // na coluna direita — após a troca de cores calc/checklist do item #2).
   var FAV_ACCENT = {
-    guia:      '#e4172c', // vermelho (farmadesk)
-    medinter:  '#3b82f6', // azul
-    calc:      '#22c55e', // verde (era ciano antes da troca)
-    validador: '#a855f7', // roxo
-    consulta:  '#f59e0b', // âmbar
-    checklist: '#06b6d4', // ciano (era verde antes da troca)
-    bulario:   '#d946ef', // magenta (mesma identidade visual do Bulário)
-    dicionario:'#6366f1', // índigo (identidade própria do Dicionário Farmacêutico)
-    exames:    '#8751d6', // roxo (mesma identidade visual de Exames Laboratoriais, --c-purple)
-    desafio:   '#d6c951', // mesma cor do Desafio Clínico na busca global
-    outro:     '#94a3b8'  // cinza neutro
+    guia:      '#e4172c',
+    medinter:  '#10b981',
+    calc:      '#f97316',
+    validador: '#64748b',
+    consulta:  '#eab308',
+    checklist: '#4338ca',
+    bulario:   '#ec4899',
+    dicionario:'#b7791f',
+    exames:    '#a855f7',
+    desafio:   '#3b82f6',
+    outro:     '#94a3b8'
   };
   function hexToRgba(hex, alpha){
     var h = hex.replace('#','');

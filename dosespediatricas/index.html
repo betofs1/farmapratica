@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     /* Paleta grafite médio/escuro — mesmo tom usado no Medicamentos Equivalentes */
@@ -827,6 +828,11 @@
   .formulacao .form-icon.tipo-comprimido{ background: rgba(180,130,220,.15); color:#b482dc; }
   .formulacao .form-icon.tipo-injetavel{ background: rgba(239,45,64,.15); color: var(--red-bright); }
   .formulacao .form-icon.tipo-supositorio{ background: rgba(201,138,86,.18); color:#c98a56; }
+  .formulacao .form-icon.tipo-spray{ background: rgba(96,165,250,.16); color:#60a5fa; }
+  .formulacao .form-icon.tipo-nebulizacao,
+  .formulacao .form-icon.tipo-inalatoria{ background: rgba(56,189,248,.15); color:#38bdf8; }
+  .formulacao .form-icon.tipo-liquido{ background: rgba(139,92,246,.16); color:#a78bfa; }
+  .formulacao .form-icon{ box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent); }
   .formulacao h3{
     font-size: .95rem;
     margin: 0;
@@ -1538,29 +1544,38 @@
   .eq-op{ font-weight:800; color: var(--red-bright); font-size:.9rem; }
   .eq-nota{ font-size:.7rem; color: var(--amber); font-style: italic; }
   .visual-dose{ margin: 0 0 12px; padding: 10px 12px 8px; border-radius: 12px; background: color-mix(in srgb, var(--card) 70%, var(--bg)); border: 1px solid var(--border); text-align:center; }
-  .seringa-svg{ width:100%; max-width: 340px; height:auto; display:block; margin: 0 auto; }
-  .copo-svg{ width: 150px; height:auto; display:block; margin: 0 auto; }
-  .comp-svg{ height: 46px; width:auto; max-width:100%; display:block; margin: 4px auto; }
-  .sr-tubo{ fill: none; stroke: var(--text-dim); stroke-width: 1.6; }
-  .sr-corpo{ fill: var(--border); }
-  .sr-haste{ stroke: var(--border); stroke-width: 6; stroke-linecap: round; }
-  .sr-aba{ stroke: var(--text-dim); stroke-width: 2.4; stroke-linecap: round; }
-  .sr-embolo-borracha{ fill: var(--text-gray); }
-  .sr-liquido{ fill: #4ab496; opacity: .85; }
-  .tipo-injetavel .sr-liquido{ fill: #ef6b7b; }
-  .sr-faixa{ fill: #4ab496; opacity: .35; }
-  .tipo-injetavel .sr-faixa{ fill: #ef6b7b; }
-  .sr-tick{ stroke: var(--text-gray); stroke-width: 1; }
-  .sr-num{ fill: var(--text-dim); font-size: 8.5px; text-anchor: middle; font-family: inherit; font-weight: 600; }
-  .sr-marca{ stroke: var(--red-bright); stroke-width: 1.6; stroke-dasharray: 4 3; }
-  .cp-fundo{ fill: none; stroke: var(--border); stroke-width: 1.5; stroke-dasharray: 3 3; }
-  .cp-cheio{ fill: #b482dc; }
-  .cp-cheio2{ fill: #d2b4ee; }
-  .cp-sulco{ stroke: rgba(255,255,255,.55); stroke-width: 1.5; }
+  .seringa-svg{ width:100%; max-width: 380px; height:auto; display:block; margin: 0 auto; overflow:visible; }
+  .copo-svg{ width: 170px; height:auto; display:block; margin: 0 auto; overflow:visible; }
+  .comp-svg{ height: 54px; width:auto; max-width:100%; display:block; margin: 4px auto; overflow:visible; }
+  /* 09/12/2026: seringa, copo e comprimidos redesenhados (tons de roxo) */
+  .sr-vidro{ stroke: color-mix(in srgb, var(--text-dim) 75%, transparent); stroke-width: 1.4; }
+  .sr-vidro-borda{ fill:none; stroke: color-mix(in srgb, var(--text) 35%, transparent); stroke-width: 1.4; }
+  .sr-brilho{ fill: #ffffff; opacity: .16; }
+  .sr-plastico{ fill: color-mix(in srgb, var(--text-dim) 55%, var(--card)); }
+  .sr-plastico-escuro{ fill: color-mix(in srgb, var(--text-dim) 35%, var(--card)); }
+  .sr-borracha{ fill: #2a2140; }
+  .sr-borracha-friso{ stroke: #6d5a99; stroke-width: 1; }
+  .sr-agulha{ stroke: color-mix(in srgb, var(--text-dim) 80%, #fff); stroke-width: 1.6; stroke-linecap: round; }
+  .sr-tick{ stroke: color-mix(in srgb, var(--text) 55%, transparent); stroke-width: 1; }
+  .sr-tick-maior{ stroke: color-mix(in srgb, var(--text) 80%, transparent); stroke-width: 1.3; }
+  .sr-num{ fill: var(--text-dim); font-size: 8.5px; text-anchor: middle; font-family: inherit; font-weight: 700; }
+  .sr-num-fora{ fill: color-mix(in srgb, var(--text-dim) 55%, transparent); }
+  .sr-marca{ stroke: #c4b5fd; stroke-width: 1.4; stroke-dasharray: 3 2.5; }
+  .sr-etq{ fill: #7c3aed; }
+  .sr-etq-txt{ fill: #fff; font-size: 9.5px; font-weight: 800; text-anchor: middle; font-family: inherit; letter-spacing:.2px; }
+  .sr-faixa-borda{ fill: none; stroke: #c4b5fd; stroke-width: 1; stroke-dasharray: 2 2; }
+  .cp-fundo{ fill: none; stroke: color-mix(in srgb, var(--text-dim) 55%, transparent); stroke-width: 1.4; stroke-dasharray: 3 3; }
+  .cp-sulco{ stroke: rgba(255,255,255,.6); stroke-width: 1.6; stroke-linecap: round; }
   .cp-corte{ stroke: var(--red-bright); stroke-width: 1.5; stroke-dasharray: 3 2; }
-  .cp-opcional .cp-cheio{ opacity: .45; }
+  .cp-sombra{ fill: #000; opacity: .18; }
+  .cp-brilho{ fill: #fff; opacity: .35; }
+  .cp-opcional{ opacity: .42; }
+  body.light .sr-borracha{ fill: #3b2d5c; }
+  body.light .sr-brilho{ opacity: .55; }
+  body.light .cp-sombra{ opacity: .1; }
   .visual-legenda{ font-size: .72rem; color: var(--text-dim); margin-top: 4px; line-height:1.4; }
   .visual-legenda b{ color: var(--text); }
+  .visual-legenda-nota{ opacity:.8; }
   .teto-box{ margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); --teto: #3fae6d; }
   .teto-perto{ --teto: var(--amber); }
   .teto-no-teto{ --teto: var(--red-bright); }
@@ -1622,7 +1637,7 @@
     .memoria-calculo, .visual-dose, .teto-box{ break-inside: avoid; background:#fff !important; border-color:#bbb !important; color:#000 !important; }
     .eq-termo{ background:#f4f4f4 !important; border-color:#ccc !important; color:#000 !important; }
     .eq-resultado{ background:#f2b84b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .teto-cheio, .teto-faixa, .sr-liquido, .sr-faixa, .cp-cheio{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .teto-cheio, .teto-faixa, .visual-dose svg *{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     html{ background:#fff !important; }
     .mobile-bottom-nav{ display:none !important; }
     .etiqueta-overlay-x{ display:none !important; }
@@ -2003,6 +2018,151 @@ details.observacoes[open] .obs-chevron{ transform:rotate(180deg); }
   .entrada-box .peso-bar{ gap:14px; }
 }
 </style>
+
+<style id="fp-modernizacao-20261209">
+/* =====================================================================
+   09/12/2026: modernização visual (fonte, botões e cores), mantendo o
+   mesmo layout. Destaque principal em violeta, alinhado à nova seringa.
+   O cabeçalho padrão da plataforma (marca + título) continua em Inter.
+   ===================================================================== */
+:root{
+  --ac: #8b5cf6; --ac-forte: #7c3aed; --ac-claro: #a78bfa;
+  --ac-suave: rgba(139,92,246,.14); --ac-borda: rgba(139,92,246,.45);
+  --ac-grad: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+  --ring: 0 0 0 3px rgba(139,92,246,.30);
+  --fonte-ui: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+body.light{ --ac-suave: rgba(124,58,237,.09); --ac-borda: rgba(124,58,237,.38); --ac-claro: #7c3aed; }
+
+/* Fonte */
+body, .main, .sidebar, button, input, select, textarea{ font-family: var(--fonte-ui); }
+.topbar-app, .topbar-app *{ font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+.main-header h2{ font-weight: 800; letter-spacing: -.025em; }
+.formulacao h3{ font-weight: 700; letter-spacing: -.01em; }
+.secao-titulo{ letter-spacing: .1em; }
+
+/* Dose em destaque */
+.valor-pill{ background: var(--ac-grad) !important; color: #fff !important; border: none !important;
+  box-shadow: 0 8px 20px -10px rgba(124,58,237,.85), inset 0 1px 0 rgba(255,255,255,.22) !important;
+  border-radius: 10px !important; font-weight: 800 !important; }
+body.light .valor-pill{ background: var(--ac-grad) !important; color:#fff !important; border:none !important; }
+.instrucao-verbo{ color: var(--text-dim); font-weight: 600; }
+.eq-resultado{ background: var(--ac-suave) !important; color: var(--ac-claro) !important; border-color: var(--ac-borda) !important; }
+
+/* Botões dos cartões */
+.btn-copiar-dose{ border-radius: 10px !important; background: color-mix(in srgb, var(--text) 5%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent) !important; color: var(--text-gray) !important;
+  font-weight: 600 !important; transition: background .15s, border-color .15s, color .15s, transform .12s !important; }
+.btn-copiar-dose:hover{ border-color: var(--ac-borda) !important; color: var(--ac-claro) !important; background: var(--ac-suave) !important; transform: translateY(-1px); box-shadow:none !important; }
+.btn-copiar-dose.feito{ color:#22c55e !important; border-color: rgba(34,197,94,.5) !important; }
+.btn-plano{ background: var(--ac-grad) !important; border-color: transparent !important; color: #fff !important; box-shadow: 0 6px 14px -8px rgba(124,58,237,.9); }
+.btn-plano:hover{ background: var(--ac-grad) !important; color:#fff !important; filter: brightness(1.08); }
+body.light .btn-plano{ color:#fff !important; border-color: transparent !important; }
+.btn-plano.adicionado{ background: linear-gradient(135deg, #16a34a, #22c55e) !important; }
+
+/* Ações do cabeçalho do fármaco */
+.btn-bula{ border-radius: 12px !important; border: 1px solid var(--ac-borda) !important; color: var(--ac-claro) !important; background: var(--ac-suave) !important; font-weight: 700 !important; }
+.btn-bula:hover{ background: var(--ac-grad) !important; color:#fff !important; border-color: transparent !important; box-shadow: 0 8px 18px -10px rgba(124,58,237,.9) !important; }
+.btn-nomes-comerciais, .btn-icon-action{ border-radius: 12px !important; }
+.btn-nomes-comerciais:hover, .btn-icon-action:hover{ border-color: var(--ac-borda) !important; color: var(--ac-claro) !important; box-shadow: none !important; }
+.btn-fav-calc{ border-radius: 12px !important; border:1px solid var(--border) !important; color: var(--text-dim) !important; background: var(--card) !important; box-shadow:none !important; }
+.btn-fav-calc:hover{ background: rgba(245,158,11,.14) !important; box-shadow: none !important; color:#f59e0b !important; }
+.btn-fav-calc.starred{ background: linear-gradient(135deg, #f59e0b, #fbbf24) !important; color:#fff !important; border-color: transparent !important; }
+.breadcrumb-chip{ background: var(--ac-suave) !important; color: var(--ac-claro) !important; border-color: var(--ac-borda) !important; border-radius: 999px !important; }
+
+/* Entrada do paciente */
+.secao-titulo .icon, .field-icon .icon{ color: var(--ac-claro) !important; }
+.peso-bar{ background: color-mix(in srgb, var(--card) 85%, transparent) !important; border-color: var(--border) !important; }
+body.light .peso-bar{ background: var(--card) !important; }
+.field-icon{ background: var(--ac-suave) !important; border-radius: 12px !important; }
+.peso-bar input[type=number]:focus{ box-shadow: var(--ring) !important; border-color: var(--ac) !important; outline: none; }
+.unidade-toggle{ border-radius: 12px !important; }
+.unidade-toggle button.active{ background: var(--ac-grad) !important; color:#fff !important; border-color: transparent !important; box-shadow: 0 4px 12px -6px rgba(124,58,237,.9); }
+
+/* Lista lateral e busca */
+.search-box input:focus{ box-shadow: var(--ring) !important; border-color: var(--ac) !important; }
+.drug-item.active{ box-shadow: 0 0 0 1px var(--ac-borda), 0 8px 22px -14px rgba(124,58,237,.8) !important; }
+
+/* Cartões */
+.formulacao:hover{ border-color: var(--ac-borda) !important; }
+.formula-steps li::before{ background: var(--ac-suave) !important; color: var(--ac-claro) !important; }
+
+/* Tela inicial */
+.fdc-passo b{ background: var(--ac-suave) !important; color: var(--ac-claro) !important; }
+.fdc-bloco h4::before{ background: var(--ac) !important; }
+.fdc-chip:hover{ border-color: var(--ac-borda) !important; }
+.empty-icon{ background: var(--ac-suave) !important; color: var(--ac-claro) !important; }
+.empty-icon .icon{ color: var(--ac-claro) !important; }
+
+/* 09/12/2026: tela inicial reformulada (v2) */
+.empty-state.fdc-oculto{ display:none !important; }
+.fdc-v2{ display:grid; gap:26px; margin-top:6px !important; max-width:1080px; }
+.fdc-v2 .fdc-topo{ position:relative; display:grid; grid-template-columns: minmax(0,1fr) 260px; align-items:center; gap:20px;
+  padding:30px 34px; border-radius:24px; border:1px solid var(--ac-borda); overflow:hidden;
+  background: radial-gradient(600px 260px at 100% 0%, rgba(139,92,246,.22), transparent 65%), linear-gradient(135deg, color-mix(in srgb, var(--card) 92%, #7c3aed) 0%, var(--card) 70%);
+  box-shadow: 0 20px 44px -30px rgba(124,58,237,.8); }
+.fdc-v2 .fdc-eyebrow{ display:inline-block; font-size:.7rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color: var(--ac-claro); background: var(--ac-suave); padding:5px 10px; border-radius:999px; }
+.fdc-v2 .fdc-topo h3{ margin:12px 0 8px; font-size:1.7rem; line-height:1.15; font-weight:800; letter-spacing:-.03em; color: var(--text); }
+.fdc-v2 .fdc-topo p{ margin:0 0 18px; color: var(--text-gray); font-size:.95rem; line-height:1.55; max-width:520px; }
+.fdc-v2 .fdc-topo p b{ color: var(--text); }
+.fdc-v2 .fdc-busca{ display:flex !important; align-items:center; gap:12px; width:100%; max-width:520px; padding:15px 16px; border-radius:16px; cursor:text;
+  background: var(--bg); border:1px solid var(--border); color: var(--text-dim); font: 600 .95rem/1.2 var(--fonte-ui); text-align:left; transition: border-color .15s, box-shadow .15s; }
+body.light .fdc-v2 .fdc-busca{ background:#fff; }
+.fdc-v2 .fdc-busca:hover{ border-color: var(--ac-borda); box-shadow: var(--ring); }
+.fdc-v2 .fdc-busca svg{ width:20px; height:20px; flex:0 0 20px; color: var(--ac-claro); }
+.fdc-v2 .fdc-busca span{ flex:1; }
+.fdc-v2 .fdc-busca kbd{ font: 700 11px/1 ui-monospace,Consolas,monospace; padding:4px 7px; border-radius:6px; border:1px solid var(--border); color: var(--text-dim); }
+.fdc-v2 .fdc-exemplos{ margin-top:12px; display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:.8rem; color: var(--text-dim); }
+.fdc-v2 .fdc-ex{ border:none; background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text-gray); font: 600 .78rem/1 var(--fonte-ui); padding:6px 10px; border-radius:999px; cursor:pointer; }
+.fdc-v2 .fdc-ex:hover{ background: var(--ac-suave); color: var(--ac-claro); }
+.fdc-v2 .fdc-topo-arte svg{ width:100%; height:auto; display:block; }
+.fdc-v2 .fdc-bloco h4{ margin:0 0 12px; font-size:.74rem; letter-spacing:.12em; }
+.fdc-v2 .fdc-chip{ border-radius:16px !important; transform:none; }
+.fdc-v2 .fdc-recentes{ display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:10px; }
+.fdc-v2 .fdc-rec{ display:flex !important; align-items:center; gap:12px; padding:10px 12px !important; text-align:left; background: var(--card); border:1px solid var(--border); min-height:58px; }
+.fdc-v2 .fdc-av{ flex:0 0 36px; height:36px; border-radius:11px; display:grid; place-items:center; font-weight:800; font-size:.82rem; text-transform:uppercase;
+  color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
+.fdc-v2 .fdc-rec-txt, .fdc-v2 .fdc-cat-txt{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+.fdc-v2 .fdc-rec-txt b, .fdc-v2 .fdc-cat-txt b{ font-size:.86rem; font-weight:700; color: var(--text); line-height:1.25; }
+.fdc-v2 .fdc-rec-txt b{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fdc-v2 .fdc-rec-txt small, .fdc-v2 .fdc-cat-txt small{ font-size:.72rem; color: var(--text-dim); font-weight:500; }
+.fdc-v2 .fdc-rec-txt small{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fdc-v2 .fdc-cats{ display:grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap:10px; }
+.fdc-v2 .fdc-cat{ display:flex !important; align-items:center; gap:12px; padding:12px 14px !important; text-align:left; min-height:64px; background: var(--card); border:1px solid var(--border);
+  transition: transform .15s, border-color .15s, box-shadow .15s !important; }
+.fdc-v2 .fdc-cat:hover, .fdc-v2 .fdc-rec:hover{ transform: translateY(-2px) !important; border-color: color-mix(in srgb, var(--c) 55%, transparent) !important; box-shadow: 0 12px 24px -18px var(--c); }
+.fdc-v2 .fdc-cat-ico{ flex:0 0 40px; height:40px; border-radius:12px; display:grid; place-items:center; color: var(--c); background: color-mix(in srgb, var(--c) 15%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 25%, transparent); }
+.fdc-v2 .fdc-cat-ico svg{ width:21px; height:21px; }
+.fdc-v2 .fdc-como{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:0; border:1px dashed var(--border); border-radius:18px; padding:6px; }
+.fdc-v2 .fdc-como-item{ display:flex; gap:12px; align-items:center; padding:12px 14px; }
+.fdc-v2 .fdc-como-item + .fdc-como-item{ border-left:1px dashed var(--border); }
+.fdc-v2 .fdc-como-item > span{ flex:0 0 30px; height:30px; border-radius:10px; display:grid; place-items:center; font-weight:800; font-size:.85rem; color:#fff; background: var(--ac-grad); }
+.fdc-v2 .fdc-como-item b{ display:block; font-size:.86rem; color: var(--text); }
+.fdc-v2 .fdc-como-item small{ display:block; font-size:.75rem; color: var(--text-dim); line-height:1.35; margin-top:1px; }
+/* categorias menores: 5 por linha */
+.fdc-v2 .fdc-cats{ grid-template-columns: repeat(5, minmax(0,1fr)); gap:8px; }
+.fdc-v2 .fdc-cat{ gap:9px; padding:9px 10px !important; min-height:52px; border-radius:14px !important; }
+.fdc-v2 .fdc-cat-ico{ flex:0 0 32px; height:32px; border-radius:10px; }
+.fdc-v2 .fdc-cat-ico svg{ width:17px; height:17px; }
+.fdc-v2 .fdc-cat-txt b{ font-size:.78rem; }
+.fdc-v2 .fdc-cat-txt small{ font-size:.68rem; }
+@media (max-width: 1180px) and (min-width: 901px){ .fdc-v2 .fdc-cat{ flex-direction:column; align-items:flex-start; gap:7px; } .fdc-v2 .fdc-cat-txt b{ overflow-wrap:anywhere; hyphens:auto; } }
+@media (max-width: 900px){
+  .fdc-v2{ gap:22px; }
+  .fdc-v2 .fdc-topo{ grid-template-columns: 1fr; padding:22px 18px; }
+  .fdc-v2 .fdc-topo-arte{ display:none; }
+  .fdc-v2 .fdc-topo h3{ font-size:1.35rem; }
+  .fdc-v2 .fdc-busca kbd{ display:none; }
+  .fdc-v2 .fdc-recentes{ display:flex; overflow-x:auto; scrollbar-width:none; padding-bottom:2px; }
+  .fdc-v2 .fdc-recentes::-webkit-scrollbar{ display:none; }
+  .fdc-v2 .fdc-rec{ flex:0 0 200px; }
+  .fdc-v2 .fdc-cats{ grid-template-columns: repeat(2, minmax(0,1fr)); gap:8px; }
+  .fdc-v2 .fdc-cat{ flex-direction:column; align-items:flex-start; gap:8px; min-height:0; padding:12px !important; }
+  .fdc-v2 .fdc-como{ grid-template-columns:1fr; }
+  .fdc-v2 .fdc-como-item + .fdc-como-item{ border-left:none; border-top:1px dashed var(--border); }
+}
+</style>
 </head>
 <body class="gate-aberto">
 <script>try{ if(localStorage.getItem('farmapratica-theme')==='light'){ document.body.classList.add('light'); } }catch(e){}</script>
@@ -2050,7 +2210,7 @@ details.observacoes[open] .obs-chevron{ transform:rotate(180deg); }
         <label>Via e frequência<input id="etq-via" type="text"></label>
         <div class="etq-par">
           <label>1ª dose às<input id="etq-inicio" type="time"></label>
-          <label>Duração (dias)<input id="etq-dias" type="number" min="1" step="1" placeholder="—"></label>
+          <label>Duração (dias)<input id="etq-dias" type="number" min="1" step="1" placeholder="ex.: 7"></label>
         </div>
         <label>Observação<textarea id="etq-obs" placeholder="Ex.: agitar antes de usar; manter na geladeira após aberto"></textarea></label>
         <div class="etq-par">
@@ -2114,7 +2274,7 @@ details.observacoes[open] .obs-chevron{ transform:rotate(180deg); }
   <div class="titulo-central">
     <div class="titulo-principal">CÁLCULO <span class="titulo-accent">DE DOSES</span></div>
     <div class="titulo-descricao">Cálculo de doses por peso e idade (pediátrico e adulto) com base em bulas e diretrizes atualizadas</div>
-    <div class="calc-count-badge" id="calc-count-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg><span id="calc-count-num">—</span> medicamentos disponíveis</div>
+    <div class="calc-count-badge" id="calc-count-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg><span id="calc-count-num">…</span> medicamentos disponíveis</div>
   </div>
   <a href="../" class="home-btn-desktop" title="Voltar para a página inicial do FarmaPrática" aria-label="Voltar para a página inicial do FarmaPrática"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg></a>
   <button class="theme-toggle" onclick="toggleTheme()" title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro">
@@ -2252,11 +2412,14 @@ const ICONS = {
   // para diferenciar do ícone de alerta (observacao) usado em cada item abaixo — pedido do usuário
   bolinhaObs: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="8"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
-  gotas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5s6.5 7.6 6.5 12.4a6.5 6.5 0 01-13 0C5.5 10.1 12 2.5 12 2.5z"/></svg>',
-  liquido: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6v4.5l3.6 8.1A3 3 0 0115.8 19H8.2a3 3 0 01-2.8-4.4L9 6.5V2z"/><path d="M8 15h8"/></svg>',
-  comprimido: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="9" width="19" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/></svg>',
-  injetavel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 2.5l3 3M17 4l-11 11-3 6 6-3L20 7"/><path d="M12.5 8.5l3 3M9.5 11.5l3 3"/></svg>',
-  supositorio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2.5 2 4 5.5 4 9.5A4 4 0 0112 16a4 4 0 01-4-4.5C8 7.5 9.5 4 12 2z"/><path d="M12 16v6"/></svg>',
+  gotas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5h4v3h-4z"/><path d="M9 5.5h6l.6 2.2a2 2 0 0 1 1.4 1.9V19a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 7 19V9.6a2 2 0 0 1 1.4-1.9z"/><path d="M12 12.2s1.9 2.2 1.9 3.5a1.9 1.9 0 0 1-3.8 0c0-1.3 1.9-3.5 1.9-3.5z" fill="currentColor" fill-opacity=".25"/></svg>',
+  liquido: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="2.5" width="7" height="3" rx="1"/><path d="M9 5.5v1.7c-1.8.7-3 2.4-3 4.4V19a2.5 2.5 0 0 0 2.5 2.5h7A2.5 2.5 0 0 0 18 19v-7.4c0-2-1.2-3.7-3-4.4V5.5"/><path d="M6 14h12v5a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 19z" fill="currentColor" fill-opacity=".25" stroke="none"/><path d="M9 11.5h6"/></svg>',
+  comprimido: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 12.4 11.6 5.4a4.2 4.2 0 0 1 5.9 5.9l-7 7a4.2 4.2 0 0 1-5.9-5.9z"/><path d="M8.1 8.9l5.9 5.9"/><path d="M11.6 5.4a4.2 4.2 0 0 1 5.9 5.9L14 14.8 8.1 8.9z" fill="currentColor" fill-opacity=".25" stroke="none"/></svg>',
+  injetavel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m17 3 4 4"/><path d="m19 5-3.5 3.5"/><path d="M15.5 6.5 6.8 15.2a1.5 1.5 0 0 0 0 2.1l-.1-.1 1.1 1.1a1.5 1.5 0 0 0 2.1 0l8.7-8.7z"/><path d="m6.8 17.2-3.8 3.8"/><path d="M8.3 13.7l2 2M10.8 11.2l2 2"/><path d="M15.5 6.5 9.4 12.6l2 2 6.1-6.1z" fill="currentColor" fill-opacity=".25" stroke="none"/></svg>',
+  supositorio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3 2.3 4.5 6 4.5 10v6.5a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 19v-6.5c0-4 1.5-7.7 4.5-10z"/><path d="M7.5 15.5h9v3.5a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 19z" fill="currentColor" fill-opacity=".25" stroke="none"/></svg>',
+  spray: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="9" rx="1.6" fill="currentColor" fill-opacity=".25"/><path d="M8 10.5h8v6H8z"/><path d="M8 16.5h4.5v4H5a1.5 1.5 0 0 1-1.5-1.5v-1a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M19 15.5h2M18.4 12.6l1.5-1M18.4 18.4l1.5 1"/></svg>',
+  nebulizacao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.9 0-7 2.9-7 6.8 0 4.4 3.3 8.2 7 8.2s7-3.8 7-8.2c0-3.9-3.1-6.8-7-6.8z"/><path d="M9.5 9.5h5l-.7 4.5h-3.6z" fill="currentColor" fill-opacity=".25"/><path d="M12 14v4.5"/><path d="M12 18.5v2.5M8 21h8"/><path d="M5.5 9 2.5 8M18.5 9l3-1"/></svg>',
+  inalatoria: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.9 0-7 2.9-7 6.8 0 4.4 3.3 8.2 7 8.2s7-3.8 7-8.2c0-3.9-3.1-6.8-7-6.8z"/><path d="M9.5 9.5h5l-.7 4.5h-3.6z" fill="currentColor" fill-opacity=".25"/><path d="M12 14v4.5"/><path d="M12 18.5v2.5M8 21h8"/><path d="M5.5 9 2.5 8M18.5 9l3-1"/></svg>',
   tag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.59 2H4a2 2 0 00-2 2v8.59a2 2 0 00.59 1.41l9 9a2 2 0 002.82 0l7.18-7.18a2 2 0 000-2.82l-9-9A2 2 0 0012.59 2z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg>',
   fechar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
   chevronLeft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
@@ -2410,7 +2573,7 @@ try{ const _m = localStorage.getItem('fdc_modo_paciente'); if(_m === 'adulto' ||
 let obsAbertaMobile = false;
 const categoriasColapsadas = new Set();
 
-fetch('dados.json')
+fetch('dados.json?v=' + Date.now(), { cache: 'no-store' })
   .then(r => r.json())
   .then(data => {
     DB = data;
@@ -2699,7 +2862,7 @@ function renderConteudo(){
       <div class="formulacoes-grid" id="formulacoes" aria-live="polite"></div>
       <div class="fonte-tag"><span class="icon">${ICONS.livro}</span> Fonte: <b>${f.fonte}</b></div>
       <div class="print-only">
-        Gerado pelo Cálculo de Doses — FarmaPrática · Base revisada em ${DADOS_VERIFICADOS_EM}. Ferramenta de apoio à decisão clínica; não substitui a avaliação individualizada do paciente nem a bula vigente do medicamento efetivamente dispensado. A responsabilidade pela prescrição, dispensação e administração é do profissional de saúde habilitado.
+        Gerado pelo Cálculo de Doses (FarmaPrática) · Base revisada em ${DADOS_VERIFICADOS_EM}. Ferramenta de apoio à decisão clínica; não substitui a avaliação individualizada do paciente nem a bula vigente do medicamento efetivamente dispensado. A responsabilidade pela prescrição, dispensação e administração é do profissional de saúde habilitado.
       </div>
     </div>
   `;
@@ -2903,7 +3066,7 @@ function trocarUnidadeIdade(novaUnidade){
 // ---------- Modal de nomes comerciais ----------
 function abrirComerciais(f){
   const overlay = document.getElementById('comerciais-overlay');
-  document.getElementById('comerciais-titulo').textContent = 'Nomes comerciais — ' + f.nome;
+  document.getElementById('comerciais-titulo').textContent = 'Nomes comerciais: ' + f.nome;
   const nomes = f.nomesComerciais || [];
   const lista = nomes.map(n => `<li><span class="icon">${ICONS.tag}</span>${escapeHtml(n)}</li>`).join('');
   document.getElementById('comerciais-body').innerHTML = `
@@ -2995,13 +3158,13 @@ function atualizarBannerPaciente(faixaClinica, idade, unidade){
     banner.classList.add('tp-adulto');
     iconEl.innerHTML = ICONS.adulto;
     labelEl.textContent = 'PACIENTE ADULTO';
-    subEl.textContent = `Idade informada: ${idadeTexto} — posologia de adulto`;
+    subEl.textContent = `Idade informada: ${idadeTexto} (posologia de adulto)`;
     document.body.classList.remove('modo-pediatrico');
   } else if(faixaClinica === 'transicao'){
     banner.classList.add('tp-pediatrico', 'tp-transicao');
     iconEl.innerHTML = ICONS.bebe;
     labelEl.textContent = 'PACIENTE PEDIÁTRICO';
-    subEl.textContent = `Idade informada: ${idadeTexto} — faixa de transição (dose por peso limitada ao teto de adulto)`;
+    subEl.textContent = `Idade informada: ${idadeTexto}; faixa de transição, com dose por peso limitada ao teto de adulto`;
     document.body.classList.add('modo-pediatrico');
   } else {
     banner.classList.add('tp-pediatrico');
@@ -3119,7 +3282,7 @@ function calcularEExibir(){
     dose = { min: doseMin, max: doseMax, capApplied:false };
     dose.formulaBase = [seg(
       'Dose fixa de adulto (posologia não calculada por peso)',
-      `→ ${doseMin === doseMax ? formatarMg(doseMax) : formatarMg(doseMin)+'–'+formatarMg(doseMax)} por administração${da.doseMaximaDiaMg ? ' (máx. ' + formatarMg(da.doseMaximaDiaMg) + '/dia)' : ''}`
+      `→ ${doseMin === doseMax ? formatarMg(doseMax) : formatarMg(doseMin) + ' a ' + formatarMg(doseMax)} por administração${da.doseMaximaDiaMg ? ' (máx. ' + formatarMg(da.doseMaximaDiaMg) + '/dia)' : ''}`
     )];
   } else if(peso > 0 || (db.tipo === 'faixa_fixa' && db.faixasPorIdade && idadeInformada)){
     if(peso > 0 && usarRegimeAdulto && da && da.modo === 'mgkg'){
@@ -3135,7 +3298,7 @@ function calcularEExibir(){
       infoMgKg = { unidade: 'dose', min: da.doseMgKg.min, max: da.doseMgKg.max };
       dose.formulaBase = [seg(
         'Calcular a dose de adulto por peso: peso × mg/kg/dose',
-        `→ ${peso} kg × ${da.doseMgKg.min}–${da.doseMgKg.max} mg/kg/dose = ${arred(doseMin)}–${arred(doseMax)} mg${capApplied ? ' (ajustado ao teto máximo por dose)' : ''}`
+        `→ ${peso} kg × ${da.doseMgKg.min} a ${da.doseMgKg.max} mg/kg/dose = ${arred(doseMin)} a ${arred(doseMax)} mg${capApplied ? ' (ajustado ao teto máximo por dose)' : ''}`
       )];
     } else if(db.tipo === 'mgkg_dia'){
       regimeUsado = (usarRegimeAdulto ? 'adulto' : faixaClinica) || 'pediatrico';
@@ -3157,11 +3320,11 @@ function calcularEExibir(){
       dose.formulaBase = [
         seg(
           'Calcular a dose diária total: peso × mg/kg/dia',
-          `→ ${peso} kg × ${db.doseMgKg.min}–${db.doseMgKg.max} mg/kg/dia = ${arred(db.doseMgKg.min*peso)}–${arred(db.doseMgKg.max*peso)} mg/dia${capApplied ? ' (ajustado ao teto máximo diário)' : ''}`
+          `→ ${peso} kg × ${db.doseMgKg.min} a ${db.doseMgKg.max} mg/kg/dia = ${arred(db.doseMgKg.min*peso)} a ${arred(db.doseMgKg.max*peso)} mg/dia${capApplied ? ' (ajustado ao teto máximo diário)' : ''}`
         ),
         seg(
           `Dividir pelo número de tomadas ao dia: total ÷ ${frac} tomada(s)`,
-          `→ ${arred(db.doseMgKg.min*peso)}–${arred(db.doseMgKg.max*peso)} mg ÷ ${frac} = ${arred(dose.min)}–${arred(dose.max)} mg por administração`
+          `→ ${arred(db.doseMgKg.min*peso)} a ${arred(db.doseMgKg.max*peso)} mg ÷ ${frac} = ${arred(dose.min)} a ${arred(dose.max)} mg por administração`
         )
       ];
       aplicarTravaAdulto();
@@ -3178,7 +3341,7 @@ function calcularEExibir(){
       infoMgKg = { unidade: 'dose', min: db.doseMgKg.min, max: db.doseMgKg.max };
       dose.formulaBase = [seg(
         'Calcular a dose por administração: peso × mg/kg/dose',
-        `→ ${peso} kg × ${db.doseMgKg.min}–${db.doseMgKg.max} mg/kg/dose = ${arred(doseMin)}–${arred(doseMax)} mg${capApplied ? ' (ajustado ao teto máximo por dose)' : ''}`
+        `→ ${peso} kg × ${db.doseMgKg.min} a ${db.doseMgKg.max} mg/kg/dose = ${arred(doseMin)} a ${arred(doseMax)} mg${capApplied ? ' (ajustado ao teto máximo por dose)' : ''}`
       )];
       aplicarTravaAdulto();
     } else if(db.tipo === 'faixa_fixa'){
@@ -3202,7 +3365,7 @@ function calcularEExibir(){
           dose = { min: faixa.doseMg.min, max: faixa.doseMg.max, capApplied:false };
           dose.formulaBase = [seg(
             `Enquadrar na faixa fixa (${faixa.descricao}) por ${db.faixasPorIdade ? 'idade' : 'peso'}`,
-            `→ dose fixa da faixa: ${faixa.doseMg.min}–${faixa.doseMg.max} mg (não calculada por mg/kg)`
+            `→ dose fixa da faixa: ${faixa.doseMg.min} a ${faixa.doseMg.max} mg (não calculada por mg/kg)`
           )];
         } else {
           dose = { min: faixa.doseMg, max: faixa.doseMg, capApplied:false };
@@ -3325,30 +3488,45 @@ function calcularEExibir(){
             const rotuloUnidade = frac > 1 ? 'mg/kg/dia' : 'mg/kg/dose';
             if(form.mgPorGota && !form.concentracaoMgMl){
               const gMin = Math.round(doseAdminMin / form.mgPorGota), gMax = Math.round(doseAdminMax / form.mgPorGota);
-              valorTexto = (gMin === gMax ? `${gMax}` : `${gMin} – ${gMax}`) + ` gotas${sufixoFreq}`;
+              valorTexto = (gMin === gMax ? `${gMax}` : `${gMin} a ${gMax}`) + ` gotas${sufixoFreq}`;
               formulaCompleta = [seg(
-                `Enquadrar na faixa (${tier.descricao || 'calculada por peso'}) e calcular: peso × ${tier.mgPorKgMin}–${tier.mgPorKgMax} ${rotuloUnidade}`,
-                `→ ${peso} kg × ${tier.mgPorKgMin}–${tier.mgPorKgMax} ${rotuloUnidade} = ${arred(diaMgMin)}–${arred(diaMgMax)} mg${frac > 1 ? ` ÷ ${frac} tomada(s)` : ''} = ${arred(doseAdminMin)}–${arred(doseAdminMax)} mg por administração ÷ ${form.mgPorGota} mg/gota = ${gMin}–${gMax} gotas`
+                `Enquadrar na faixa (${tier.descricao || 'calculada por peso'}) e calcular: peso × ${tier.mgPorKgMin} a ${tier.mgPorKgMax} ${rotuloUnidade}`,
+                `→ ${peso} kg × ${tier.mgPorKgMin} a ${tier.mgPorKgMax} ${rotuloUnidade} = ${arred(diaMgMin)} a ${arred(diaMgMax)} mg${frac > 1 ? ` ÷ ${frac} tomada(s)` : ''} = ${arred(doseAdminMin)} a ${arred(doseAdminMax)} mg por administração ÷ ${form.mgPorGota} mg/gota = ${gMin} a ${gMax} gotas`
               )];
             } else if(form.concentracaoMgMl){
               const mlMin = doseAdminMin / form.concentracaoMgMl;
               const mlMax = doseAdminMax / form.concentracaoMgMl;
-              valorTexto = `${arred(mlMin)} – ${arred(mlMax)} mL${sufixoFreq}`;
+              valorTexto = `${arred(mlMin)} a ${arred(mlMax)} mL${sufixoFreq}`;
               formulaCompleta = [seg(
-                `Enquadrar na faixa (${tier.descricao || 'calculada por peso'}) e calcular: peso × ${tier.mgPorKgMin}–${tier.mgPorKgMax} ${rotuloUnidade}`,
-                `→ ${peso} kg × ${tier.mgPorKgMin}–${tier.mgPorKgMax} ${rotuloUnidade} = ${arred(diaMgMin)}–${arred(diaMgMax)} mg${frac > 1 ? ` ÷ ${frac} tomada(s)` : ''} = ${arred(doseAdminMin)}–${arred(doseAdminMax)} mg por administração ÷ ${form.concentracaoMgMl} mg/mL = ${arred(mlMin)}–${arred(mlMax)} mL`
+                `Enquadrar na faixa (${tier.descricao || 'calculada por peso'}) e calcular: peso × ${tier.mgPorKgMin} a ${tier.mgPorKgMax} ${rotuloUnidade}`,
+                `→ ${peso} kg × ${tier.mgPorKgMin} a ${tier.mgPorKgMax} ${rotuloUnidade} = ${arred(diaMgMin)} a ${arred(diaMgMax)} mg${frac > 1 ? ` ÷ ${frac} tomada(s)` : ''} = ${arred(doseAdminMin)} a ${arred(doseAdminMax)} mg por administração ÷ ${form.concentracaoMgMl} mg/mL = ${arred(mlMin)} a ${arred(mlMax)} mL`
               )];
             } else {
-              valorTexto = `${arred(doseAdminMin)} – ${arred(doseAdminMax)} mg${sufixoFreq}`;
+              valorTexto = `${arred(doseAdminMin)} a ${arred(doseAdminMax)} mg${sufixoFreq}`;
               formulaCompleta = [seg(
-                `Enquadrar na faixa (${tier.descricao || 'calculada por peso'}) e calcular: peso × ${tier.mgPorKgMin}–${tier.mgPorKgMax} ${rotuloUnidade}`,
-                `→ ${peso} kg × ${tier.mgPorKgMin}–${tier.mgPorKgMax} ${rotuloUnidade} = ${arred(diaMgMin)}–${arred(diaMgMax)} mg${frac > 1 ? ` ÷ ${frac} tomada(s)` : ''} = ${arred(doseAdminMin)}–${arred(doseAdminMax)} mg por administração`
+                `Enquadrar na faixa (${tier.descricao || 'calculada por peso'}) e calcular: peso × ${tier.mgPorKgMin} a ${tier.mgPorKgMax} ${rotuloUnidade}`,
+                `→ ${peso} kg × ${tier.mgPorKgMin} a ${tier.mgPorKgMax} ${rotuloUnidade} = ${arred(diaMgMin)} a ${arred(diaMgMax)} mg${frac > 1 ? ` ÷ ${frac} tomada(s)` : ''} = ${arred(doseAdminMin)} a ${arred(doseAdminMax)} mg por administração`
               )];
             }
           }
         } else {
           valorTexto = tier.texto;
         }
+      }
+    } else if(Array.isArray(form.planosMlPorKg)){
+      // 09/12/2026: volume por peso (ex.: SRO), já convertido em mL
+      if(peso <= 0){
+        valorTexto = 'informe o peso';
+      } else {
+        const fmtMl = v => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        valorTexto = form.planosMlPorKg.map(pl => {
+          const a = pl.min * peso, b = pl.max * peso;
+          return `${pl.rotulo}: ${a === b ? fmtMl(a) : fmtMl(a) + ' a ' + fmtMl(b)} mL ${pl.sufixo}`;
+        }).join(' | ');
+        formulaCompleta = form.planosMlPorKg.map(pl => seg(
+          `${pl.rotulo}: peso × ${pl.min === pl.max ? pl.min : pl.min + ' a ' + pl.max} mL/kg`,
+          `→ ${peso} kg × ${pl.min === pl.max ? pl.min : pl.min + ' a ' + pl.max} mL/kg = ${pl.min === pl.max ? fmtMl(pl.min * peso) : fmtMl(pl.min * peso) + ' a ' + fmtMl(pl.max * peso)} mL`
+        ));
       }
     } else if(form.textoDoseFixo){
       valorTexto = form.textoDoseFixo;
@@ -3360,8 +3538,8 @@ function calcularEExibir(){
       } else {
         const gMin = Math.round(peso * 1);
         const gMax = Math.round(peso * 2);
-        valorTexto = (gMin === gMax) ? `${gMax} gotas` : `${gMin} – ${gMax} gotas`;
-        formulaCompleta = [seg('Calcular o número de gotas: peso × 1–2 gotas/kg', `→ ${peso} kg × 1–2 gotas/kg = ${gMin}–${gMax} gotas`)];
+        valorTexto = (gMin === gMax) ? `${gMax} gotas` : `${gMin} a ${gMax} gotas`;
+        formulaCompleta = [seg('Calcular o número de gotas: peso × 1 a 2 gotas/kg', `→ ${peso} kg × 1 a 2 gotas/kg = ${gMin} a ${gMax} gotas`)];
       }
     } else if(form.usarDoseBaseSempre && db && db.tipo === 'mgkg_dia' && peso > 0){
       // Exceção pontual: algumas apresentações líquidas/gotas têm, na própria bula,
@@ -3382,21 +3560,21 @@ function calcularEExibir(){
       const doseMax = diaMax / frac2;
       const formulaBase2 = [seg(
         `Calcular a dose diária total: peso × mg/kg/dia (posologia por peso válida para qualquer idade ≥ ${formatarIdadeMinima(f.idadeMinimaMeses || 0)}, inclusive adultos, conforme bula desta apresentação)`,
-        `→ ${peso} kg × ${db.doseMgKg.min}–${db.doseMgKg.max} mg/kg/dia = ${arred(db.doseMgKg.min*peso)}–${arred(db.doseMgKg.max*peso)} mg/dia${capApplied2 ? ' (ajustado ao teto máximo diário)' : ''} ÷ ${frac2} tomada(s) = ${arred(doseMin)}–${arred(doseMax)} mg por administração`
+        `→ ${peso} kg × ${db.doseMgKg.min} a ${db.doseMgKg.max} mg/kg/dia = ${arred(db.doseMgKg.min*peso)} a ${arred(db.doseMgKg.max*peso)} mg/dia${capApplied2 ? ' (ajustado ao teto máximo diário)' : ''} ÷ ${frac2} tomada(s) = ${arred(doseMin)} a ${arred(doseMax)} mg por administração`
       )];
 
       if(form.tipo === 'gotas' && form.mgPorGota){
         const gMin = Math.round(doseMin / form.mgPorGota);
         const gMax = Math.round(doseMax / form.mgPorGota);
-        valorTexto = (gMin === gMax) ? `${gMax} gotas` : `${gMin} – ${gMax} gotas`;
-        formulaCompleta = [...formulaBase2, seg('Converter a dose em gotas: dose ÷ mg por gota', `→ ${arred(doseMin)}–${arred(doseMax)} mg ÷ ${form.mgPorGota} mg/gota = ${gMin}–${gMax} gotas`)];
+        valorTexto = (gMin === gMax) ? `${gMax} gotas` : `${gMin} a ${gMax} gotas`;
+        formulaCompleta = [...formulaBase2, seg('Converter a dose em gotas: dose ÷ mg por gota', `→ ${arred(doseMin)} a ${arred(doseMax)} mg ÷ ${form.mgPorGota} mg/gota = ${gMin} a ${gMax} gotas`)];
       } else if((form.tipo === 'liquido' || form.tipo === 'injetavel') && form.concentracaoMgMl){
         const mlMin = doseMin / form.concentracaoMgMl;
         const mlMax = doseMax / form.concentracaoMgMl;
-        valorTexto = (Math.abs(mlMax-mlMin) < 0.05) ? `${arred(mlMax)} mL` : `${arred(mlMin)} – ${arred(mlMax)} mL`;
-        formulaCompleta = [...formulaBase2, seg('Converter a dose em volume: dose ÷ concentração', `→ ${arred(doseMin)}–${arred(doseMax)} mg ÷ ${form.concentracaoMgMl} mg/mL = ${arred(mlMin)}–${arred(mlMax)} mL`)];
+        valorTexto = (Math.abs(mlMax-mlMin) < 0.05) ? `${arred(mlMax)} mL` : `${arred(mlMin)} a ${arred(mlMax)} mL`;
+        formulaCompleta = [...formulaBase2, seg('Converter a dose em volume: dose ÷ concentração', `→ ${arred(doseMin)} a ${arred(doseMax)} mg ÷ ${form.concentracaoMgMl} mg/mL = ${arred(mlMin)} a ${arred(mlMax)} mL`)];
       } else {
-        valorTexto = `${arred(doseMin)} – ${arred(doseMax)} mg`;
+        valorTexto = (arred(doseMin) === arred(doseMax)) ? `${arred(doseMax)} mg` : `${arred(doseMin)} a ${arred(doseMax)} mg`;
         formulaCompleta = formulaBase2;
       }
     } else if(dose){
@@ -3409,13 +3587,13 @@ function calcularEExibir(){
       if(form.tipo === 'gotas' && form.mgPorGota){
         const gMin = Math.round(doseMin / form.mgPorGota);
         const gMax = Math.round(doseMax / form.mgPorGota);
-        valorTexto = (gMin === gMax) ? `${gMax} gotas` : `${gMin} – ${gMax} gotas`;
-        formulaCompleta = [...(dose.formulaBase || []), seg('Converter a dose em gotas: dose ÷ mg por gota', `→ ${arred(doseMin)}–${arred(doseMax)} mg ÷ ${form.mgPorGota} mg/gota = ${gMin}–${gMax} gotas`)];
+        valorTexto = (gMin === gMax) ? `${gMax} gotas` : `${gMin} a ${gMax} gotas`;
+        formulaCompleta = [...(dose.formulaBase || []), seg('Converter a dose em gotas: dose ÷ mg por gota', `→ ${arred(doseMin)} a ${arred(doseMax)} mg ÷ ${form.mgPorGota} mg/gota = ${gMin} a ${gMax} gotas`)];
       } else if((form.tipo === 'liquido' || form.tipo === 'injetavel') && form.concentracaoMgMl){
         const mlMin = doseMin / form.concentracaoMgMl;
         const mlMax = doseMax / form.concentracaoMgMl;
-        valorTexto = (Math.abs(mlMax-mlMin) < 0.05) ? `${arred(mlMax)} mL` : `${arred(mlMin)} – ${arred(mlMax)} mL`;
-        formulaCompleta = [...(dose.formulaBase || []), seg('Converter a dose em volume: dose ÷ concentração', `→ ${arred(doseMin)}–${arred(doseMax)} mg ÷ ${form.concentracaoMgMl} mg/mL = ${arred(mlMin)}–${arred(mlMax)} mL`)];
+        valorTexto = (Math.abs(mlMax-mlMin) < 0.05) ? `${arred(mlMax)} mL` : `${arred(mlMin)} a ${arred(mlMax)} mL`;
+        formulaCompleta = [...(dose.formulaBase || []), seg('Converter a dose em volume: dose ÷ concentração', `→ ${arred(doseMin)} a ${arred(doseMax)} mg ÷ ${form.concentracaoMgMl} mg/mL = ${arred(mlMin)} a ${arred(mlMax)} mL`)];
       } else if(form.tipo === 'comprimido' && form.mgPorComprimido){
         let cMin = arredondarMeio(doseMin / form.mgPorComprimido);
         let cMax = arredondarMeio(doseMax / form.mgPorComprimido);
@@ -3423,9 +3601,9 @@ function calcularEExibir(){
           valorTexto = 'fracionamento não recomendado';
           subItens.push({tipo:'restricao', texto:'Dose calculada resulta em fração muito pequena do comprimido. Preferir apresentação líquida ou gotas.'});
         } else {
-          valorTexto = (cMin === cMax) ? `${formatarComprimidos(cMax)}` : `${formatarComprimidos(cMin)} – ${formatarComprimidos(cMax)}`;
+          valorTexto = (cMin === cMax) ? `${formatarComprimidos(cMax)}` : `${formatarComprimidos(cMin)} a ${formatarComprimidos(cMax)}`;
         }
-        formulaCompleta = [...(dose.formulaBase || []), seg('Converter a dose em comprimidos: dose ÷ mg por comprimido', `→ ${arred(doseMin)}–${arred(doseMax)} mg ÷ ${form.mgPorComprimido} mg = ${cMin}–${cMax} comp.`)];
+        formulaCompleta = [...(dose.formulaBase || []), seg('Converter a dose em comprimidos: dose ÷ mg por comprimido', `→ ${arred(doseMin)} a ${arred(doseMax)} mg ÷ ${form.mgPorComprimido} mg = ${cMin} a ${cMax} comp.`)];
       } else if(form.tipo === 'supositorio' && form.mgPorSupositorio){
         let sMin = Math.round(doseMin / form.mgPorSupositorio);
         let sMax = Math.round(doseMax / form.mgPorSupositorio);
@@ -3434,11 +3612,11 @@ function calcularEExibir(){
           subItens.push({tipo:'restricao', texto:'Dose calculada é menor que 1 supositório desta apresentação. Reavaliar via ou apresentação adequada ao peso.'});
         } else {
           if(sMin < 1) sMin = 1;
-          valorTexto = (sMin === sMax) ? `${sMax} supositório${sMax > 1 ? 's' : ''}` : `${sMin} – ${sMax} supositório(s)`;
+          valorTexto = (sMin === sMax) ? `${sMax} supositório${sMax > 1 ? 's' : ''}` : `${sMin} a ${sMax} supositório(s)`;
         }
-        formulaCompleta = [...(dose.formulaBase || []), seg('Converter a dose em supositórios: dose ÷ mg por unidade', `→ ${arred(doseMin)}–${arred(doseMax)} mg ÷ ${form.mgPorSupositorio} mg = ${sMin}–${sMax} unidade(s)`)];
+        formulaCompleta = [...(dose.formulaBase || []), seg('Converter a dose em supositórios: dose ÷ mg por unidade', `→ ${arred(doseMin)} a ${arred(doseMax)} mg ÷ ${form.mgPorSupositorio} mg = ${sMin} a ${sMax} unidade(s)`)];
       } else {
-        valorTexto = `${arred(doseMin)} – ${arred(doseMax)} mg`;
+        valorTexto = (arred(doseMin) === arred(doseMax)) ? `${arred(doseMax)} mg` : `${arred(doseMin)} a ${arred(doseMax)} mg`;
         formulaCompleta = dose.formulaBase || null;
       }
     } else if(peso <= 0){
@@ -3502,7 +3680,7 @@ function calcularEExibir(){
       </details>` : ''}
     `;
     if(temValorCalculado){
-      const textoCopia = `${f.nome} — ${form.rotulo}: ${_decBR(textoPlano(valorTexto))}${form.viaTexto ? ' ' + textoPlano(form.viaTexto) : ''} (${ctx.modo === 'adulto' ? 'adulto' : [peso > 0 ? 'peso ' + peso + ' kg' : '', ctx.idadeInformada ? 'idade ' + idadeAtual + ' ' + idadeUnidade : ''].filter(Boolean).join(', ') || 'dose fixa'})`;
+      const textoCopia = `${f.nome}, ${form.rotulo}: ${_decBR(textoPlano(valorTexto))}${form.viaTexto ? ' ' + textoPlano(form.viaTexto) : ''} (${ctx.modo === 'adulto' ? 'adulto' : [peso > 0 ? 'peso ' + peso + ' kg' : '', ctx.idadeInformada ? 'idade ' + idadeAtual + ' ' + idadeUnidade : ''].filter(Boolean).join(', ') || 'dose fixa'})`;
       card.querySelector('.btn-copiar-dose').addEventListener('click', (e) => copiarTexto(textoCopia, e.currentTarget));
       card.querySelector('.btn-etiqueta').addEventListener('click', () => abrirEtiqueta({ f, form, valorTexto }));
       card.querySelector('.btn-plano').addEventListener('click', (e) => window.FDPlano && FDPlano.adicionar({
@@ -3533,7 +3711,7 @@ function calcularEExibir(){
     obsItens.push('A dose calculada pelo peso ultrapassaria o teto recomendado: valor ajustado para a dose máxima de segurança.');
   }
   if(faixaClinica === 'transicao' && !usarRegimeAdulto && f.doseMaximaDiaAdultoMg){
-    obsItens.push(`Paciente adolescente (${limitePed}–17 anos): dose ajustada ao peso, limitada à dose convencional de adulto (máx. ${formatarMg(f.doseMaximaDiaAdultoMg)}/dia). Avaliar peso, estadiamento puberal e farmacocinética do fármaco.`);
+    obsItens.push(`Paciente adolescente (${limitePed} a 17 anos): dose ajustada ao peso, limitada à dose convencional de adulto (máx. ${formatarMg(f.doseMaximaDiaAdultoMg)}/dia). Avaliar peso, estadiamento puberal e farmacocinética do fármaco.`);
   }
   if(transicaoPorPeso && f.pesoCorteAdultoKg){
     obsItens.push(`Peso ≥ ${f.pesoCorteAdultoKg} kg: conduta ajustada para a posologia convencional de adulto, independentemente da idade.`);
@@ -3608,9 +3786,12 @@ function equacaoHTML(passos){
 // ---------- Visual da dose ----------
 function _numBR(n){ return _decBR(arred(n)); }
 function _parseML(txt){
-  const m = String(txt).match(/^\s*([\d.]+)(?:\s*–\s*([\d.]+))?\s*mL/);
+  // aceita "5 mL", "2.5 – 5 mL", "2,5–5 mL", "2,5 mL a 5 mL", "0,5 – 1 mL + soro..."
+  const n = '(\\d+(?:[.,]\\d+)?)';
+  const re = new RegExp('^\\s*' + n + '\\s*(?:mL)?\\s*(?:(?:–|-|a|até)\\s*' + n + '\\s*)?mL', 'i');
+  const m = String(txt).match(re);
   if(!m) return null;
-  const a = parseFloat(m[1]), b = m[2] ? parseFloat(m[2]) : a;
+  const a = parseFloat(m[1].replace(',', '.')), b = m[2] ? parseFloat(m[2].replace(',', '.')) : a;
   if(!(a > 0) || !(b > 0)) return null;
   return { min: Math.min(a,b), max: Math.max(a,b) };
 }
@@ -3624,81 +3805,161 @@ function _parseComp(txt){
   if(!vals.length) return null;
   return { min: Math.min(...vals), max: Math.max(...vals) };
 }
+let _svgSeq = 0;
+// Paleta roxa do volume a aspirar: oral (violeta) e injetável (púrpura-magenta)
+function _paletaVolume(injetavel){
+  return injetavel
+    ? { claro:'#f0abfc', medio:'#c026d3', escuro:'#86198f' }
+    : { claro:'#c4b5fd', medio:'#8b5cf6', escuro:'#5b21b6' };
+}
 function seringaSVG(ml, injetavel){
   const caps = [1, 3, 5, 10, 20];
   const cap = caps.find(c => ml.max <= c);
   if(!cap) return copoSVG(ml);
-  const x0 = 46, x1 = 266, w = x1 - x0, y = 22, h = 30;
+  const id = 'sr' + (++_svgSeq), cor = _paletaVolume(injetavel);
+  const x0 = 58, x1 = 282, w = x1 - x0, y = 30, h = 32, cy = y + h / 2;
   const px = v => x0 + (Math.min(v, cap) / cap) * w;
-  const passo = cap <= 1 ? 0.1 : cap <= 3 ? 0.1 : cap <= 5 ? 0.2 : cap <= 10 ? 0.5 : 1;
-  const maior = cap <= 1 ? 0.5 : cap <= 5 ? 1 : cap <= 10 ? 2 : 5;
-  let ticks = '';
+  const passo = cap <= 1 ? 0.05 : cap <= 3 ? 0.1 : cap <= 5 ? 0.2 : cap <= 10 ? 0.5 : 1;
+  const maior = cap <= 1 ? 0.2 : cap <= 3 ? 0.5 : cap <= 5 ? 1 : cap <= 10 ? 2 : 5;
+  const fMin = px(ml.min), fMax = px(ml.max);
+  let ticks = '', nums = '';
   for(let v = 0; v <= cap + 1e-9; v += passo){
     const vv = Math.round(v * 100) / 100;
     const ehMaior = Math.abs(vv / maior - Math.round(vv / maior)) < 1e-6;
-    const xx = px(vv);
-    ticks += `<line x1="${xx}" y1="${y}" x2="${xx}" y2="${y + (ehMaior ? 12 : 6)}" class="sr-tick"/>`;
-    if(ehMaior) ticks += `<text x="${xx}" y="${y + h + 14}" class="sr-num">${_decBR(vv)}</text>`;
+    const xx = px(vv).toFixed(2);
+    ticks += `<line x1="${xx}" y1="${y + 2}" x2="${xx}" y2="${y + (ehMaior ? 13 : 7)}" class="${ehMaior ? 'sr-tick-maior' : 'sr-tick'}"/>`;
+    if(ehMaior) nums += `<text x="${xx}" y="${y + h + 13}" class="sr-num${vv > ml.max + 1e-9 ? ' sr-num-fora' : ''}">${_decBR(vv)}</text>`;
   }
-  const fMin = px(ml.min), fMax = px(ml.max);
-  const faixa = ml.max > ml.min ? `<rect x="${fMin}" y="${y + 1}" width="${fMax - fMin}" height="${h - 2}" class="sr-faixa"/>` : '';
-  return `<svg class="seringa-svg" viewBox="0 0 300 76" role="img" aria-label="Seringa de ${cap} mL marcada em ${_numBR(ml.max)} mL">
-    <rect x="${x0 - 30}" y="${y + 8}" width="8" height="${h - 16}" rx="2" class="sr-corpo"/>
-    <rect x="${x0 - 22}" y="${y + 12}" width="22" height="${h - 24}" class="sr-corpo"/>
-    <rect x="${x0}" y="${y + 1}" width="${fMin - x0}" height="${h - 2}" class="sr-liquido"/>
-    ${faixa}
-    <rect x="${x0}" y="${y}" width="${w}" height="${h}" rx="3" class="sr-tubo"/>
+  const rotulo = (ml.max > ml.min ? _numBR(ml.min) + ' a ' + _numBR(ml.max) : _numBR(ml.max)) + ' mL';
+  const etqW = Math.max(38, rotulo.length * 6.2 + 14);
+  const etqX = Math.min(Math.max(fMax, x0 + etqW / 2), x1 - etqW / 2 + 30);
+  const bico = injetavel
+    ? `<rect x="${x0 - 14}" y="${cy - 5}" width="14" height="10" rx="2" class="sr-plastico"/>
+       <rect x="${x0 - 20}" y="${cy - 3.5}" width="7" height="7" rx="1.5" class="sr-plastico-escuro"/>
+       <line x1="${x0 - 20}" y1="${cy}" x2="${x0 - 50}" y2="${cy}" class="sr-agulha"/>`
+    : `<path d="M${x0} ${cy - 7} L${x0 - 14} ${cy - 4.5} L${x0 - 14} ${cy + 4.5} L${x0} ${cy + 7} Z" class="sr-plastico"/>
+       <rect x="${x0 - 26}" y="${cy - 3.2}" width="13" height="6.4" rx="3" class="sr-plastico"/>`;
+  return `<svg class="seringa-svg" viewBox="0 0 330 82" role="img" aria-label="${injetavel ? 'Seringa' : 'Seringa dosadora oral'} de ${cap} mL: aspirar até ${rotulo}">
+    <defs>
+      <linearGradient id="${id}-liq" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${cor.claro}"/><stop offset=".45" stop-color="${cor.medio}"/><stop offset="1" stop-color="${cor.escuro}"/>
+      </linearGradient>
+      <linearGradient id="${id}-vid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".03"/><stop offset="1" stop-color="#ffffff" stop-opacity=".10"/>
+      </linearGradient>
+      <pattern id="${id}-hach" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="5" height="5" fill="${cor.medio}" fill-opacity=".28"/><line x1="0" y1="0" x2="0" y2="5" stroke="${cor.claro}" stroke-width="1.6" stroke-opacity=".8"/>
+      </pattern>
+      <clipPath id="${id}-clip"><rect x="${x0}" y="${y}" width="${w}" height="${h}" rx="5"/></clipPath>
+    </defs>
+    ${bico}
+    <rect x="${x0}" y="${y}" width="${w}" height="${h}" rx="5" fill="url(#${id}-vid)" class="sr-vidro"/>
+    <g clip-path="url(#${id}-clip)">
+      <rect x="${x0}" y="${y}" width="${(fMin - x0).toFixed(2)}" height="${h}" fill="url(#${id}-liq)"/>
+      ${ml.max > ml.min ? `<rect x="${fMin.toFixed(2)}" y="${y}" width="${(fMax - fMin).toFixed(2)}" height="${h}" fill="url(#${id}-hach)"/>` : ''}
+      <rect x="${x0 + 2}" y="${y + 4}" width="${w - 4}" height="4" rx="2" class="sr-brilho"/>
+    </g>
     ${ticks}
-    <rect x="${fMax}" y="${y + 1}" width="5" height="${h - 2}" class="sr-embolo-borracha"/>
-    <line x1="${fMax + 5}" y1="${y + h / 2}" x2="${x1 + 26}" y2="${y + h / 2}" class="sr-haste"/>
-    <rect x="${x1 + 26}" y="${y - 4}" width="5" height="${h + 8}" rx="2" class="sr-corpo"/>
-    <line x1="${x1}" y1="${y - 6}" x2="${x1}" y2="${y + h + 6}" class="sr-aba"/>
+    <rect x="${x0}" y="${y}" width="${w}" height="${h}" rx="5" class="sr-vidro-borda"/>
+    <rect x="${fMax.toFixed(2)}" y="${y + 1.5}" width="9" height="${h - 3}" rx="2.5" class="sr-borracha"/>
+    <line x1="${(fMax + 3).toFixed(2)}" y1="${y + 3}" x2="${(fMax + 3).toFixed(2)}" y2="${y + h - 3}" class="sr-borracha-friso"/>
+    <line x1="${(fMax + 6).toFixed(2)}" y1="${y + 3}" x2="${(fMax + 6).toFixed(2)}" y2="${y + h - 3}" class="sr-borracha-friso"/>
+    <rect x="${(fMax + 9).toFixed(2)}" y="${cy - 3}" width="${(x1 + 36 - fMax - 9).toFixed(2)}" height="6" rx="1.5" class="sr-plastico"/>
+    <rect x="${x1 + 36}" y="${y - 3}" width="6" height="${h + 6}" rx="3" class="sr-plastico"/>
+    <rect x="${x1 - 1}" y="${y - 8}" width="5" height="${h + 12}" rx="2.5" class="sr-plastico-escuro"/>
+    <line x1="${fMax.toFixed(2)}" y1="${y - 4}" x2="${fMax.toFixed(2)}" y2="${y + h + 2}" class="sr-marca"/>
+    <g transform="translate(${etqX.toFixed(2)} ${y - 15})">
+      <rect x="${(-etqW / 2).toFixed(2)}" y="-8" width="${etqW.toFixed(2)}" height="15" rx="7.5" class="sr-etq" fill="${cor.escuro}"/>
+      <text x="0" y="3" class="sr-etq-txt">${rotulo}</text>
+    </g>
+    ${nums}
   </svg>
-  <div class="visual-legenda">${injetavel ? 'Seringa' : 'Seringa dosadora oral'} de ${cap} mL · aspirar até <b>${ml.max > ml.min ? _numBR(ml.min) + '–' + _numBR(ml.max) : _numBR(ml.max)} mL</b></div>`;
+  <div class="visual-legenda">${injetavel ? 'Seringa' : 'Seringa dosadora oral'} de ${cap} mL · aspirar até <b>${rotulo}</b>${ml.max > ml.min ? ' <span class="visual-legenda-nota">(área listrada = faixa de dose)</span>' : ''}</div>`;
 }
 function copoSVG(ml){
-  const cap = ml.max <= 30 ? 30 : Math.ceil(ml.max / 10) * 10;
-  const yTopo = 14, yBase = 104, xa = 40, xb = 120;
+  const cap = ml.max <= 15 ? 15 : ml.max <= 30 ? 30 : Math.ceil(ml.max / 10) * 10;
+  const id = 'cp' + (++_svgSeq), cor = _paletaVolume(false);
+  const yTopo = 18, yBase = 112, xaT = 34, xbT = 126, xaB = 46, xbB = 114;
   const py = v => yBase - (Math.min(v, cap) / cap) * (yBase - yTopo);
+  const xa = yy => xaB + (xaT - xaB) * (yBase - yy) / (yBase - yTopo);
+  const xb = yy => xbB + (xbT - xbB) * (yBase - yy) / (yBase - yTopo);
+  const passo = cap <= 15 ? 2.5 : 5;
   let ticks = '';
-  for(let v = 5; v <= cap; v += 5){
-    const yy = py(v);
-    ticks += `<line x1="${xb - 18}" y1="${yy}" x2="${xb - 4}" y2="${yy}" class="sr-tick"/><text x="${xb + 8}" y="${yy + 3}" class="sr-num" text-anchor="start">${v}</text>`;
+  for(let v = passo; v <= cap + 1e-9; v += passo){
+    const yy = py(v), maior = Math.abs(v % 5) < 1e-9;
+    ticks += `<line x1="${(xb(yy) - (maior ? 16 : 9)).toFixed(2)}" y1="${yy.toFixed(2)}" x2="${(xb(yy) - 2).toFixed(2)}" y2="${yy.toFixed(2)}" class="${maior ? 'sr-tick-maior' : 'sr-tick'}"/>`;
+    if(maior) ticks += `<text x="${(xb(yy) + 8).toFixed(2)}" y="${(yy + 3).toFixed(2)}" class="sr-num${v > ml.max + 1e-9 ? ' sr-num-fora' : ''}" text-anchor="start">${v}</text>`;
   }
   const yMax = py(ml.max), yMin = py(ml.min);
-  return `<svg class="copo-svg" viewBox="0 0 170 116" role="img" aria-label="Copo dosador marcado em ${_numBR(ml.max)} mL">
-    <rect x="${xa + 2}" y="${yMin}" width="${xb - xa - 4}" height="${yBase - yMin}" class="sr-liquido"/>
-    ${ml.max > ml.min ? `<rect x="${xa + 2}" y="${yMax}" width="${xb - xa - 4}" height="${yMin - yMax}" class="sr-faixa"/>` : ''}
-    <path d="M${xa} ${yTopo} L${xa} ${yBase} Q${xa} ${yBase + 6} ${xa + 6} ${yBase + 6} L${xb - 6} ${yBase + 6} Q${xb} ${yBase + 6} ${xb} ${yBase} L${xb} ${yTopo}" class="sr-tubo"/>
+  const poly = (y1, y2) => `${xa(y1).toFixed(2)},${y1.toFixed(2)} ${xb(y1).toFixed(2)},${y1.toFixed(2)} ${xb(y2).toFixed(2)},${y2.toFixed(2)} ${xa(y2).toFixed(2)},${y2.toFixed(2)}`;
+  const rotulo = (ml.max > ml.min ? _numBR(ml.min) + ' a ' + _numBR(ml.max) : _numBR(ml.max)) + ' mL';
+  return `<svg class="copo-svg" viewBox="0 0 190 128" role="img" aria-label="Copo dosador: encher até ${rotulo}">
+    <defs>
+      <linearGradient id="${id}-liq" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="${cor.escuro}"/><stop offset=".35" stop-color="${cor.medio}"/><stop offset=".7" stop-color="${cor.claro}"/><stop offset="1" stop-color="${cor.medio}"/>
+      </linearGradient>
+      <pattern id="${id}-hach" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="5" height="5" fill="${cor.medio}" fill-opacity=".28"/><line x1="0" y1="0" x2="0" y2="5" stroke="${cor.claro}" stroke-width="1.6" stroke-opacity=".8"/>
+      </pattern>
+    </defs>
+    <ellipse cx="80" cy="${yBase + 4}" rx="40" ry="4" class="cp-sombra"/>
+    <polygon points="${poly(yMin, yBase)}" fill="url(#${id}-liq)"/>
+    ${ml.max > ml.min ? `<polygon points="${poly(yMax, yMin)}" fill="url(#${id}-hach)"/>` : ''}
+    <ellipse cx="80" cy="${yMax.toFixed(2)}" rx="${((xb(yMax) - xa(yMax)) / 2).toFixed(2)}" ry="2.6" fill="${cor.claro}" opacity=".75"/>
+    <path d="M${xaT} ${yTopo} L${xaB} ${yBase} Q${xaB + 1} ${yBase + 3} ${xaB + 5} ${yBase + 3} L${xbB - 5} ${yBase + 3} Q${xbB - 1} ${yBase + 3} ${xbB} ${yBase} L${xbT} ${yTopo}" fill="none" class="sr-vidro-borda"/>
+    <ellipse cx="80" cy="${yTopo}" rx="${(xbT - xaT) / 2}" ry="3.2" fill="none" class="sr-vidro-borda"/>
+    <path d="M${xaT + 7} ${yTopo + 8} L${xaB + 6} ${yBase - 6}" stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>
     ${ticks}
-    <line x1="${xa - 8}" y1="${yMax}" x2="${xb + 4}" y2="${yMax}" class="sr-marca"/>
+    <line x1="${(xa(yMax) - 10).toFixed(2)}" y1="${yMax.toFixed(2)}" x2="${(xb(yMax) + 4).toFixed(2)}" y2="${yMax.toFixed(2)}" class="sr-marca"/>
+    <g transform="translate(${(xa(yMax) - 12).toFixed(2)} ${yMax.toFixed(2)})">
+      <rect x="${-(rotulo.length * 6.2 + 14)}" y="-7.5" width="${rotulo.length * 6.2 + 14}" height="15" rx="7.5" fill="${cor.escuro}"/>
+      <text x="${-(rotulo.length * 6.2 + 14) / 2}" y="3.5" class="sr-etq-txt">${rotulo}</text>
+    </g>
   </svg>
-  <div class="visual-legenda">Copo dosador · encher até <b>${ml.max > ml.min ? _numBR(ml.min) + '–' + _numBR(ml.max) : _numBR(ml.max)} mL</b></div>`;
+  <div class="visual-legenda">Copo dosador · encher até <b>${rotulo}</b></div>`;
 }
 function comprimidosSVG(c, capsula){
   const n = Math.ceil(c.max);
   if(n < 1 || n > 6) return '';
+  const id = 'cm' + (++_svgSeq);
   let itens = '';
   for(let i = 0; i < n; i++){
     const resto = c.max - i;
     const meio = resto > 0 && resto < 1;
-    const cx = 26 + i * 50;
+    const cx = 28 + i * 54, cyy = 25;
     const opcional = (i + (meio ? 0.5 : 1)) > c.min + 1e-9;   // parte acima do mínimo da faixa
     if(capsula){
-      itens += `<g class="cp-item${opcional ? ' cp-opcional' : ''}"><rect x="${cx - 20}" y="12" width="40" height="22" rx="11" class="cp-fundo"/>
-        <path d="M${cx} 12 h9 a11 11 0 0 1 0 22 h-9 z" class="cp-cheio"/>${meio ? `<line x1="${cx}" y1="8" x2="${cx}" y2="38" class="cp-corte"/>` : `<path d="M${cx} 12 h-9 a11 11 0 0 0 0 22 h9 z" class="cp-cheio cp-cheio2"/>`}</g>`;
+      itens += `<g class="cp-item${opcional ? ' cp-opcional' : ''}">
+        <ellipse cx="${cx}" cy="${cyy + 14}" rx="19" ry="3" class="cp-sombra"/>
+        <rect x="${cx - 21}" y="${cyy - 11}" width="42" height="22" rx="11" class="cp-fundo"/>
+        <path d="M${cx} ${cyy - 11} h10 a11 11 0 0 1 0 22 h-10 z" fill="url(#${id}-a)"/>
+        ${meio ? `<line x1="${cx}" y1="${cyy - 15}" x2="${cx}" y2="${cyy + 15}" class="cp-corte"/>` : `<path d="M${cx} ${cyy - 11} h-10 a11 11 0 0 0 0 22 h10 z" fill="url(#${id}-b)"/>`}
+        <rect x="${cx - (meio ? -3 : 15)}" y="${cyy - 7}" width="${meio ? 10 : 26}" height="3.2" rx="1.6" class="cp-brilho"/>
+      </g>`;
     } else {
-      itens += `<g class="cp-item${opcional ? ' cp-opcional' : ''}"><circle cx="${cx}" cy="23" r="18" class="cp-fundo"/>
-        ${meio ? `<path d="M${cx} 5 A18 18 0 0 0 ${cx} 41 Z" class="cp-cheio"/><line x1="${cx}" y1="3" x2="${cx}" y2="43" class="cp-corte"/>` : `<circle cx="${cx}" cy="23" r="18" class="cp-cheio"/><line x1="${cx - 11}" y1="23" x2="${cx + 11}" y2="23" class="cp-sulco"/>`}</g>`;
+      itens += `<g class="cp-item${opcional ? ' cp-opcional' : ''}">
+        <ellipse cx="${cx}" cy="${cyy + 20}" rx="17" ry="3" class="cp-sombra"/>
+        <circle cx="${cx}" cy="${cyy}" r="19" class="cp-fundo"/>
+        ${meio
+          ? `<path d="M${cx} ${cyy - 19} A19 19 0 0 0 ${cx} ${cyy + 19} Z" fill="url(#${id}-r)"/><line x1="${cx}" y1="${cyy - 23}" x2="${cx}" y2="${cyy + 23}" class="cp-corte"/>`
+          : `<circle cx="${cx}" cy="${cyy}" r="19" fill="url(#${id}-r)"/><circle cx="${cx}" cy="${cyy}" r="15.5" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1"/><line x1="${cx - 12}" y1="${cyy}" x2="${cx + 12}" y2="${cyy}" class="cp-sulco"/>`}
+        <ellipse cx="${cx - 6}" cy="${cyy - 9}" rx="${meio ? 4 : 7}" ry="3" class="cp-brilho"/>
+      </g>`;
     }
   }
   const txt = c.max > c.min ? `${_numBR(c.min)} a ${_numBR(c.max)}` : _numBR(c.max);
-  return `<svg class="comp-svg" viewBox="0 0 ${n * 50 + 2} 46" role="img" aria-label="${txt} ${capsula ? 'cápsula(s)' : 'comprimido(s)'}">${itens}</svg>
-  <div class="visual-legenda">${c.max % 1 ? 'Partir o comprimido ao meio (somente se for sulcado/fracionável) · ' : ''}<b>${txt.replace('.5', '½')} ${capsula ? 'cápsula(s)' : 'comprimido(s)'}</b> por dose</div>`;
+  return `<svg class="comp-svg" viewBox="0 0 ${n * 54 + 2} 50" role="img" aria-label="${txt} ${capsula ? 'cápsula(s)' : 'comprimido(s)'}">
+    <defs>
+      <radialGradient id="${id}-r" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ede9fe"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></radialGradient>
+      <linearGradient id="${id}-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+      <linearGradient id="${id}-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef3c7"/><stop offset="1" stop-color="#d4b483"/></linearGradient>
+    </defs>${itens}</svg>
+  <div class="visual-legenda">${c.max % 1 ? 'Partir o comprimido ao meio (somente se for sulcado/fracionável) · ' : ''}<b>${txt.replace('.5', '½').replace(',5', '½')} ${capsula ? 'cápsula(s)' : 'comprimido(s)'}</b> por dose</div>`;
 }
 function visualDoseHTML(form, valorTexto){
   let html = '';
-  if((form.tipo === 'liquido' || form.tipo === 'injetavel') && form.concentracaoMgMl){
+  if(['liquido', 'injetavel', 'nebulizacao', 'inalatoria'].includes(form.tipo)){
+    // seringa sempre que o valor exibido começa por volume em mL (calculado ou texto da bula)
     const ml = _parseML(valorTexto);
     if(ml) html = seringaSVG(ml, form.tipo === 'injetavel');
   } else if(form.tipo === 'comprimido'){
@@ -3742,8 +4003,8 @@ function tetoDiarioHTML(ctx){
       <span class="teto-cheio" style="width:${pctMin}%"></span>
     </div>
     <div class="teto-legenda">
-      <span><b>${dMin === dMax ? formatarMg(arred(dMax)) : formatarMg(arred(dMin)) + '–' + formatarMg(arred(dMax))}</b>/dia (${vezes}× ao dia)</span>
-      <span>${pctMin === pct ? pct : pctMin + '–' + pct}% da ${rot} (<b>${formatarMg(teto)}</b>)</span>
+      <span><b>${dMin === dMax ? formatarMg(arred(dMax)) : formatarMg(arred(dMin)) + ' a ' + formatarMg(arred(dMax))}</b>/dia (${vezes}× ao dia)</span>
+      <span>${pctMin === pct ? pct : pctMin + ' a ' + pct}% da ${rot} (<b>${formatarMg(teto)}</b>)</span>
     </div>
   </div>`;
 }
@@ -3799,7 +4060,7 @@ function atualizarEtiqueta(){
   const intervalo = _intervaloHoras(via);
   const hor = _horarios(val('etq-inicio'), intervalo);
   const dias = val('etq-dias');
-  const faixa = /–|-\s*\d|\ba\s+\d/.test(dose);
+  const faixa = /^\s*[\d.,]+\s*(?:mL|gotas?|mg|comprimidos?|cápsulas?|jatos?)?\s*(?:a|[–-])\s*\d/i.test(dose);
   document.getElementById('etq-aviso-faixa').hidden = !faixa;
   const hoje = new Date().toLocaleDateString('pt-BR');
   const nomeProf = val('etq-prof'), crf = val('etq-crf');
@@ -3813,7 +4074,7 @@ function atualizarEtiqueta(){
     ${val('etq-paciente') ? `<div class="etq-paciente">${escapeHtml(val('etq-paciente'))}</div>` : '<div class="etq-paciente etq-vazio">Paciente: ______________________</div>'}
     <div class="etq-med">${escapeHtml(f.nome)}</div>
     <div class="etq-apres">${escapeHtml(form.rotulo)}</div>
-    <div class="etq-dose">Tomar <b>${escapeHtml(dose || '—')}</b>${via ? ' ' + escapeHtml(via) : ''}</div>
+    <div class="etq-dose">Tomar <b>${escapeHtml(dose || '')}</b>${via ? ' ' + escapeHtml(via) : ''}</div>
     ${hor ? `<div class="etq-linha"><span>Horários</span><b>${hor}</b></div>` : ''}
     ${dias ? `<div class="etq-linha"><span>Duração</span><b>${escapeHtml(dias)} dia${dias === '1' ? '' : 's'}</b></div>` : ''}
     ${val('etq-obs') ? `<div class="etq-obs">${escapeHtml(val('etq-obs'))}</div>` : ''}
@@ -3868,6 +4129,11 @@ function imprimirEtiqueta(){
 })();
 
 function arred(n){ return Math.round(n * 100) / 100; }
+// 09/12/2026: formas líquidas medidas em volume (oral, injetável, nebulização,
+// solução inalatória) — a dose é sempre exibida em mL, nunca em mg.
+function _usaVolume(form){
+  return !!form.concentracaoMgMl && ['liquido', 'injetavel', 'nebulizacao', 'inalatoria'].includes(form.tipo);
+}
 
 function arredondarMeio(n){ return Math.round(n * 2) / 2; }
 
@@ -3917,27 +4183,89 @@ function formatarIdadeMinima(meses){
     if(typeof DB === 'undefined' || !DB || !DB.farmacos) return;
     const box = el.querySelector('.empty-state');
     if(!box || el.querySelector('.fdc-hero')) return;
-    box.querySelector('.empty-title').textContent = 'Escolha um medicamento para calcular';
-    box.querySelector('.empty-sub').innerHTML = 'Busque pela substância ou pelo nome comercial — ex.: <b>Buscopan</b>, <b>Tylenol</b>, <b>Clavulin</b>.';
-    const recentes = getRecentes().map(id => DB.farmacos.find(f => f.id === id)).filter(Boolean);
+    box.classList.add('fdc-oculto');
+    const recentes = getRecentes().map(id => DB.farmacos.find(f => f.id === id)).filter(Boolean).slice(0, 4);
     const cats = DB.categorias.map(c => ({ c, n: DB.farmacos.filter(f => f.categoria === c).length })).filter(x => x.n);
+    const _sv = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    // 09/12/2026: ícone por categoria (fallback: grade)
+    const ICONE_CAT = {
+      'Analgésicos / Antitérmicos': '<path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/><path d="M12 9v7"/>',
+      'AINEs': '<path d="M12 3c.6 3 3.5 4.5 3.5 8.5a3.5 3.5 0 0 1-7 0c0-1.5.6-2.6 1.4-3.5.2 1.3.9 2 1.6 2.2C11.2 8 11.3 5.4 12 3z"/><path d="M6 20h12"/>',
+      'Antibióticos': '<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-30 12 12)"/><path d="m10.3 9.1 3.4 5.8"/>',
+      'Anti-histamínicos': '<circle cx="12" cy="12" r="2.2"/><path d="M12 9.8V5.5M12 14.2v4.3M9.8 12H5.5M14.2 12h4.3M10.4 10.4 7.4 7.4M13.6 13.6l3 3M13.6 10.4l3-3M10.4 13.6l-3 3"/>',
+      'Antitussivos / Mucolíticos': '<path d="M9 2h6v4.5l3.6 8.1A3 3 0 0 1 15.8 19H8.2a3 3 0 0 1-2.8-4.4L9 6.5z"/><path d="M7 14h10"/>',
+      'Gastrointestinal': '<path d="M8 3v4a4 4 0 0 0 4 4h1a4 4 0 0 1 4 4v1a5 5 0 0 1-5 5H9a4 4 0 0 1-4-4"/><path d="M8 3h3"/>',
+      'Antifúngicos': '<path d="M4 11a8 6 0 0 1 16 0z"/><path d="M10 11v6a2 2 0 0 0 4 0v-6"/>',
+      'Antiparasitários': '<ellipse cx="12" cy="13" rx="4" ry="6"/><path d="M12 7V4M9.5 4.5 12 7l2.5-2.5M8 11H4M8 15H4.5M16 11h4M16 15h3.5"/>',
+      'Outros': '<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>',
+      'Respiratório / Broncodilatadores': '<path d="M12 4v8M12 12l-2.5 2M12 12l2.5 2"/><path d="M9 7.5C6 7 4 10 4 14c0 3 .8 5.5 2.6 5.5 2 0 2.9-2 2.9-4.5V12"/><path d="M15 7.5c3-.5 5 2.5 5 6.5 0 3-.8 5.5-2.6 5.5-2 0-2.9-2-2.9-4.5V12"/>',
+      'Oftalmológicos': '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+      'Otológicos': '<path d="M7 9a5 5 0 0 1 10 0c0 3-2.5 4-2.5 6.5a3.5 3.5 0 0 1-6.3 2"/><path d="M10 9.5a2 2 0 0 1 4 0c0 1.2-1 1.6-1.4 2.6"/>',
+      'Emergência': '<path d="M12 4.5v15M4.5 12h15"/><rect x="3" y="3" width="18" height="18" rx="5"/>'
+    };
+    const icoCat = c => _sv(ICONE_CAT[c] || ICONE_CAT['Outros']);
+    const iniciais = n => esc(String(n).replace(/\(.*?\)/g, '').trim().slice(0, 2));
     const hero = document.createElement('div');
-    hero.className = 'fdc-hero';
+    hero.className = 'fdc-hero fdc-v2';
     hero.innerHTML = `
-      <button type="button" class="fdc-busca" aria-label="Buscar medicamento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Buscar medicamento ou nome comercial</span></button>
-      <div class="fdc-passos">
-        <div class="fdc-passo"><b>1</b><span><strong>Busque o fármaco</strong><small>Por substância, nome comercial ou categoria.</small></span></div>
-        <div class="fdc-passo"><b>2</b><span><strong>Informe peso e idade</strong><small>A dose sai em gotas, mL ou comprimidos, com a memória de cálculo.</small></span></div>
-        <div class="fdc-passo"><b>3</b><span><strong>Oriente o paciente</strong><small>Copie, gere a etiqueta ou junte tudo no <em>Plano do paciente</em>.</small></span></div>
-      </div>
-      ${recentes.length ? `<div class="fdc-bloco"><h4>Vistos recentemente</h4><div class="fdc-chips fdc-chips--scroll">${recentes.map(f => `<button type="button" class="fdc-chip" data-id="${esc(f.id)}">${esc(f.nome)}</button>`).join('')}</div></div>` : ''}
-      <div class="fdc-bloco"><h4>Categorias</h4><div class="fdc-chips fdc-chips--grid">${cats.map(x => `<button type="button" class="fdc-chip" data-cat="${esc(x.c)}" style="--c:${(typeof accentDaCategoria === 'function' ? accentDaCategoria(x.c).cor : '')}"><span class="dot"></span>${esc(x.c)}<i>${x.n}</i></button>`).join('')}</div></div>
-      <div class="fdc-dica">Dica: pressione <kbd>/</kbd> ou <kbd>Ctrl</kbd>+<kbd>K</kbd> para buscar de qualquer lugar.</div>`;
+      <section class="fdc-topo">
+        <div class="fdc-topo-texto">
+          <span class="fdc-eyebrow">Cálculo de doses</span>
+          <h3>Selecione o medicamento para iniciar o cálculo</h3>
+          <p>Escolha o medicamento, informe a idade ou o peso e receba a dose pronta, em <b>mL</b>, <b>gotas</b> ou <b>comprimidos</b>, conforme a bula.</p>
+          <button type="button" class="fdc-busca" aria-label="Buscar medicamento">${_sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>')}<span>Buscar por substância ou nome comercial</span><kbd>/</kbd></button>
+          <div class="fdc-exemplos">Ex.: ${['Buscopan','Tylenol','Clavulin','Aerolin'].map(n => `<button type="button" class="fdc-ex" data-termo="${n}">${n}</button>`).join('')}</div>
+        </div>
+        <div class="fdc-topo-arte" aria-hidden="true">
+          <svg viewBox="0 0 220 150">
+            <defs>
+              <linearGradient id="fdcLiq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient>
+              <linearGradient id="fdcVid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient>
+            </defs>
+            <circle cx="110" cy="75" r="66" fill="#8b5cf6" opacity=".10"/>
+            <circle cx="110" cy="75" r="44" fill="#8b5cf6" opacity=".10"/>
+            <g transform="rotate(-28 110 75)">
+              <rect x="34" y="66" width="14" height="18" rx="3" fill="#9aa0aa"/>
+              <rect x="22" y="72" width="14" height="6" rx="3" fill="#9aa0aa"/>
+              <rect x="48" y="58" width="110" height="34" rx="7" fill="url(#fdcVid)" stroke="#d4d4d8" stroke-opacity=".55" stroke-width="1.5"/>
+              <rect x="49" y="59" width="66" height="32" rx="6" fill="url(#fdcLiq)"/>
+              <g stroke="#fff" stroke-opacity=".75" stroke-width="1.3">${[60,72,84,96,108,120,132,144].map((x,i) => `<line x1="${x}" y1="59" x2="${x}" y2="${i % 2 ? 66 : 71}"/>`).join('')}</g>
+              <rect x="115" y="60" width="9" height="30" rx="2.5" fill="#2a2140"/>
+              <rect x="124" y="72" width="52" height="6" rx="2" fill="#9aa0aa"/>
+              <rect x="176" y="62" width="7" height="26" rx="3" fill="#9aa0aa"/>
+              <rect x="156" y="52" width="6" height="46" rx="3" fill="#71717a"/>
+            </g>
+            <g transform="translate(150 22)"><rect x="-6" y="-12" width="60" height="24" rx="12" fill="#6d28d9"/><text x="24" y="5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="inherit">5 mL</text></g>
+          </svg>
+        </div>
+      </section>
+
+      ${recentes.length ? `<section class="fdc-bloco"><h4>Vistos recentemente</h4><div class="fdc-recentes">${recentes.map(f => {
+        const a = typeof accentDaCategoria === 'function' ? accentDaCategoria(f.categoria).cor : '#8b5cf6';
+        return `<button type="button" class="fdc-chip fdc-rec" data-id="${esc(f.id)}" style="--c:${a}"><span class="fdc-av">${iniciais(f.nome)}</span><span class="fdc-rec-txt"><b>${esc(f.nome)}</b><small>${esc(f.categoria)}</small></span></button>`;
+      }).join('')}</div></section>` : ''}
+
+      <section class="fdc-bloco"><h4>Categorias</h4><div class="fdc-cats">${cats.map(x => {
+        const a = typeof accentDaCategoria === 'function' ? accentDaCategoria(x.c).cor : '#8b5cf6';
+        return `<button type="button" class="fdc-chip fdc-cat" data-cat="${esc(x.c)}" style="--c:${a}"><span class="fdc-cat-ico">${icoCat(x.c)}</span><span class="fdc-cat-txt"><b>${esc(x.c)}</b><small>${x.n} ${x.n === 1 ? 'medicamento' : 'medicamentos'}</small></span></button>`;
+      }).join('')}</div></section>
+
+      <section class="fdc-como">
+        <div class="fdc-como-item"><span>1</span><div><b>Busque</b><small>pela substância, nome comercial ou categoria</small></div></div>
+        <div class="fdc-como-item"><span>2</span><div><b>Informe idade ou peso</b><small>a dose sai pronta, com a seringa marcada</small></div></div>
+        <div class="fdc-como-item"><span>3</span><div><b>Oriente o paciente</b><small>copie, imprima a etiqueta ou monte o plano</small></div></div>
+      </section>`;
     box.after(hero);
     hero.addEventListener('click', e => {
       if(e.target.closest('.fdc-busca')){
         if(window.innerWidth <= 900 && typeof abrirBuscaMobile === 'function') abrirBuscaMobile();
         const bb = document.getElementById('busca'); if(bb){ bb.focus(); }
+        return;
+      }
+      const ex = e.target.closest('.fdc-ex');
+      if(ex){
+        const bx = document.getElementById('busca'); bx.value = ex.dataset.termo; renderSidebar(bx.value);
+        if(window.innerWidth <= 900 && typeof abrirBuscaMobile === 'function') abrirBuscaMobile(); else bx.focus();
         return;
       }
       const b = e.target.closest('.fdc-chip'); if(!b) return;
@@ -3969,13 +4297,13 @@ function formatarIdadeMinima(meses){
   // ---------- Plano do paciente ----------
   let plano = (() => { try{ return JSON.parse(sessionStorage.getItem(PLANO_KEY) || '[]'); }catch(e){ return []; } })();
   const salvar = () => { try{ sessionStorage.setItem(PLANO_KEY, JSON.stringify(plano)); }catch(e){} atualizarFab(); };
-  const ehFaixa = d => /\d\s*[–-]\s*\d/.test(d || '');
+  const ehFaixa = d => /^\s*[\d.,]+\s*(?:mL|gotas?|mg|comprimidos?|cápsulas?|jatos?)?\s*(?:a|[–-])\s*\d/i.test(d || '');
   function atualizarFab(){
     const fab = document.getElementById('plano-fab');
     document.getElementById('plano-fab-n').textContent = plano.length;
     fab.hidden = plano.length === 0;
   }
-  function idadeTxt(it){ return it.idade > 0 ? `${String(it.idade).replace('.', ',')} ${it.unidade}` : '—'; }
+  function idadeTxt(it){ return it.idade > 0 ? `${String(it.idade).replace('.', ',')} ${it.unidade}` : 'não informada'; }
   function horariosDe(it){
     const ini = document.getElementById('plano-inicio').value;
     const intervalo = typeof _intervaloHoras === 'function' ? _intervaloHoras(it.via) : null;
@@ -3999,7 +4327,7 @@ function formatarIdadeMinima(meses){
           <label>Duração<input type="text" data-k="duracao" value="${esc(it.duracao || '')}" placeholder="ex.: 3 dias"></label>
         </div>
         <label>Como usar<input type="text" data-k="via" value="${esc(it.via)}"></label>
-        ${ehFaixa(it.dose) ? '<div class="pi-alerta">⚠ A dose está em faixa — defina um valor único antes de imprimir.</div>' : ''}
+        ${ehFaixa(it.dose) ? '<div class="pi-alerta">⚠ A dose está em faixa: defina um valor único antes de imprimir.</div>' : ''}
         <div class="pi-info">Calculado para <b>${it.peso > 0 ? String(it.peso).replace('.', ',') + ' kg' : 'peso não informado'}</b> · idade <b>${esc(idadeTxt(it))}</b>${horariosDe(it) ? ` · horários sugeridos: <b>${horariosDe(it)}</b>` : ''}</div>
       </div>`).join('');
   }
@@ -4025,10 +4353,10 @@ function formatarIdadeMinima(meses){
   function fecharPlano(){ document.getElementById('plano-overlay').classList.remove('aberto'); }
   function textoPlanoCompleto(){
     const pac = document.getElementById('plano-paciente').value.trim();
-    const linhas = [`ORIENTAÇÃO DE USO DE MEDICAMENTOS${pac ? ' — ' + pac : ''}`, ''];
+    const linhas = [`ORIENTAÇÃO DE USO DE MEDICAMENTOS${pac ? ': ' + pac : ''}`, ''];
     plano.forEach((it, i) => {
       const h = horariosDe(it);
-      linhas.push(`${i + 1}. ${it.nome} — ${it.rotulo}`);
+      linhas.push(`${i + 1}. ${it.nome}, ${it.rotulo}`);
       linhas.push(`   Dose: ${it.dose}${it.via ? ' · ' + it.via : ''}${it.duracao ? ' · por ' + it.duracao : ''}`);
       if(h) linhas.push(`   Horários: ${h}`);
     });
@@ -4037,12 +4365,12 @@ function formatarIdadeMinima(meses){
   }
   function imprimirPlano(){
     if(!plano.length) return;
-    if(plano.some(it => ehFaixa(it.dose)) && !confirm('Há dose em faixa (ex.: "10 – 20 gotas"). Recomenda-se definir um valor único antes de imprimir. Imprimir mesmo assim?')) return;
+    if(plano.some(it => ehFaixa(it.dose)) && !confirm('Há dose em faixa (ex.: "10 a 20 gotas"). Recomenda-se definir um valor único antes de imprimir. Imprimir mesmo assim?')) return;
     let prof = {};
     try{ prof = JSON.parse(localStorage.getItem(typeof ETQ_PROF_KEY !== 'undefined' ? ETQ_PROF_KEY : '') || '{}'); }catch(e){}
     const pac = document.getElementById('plano-paciente').value.trim();
     const pesos = [...new Set(plano.map(it => it.peso).filter(p => p > 0))];
-    const idades = [...new Set(plano.map(idadeTxt).filter(x => x !== '—'))];
+    const idades = [...new Set(plano.map(idadeTxt).filter(x => x !== 'não informada'))];
     const hoje = new Date().toLocaleDateString('pt-BR');
     document.getElementById('plano-print-area').innerHTML = `
       <div class="plano-folha">
@@ -4065,8 +4393,8 @@ function formatarIdadeMinima(meses){
             <td>${horariosDe(it) || '______________'}</td></tr>`).join('')}</tbody>
         </table>
         <div class="pf-cuidados"><b>Cuidados gerais:</b> use exatamente a dose indicada, com o dosador da própria embalagem. Não aumente a dose nem use por mais tempo sem orientação. Procure atendimento se houver falta de ar, inchaço no rosto ou lábios, manchas na pele, vômitos persistentes, sonolência excessiva ou piora dos sintomas. Mantenha os medicamentos fora do alcance das crianças.</div>
-        <div class="pf-ass"><div>${prof.nome ? esc(prof.nome) : 'Farmacêutico(a) responsável'}${prof.crf ? ' — ' + esc(prof.crf) : ''}</div><div>Assinatura</div></div>
-        <div class="pf-legal">Gerado pelo Cálculo de Doses — FarmaPrática em ${hoje}. Doses calculadas com base nas bulas cadastradas, para o peso e a idade informados. Não substitui a prescrição nem a avaliação profissional; confira sempre a bula do produto dispensado.</div>
+        <div class="pf-ass"><div>${prof.nome ? esc(prof.nome) : 'Farmacêutico(a) responsável'}${prof.crf ? ', ' + esc(prof.crf) : ''}</div><div>Assinatura</div></div>
+        <div class="pf-legal">Gerado pelo Cálculo de Doses (FarmaPrática) em ${hoje}. Doses calculadas com base nas bulas cadastradas, para o peso e a idade informados. Não substitui a prescrição nem a avaliação profissional; confira sempre a bula do produto dispensado.</div>
       </div>`;
     document.body.classList.add('imprimindo-plano');
     const limpar = () => { document.body.classList.remove('imprimindo-plano'); window.removeEventListener('afterprint', limpar); };

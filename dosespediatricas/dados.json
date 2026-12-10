@@ -33,12 +33,12 @@
       "formulacoes": [
         {
           "tipo": "gotas",
-          "rotulo": "Solução oral (gotas) 200 mg/mL (≈13,3 mg/gota · 14–16 gotas/mL)",
+          "rotulo": "Solução oral (gotas) 200 mg/mL (≈13,3 mg/gota · 14 a 16 gotas/mL)",
           "viaTexto": "via oral a cada 4-6 horas se dor ou febre",
           "mgPorGota": 13.3,
           "apresentacaoTexto": "frasco gotejador com 15 ou 20 mL",
           "restricoes": [
-            "Bula TYLENOL® Gotas: 1 gota/kg por dose, até no máximo 35 gotas por dose, no máximo 5 administrações em 24 h. Genéricos/similares podem ter gotejamento diferente — conferir gotas/mL na bula do produto dispensado."
+            "Bula TYLENOL® Gotas: 1 gota/kg por dose, até no máximo 35 gotas por dose, no máximo 5 administrações em 24 h. Genéricos/similares podem ter gotejamento diferente; conferir gotas/mL na bula do produto dispensado."
           ]
         },
         {
@@ -87,9 +87,9 @@
       "doseMaximaDiaAdultoMg": 4000,
       "pesoCorteAdultoKg": 50,
       "fontesAdulto": [
-        "Bula ANVISA/bula ao paciente — TYLENOL® 500 mg e 750 mg comprimidos, Janssen-Cilag Farmacêutica Ltda. (assets.ctfassets.net/.../bula_paciente_tylenol_500mg_e_750_mg.pdf)",
-        "Site oficial Tylenol.com.br — 'Dosagem para adultos' (via.tylenol.com.br/alivio-seguro/instrucoes-de-dosagem/dosagem-para-adultos)",
-        "Queensland Health — Guideline for Safe Paracetamol Use, jan/2023 (dose máxima 4 g/24h para peso ≥50 kg; 3 g/24h para <50 kg mesmo com idade ≥12 anos)"
+        "Bula ANVISA/bula ao paciente: TYLENOL® 500 mg e 750 mg comprimidos, Janssen-Cilag Farmacêutica Ltda. (assets.ctfassets.net/.../bula_paciente_tylenol_500mg_e_750_mg.pdf)",
+        "Site oficial Tylenol.com.br; 'Dosagem para adultos' (via.tylenol.com.br/alivio-seguro/instrucoes-de-dosagem/dosagem-para-adultos)",
+        "Queensland Health: Guideline for Safe Paracetamol Use, jan/2023 (dose máxima 4 g/24h para peso ≥50 kg; 3 g/24h para <50 kg mesmo com idade ≥12 anos)"
       ],
       "entrada": {
         "adulto": {
@@ -175,7 +175,7 @@
       },
       "doseMaximaDiaAdultoMg": 4000,
       "fontesAdulto": [
-        "Bula ANVISA (profissional) — NOVALGINA® (dipirona monoidratada) comprimidos 500 mg/1 g, comprimido efervescente 1 g, gotas 500 mg/mL, solução oral 50 mg/mL — Sanofi Medley Farmacêutica Ltda. (img.drogasil.com.br/raiadrogasil_bula/Novalgina-Sanofi.pdf)"
+        "Bula ANVISA (profissional), NOVALGINA® (dipirona monoidratada) comprimidos 500 mg/1 g, comprimido efervescente 1 g, gotas 500 mg/mL, solução oral 50 mg/mL, Sanofi Medley Farmacêutica Ltda. (img.drogasil.com.br/raiadrogasil_bula/Novalgina-Sanofi.pdf)"
       ],
       "entrada": {
         "adulto": {
@@ -208,7 +208,7 @@
           "rotulo": "Solução oral (gotas) 100 mg/mL (10 mg/gota)",
           "viaTexto": "via oral a cada 6-8 horas se dor ou febre",
           "mgPorGota": 10,
-          "apresentacaoTexto": "frasco gotejador — dropper 1 mL = 10 gotas",
+          "apresentacaoTexto": "frasco gotejador: dropper 1 mL = 10 gotas",
           "exibirEmAdulto": true
         },
         {
@@ -216,7 +216,7 @@
           "rotulo": "Solução oral (gotas) 50 mg/mL (5 mg/gota)",
           "viaTexto": "via oral a cada 6-8 horas se dor ou febre",
           "mgPorGota": 5,
-          "apresentacaoTexto": "frasco gotejador — dropper 1 mL = 10 gotas",
+          "apresentacaoTexto": "frasco gotejador: dropper 1 mL = 10 gotas",
           "exibirEmAdulto": true
         },
         {
@@ -228,23 +228,23 @@
           "faixasTextoPeso": [
             {
               "pesoMaxKg": 10,
-              "texto": "2,5 mL (50 mg), 3 vezes ao dia — dose máxima diária 150 mg (~7–10 kg, aprox. 6–12 meses)"
+              "texto": "2,5 mL (50 mg), 3 vezes ao dia; dose máxima diária 150 mg (~7 a 10 kg, aprox. 6 a 12 meses)"
             },
             {
               "pesoMaxKg": 14.5,
-              "texto": "2,5 mL (50 mg), 3 a 4 vezes ao dia — dose máxima diária 200 mg (~10–14,5 kg, aprox. 1–2 anos)"
+              "texto": "2,5 mL (50 mg), 3 a 4 vezes ao dia; dose máxima diária 200 mg (~10 a 14,5 kg, aprox. 1 a 2 anos)"
             },
             {
               "pesoMaxKg": 25,
-              "texto": "5 mL (100 mg), 3 a 4 vezes ao dia — dose máxima diária 400 mg (~14,5–25 kg, aprox. 3–7 anos)"
+              "texto": "5 mL (100 mg), 3 a 4 vezes ao dia; dose máxima diária 400 mg (~14,5 a 25 kg, aprox. 3 a 7 anos)"
             },
             {
               "pesoMaxKg": 40,
-              "texto": "10 mL (200 mg), 3 a 4 vezes ao dia — dose máxima diária 800 mg (~25–40 kg, aprox. 8–12 anos)"
+              "texto": "10 mL (200 mg), 3 a 4 vezes ao dia; dose máxima diária 800 mg (~25 a 40 kg, aprox. 8 a 12 anos)"
             },
             {
               "pesoMaxKg": 9999,
-              "texto": "10 mL (200 mg) em dose única, ou 20 mL (400 mg) em dose única, ou 3 vezes ao dia — dose diária total não deve exceder 1.200 mg (uso adulto/adolescente ≥12 anos, ~≥40 kg)"
+              "texto": "10 mL (200 mg) em dose única, ou 20 mL (400 mg) em dose única, ou 3 vezes ao dia; dose diária total não deve exceder 1.200 mg (uso adulto/adolescente ≥12 anos, ~≥40 kg)"
             }
           ]
         },
@@ -258,11 +258,11 @@
             {
               "idadeMaxMeses": 143,
               "alerta": true,
-              "texto": "Comprimido revestido 400 mg: uso pediátrico não recomendado para menores de 12 anos, conforme bula (DALSY®) — usar a suspensão oral 20 mg/mL ou a solução em gotas para essa faixa etária."
+              "texto": "Comprimido revestido 400 mg: uso pediátrico não recomendado para menores de 12 anos, conforme bula (DALSY®); usar a suspensão oral 20 mg/mL ou a solução em gotas para essa faixa etária."
             },
             {
               "idadeMaxMeses": 9999,
-              "texto": "1 comprimido (400 mg), em dose única ou até 3 vezes ao dia, com intervalo de 4 a 6 horas entre doses — dose diária total não deve exceder 1.200 mg (DALSY®, a partir de 12 anos/~40 kg)."
+              "texto": "1 comprimido (400 mg), em dose única ou até 3 vezes ao dia, com intervalo de 4 a 6 horas entre doses; dose diária total não deve exceder 1.200 mg (DALSY®, a partir de 12 anos/~40 kg)."
             }
           ]
         },
@@ -276,23 +276,23 @@
             {
               "idadeMaxMeses": 143,
               "alerta": true,
-              "texto": "Comprimido 600 mg: uso exclusivamente adulto, sem indicação pediátrica em bula — para menores de 12 anos, usar a suspensão oral ou a solução em gotas."
+              "texto": "Comprimido 600 mg: uso exclusivamente adulto, sem indicação pediátrica em bula; para menores de 12 anos, usar a suspensão oral ou a solução em gotas."
             },
             {
               "idadeMaxMeses": 9999,
-              "texto": "600 mg, por via oral, 3 a 4 vezes ao dia — dose diária total não deve exceder 3.200 mg (genérico GEOLAB)."
+              "texto": "600 mg, por via oral, 3 a 4 vezes ao dia; dose diária total não deve exceder 3.200 mg (genérico GEOLAB)."
             }
           ]
         }
       ],
       "observacoesExtras": [
         "Evitar em desidratação, varicela e suspeita de dengue, pelo risco de sangramento.",
-        "Suspensão oral 20 mg/mL (DALSY®): a partir de 07/11/2026 a dose pediátrica passou a seguir a tabela por faixa de peso da própria bula (dose fixa por faixa, 3 a 4 vezes ao dia), em vez do cálculo contínuo de 5–10 mg/kg/dose usado anteriormente — a tabela da bula resulta em doses diárias máximas mais baixas que o cálculo contínuo para crianças abaixo de 8 anos (ex.: teto de 400 mg/dia dos 14,5 aos 25 kg, contra até 800 mg/dia pelo cálculo anterior). A bula contraindica o uso em menores de 6 meses OU com peso inferior a 5 kg (este piso de peso ainda não é verificado automaticamente pela calculadora — conferir manualmente).",
-        "Comprimido revestido 400 mg (DALSY®) não é recomendado para menores de 12 anos; comprimido 600 mg (genérico GEOLAB) não tem indicação pediátrica em bula — ambos exibem alerta de restrição etária.",
+        "Suspensão oral 20 mg/mL (DALSY®): a partir de 07/11/2026 a dose pediátrica passou a seguir a tabela por faixa de peso da própria bula (dose fixa por faixa, 3 a 4 vezes ao dia), em vez do cálculo contínuo de 5 a 10 mg/kg/dose usado anteriormente; a tabela da bula resulta em doses diárias máximas mais baixas que o cálculo contínuo para crianças abaixo de 8 anos (ex.: teto de 400 mg/dia dos 14,5 aos 25 kg, contra até 800 mg/dia pelo cálculo anterior). A bula contraindica o uso em menores de 6 meses OU com peso inferior a 5 kg (este piso de peso ainda não é verificado automaticamente pela calculadora; conferir manualmente).",
+        "Comprimido revestido 400 mg (DALSY®) não é recomendado para menores de 12 anos; comprimido 600 mg (genérico GEOLAB) não tem indicação pediátrica em bula; ambos exibem alerta de restrição etária.",
         "A dose máxima diária de adulto varia conforme o produto/apresentação: 1.200 mg/dia para o comprimido 400 mg e a suspensão 20 mg/mL (DALSY®); 3.200 mg/dia para o comprimido 600 mg genérico (GEOLAB) e para as soluções em gotas (dose mais alta, de uso sob orientação médica/anti-inflamatória). Usar o teto correspondente à apresentação realmente dispensada.",
-        "Gotas (100 mg/mL e 50 mg/mL): dados mantidos conforme verificação em bula de rodada anterior — nenhuma bula de gotas foi reenviada nesta reconciliação (07/11/2026)."
+        "Gotas (100 mg/mL e 50 mg/mL): dados mantidos conforme verificação em bula de rodada anterior; nenhuma bula de gotas foi reenviada nesta reconciliação (07/11/2026)."
       ],
-      "fonte": "Bula do fabricante — solução oral (gotas) Ibuprofeno 100 mg/mL e 50 mg/mL (dados fornecidos e revisados pelo farmacêutico responsável pela base, rodada anterior) / bula profissional DALSY® suspensão oral 20 mg/mL e comprimido revestido 400 mg (Abbott Laboratórios do Brasil Ltda., Registro MS 1.0553.0318, aprovada pela ANVISA em 10/11/2016) / bula profissional Ibuprofeno 600 mg comprimido revestido genérico (GEOLAB Indústria Farmacêutica, Registro MS 1.5423.0227) — bulas enviadas pelo usuário (farmacêutico responsável pela base) e conferidas diretamente em 07/11/2026.",
+      "fonte": "Bula do fabricante, solução oral (gotas) Ibuprofeno 100 mg/mL e 50 mg/mL (dados fornecidos e revisados pelo farmacêutico responsável pela base, rodada anterior) / bula profissional DALSY® suspensão oral 20 mg/mL e comprimido revestido 400 mg (Abbott Laboratórios do Brasil Ltda., Registro MS 1.0553.0318, aprovada pela ANVISA em 10/11/2016) / bula profissional Ibuprofeno 600 mg comprimido revestido genérico (GEOLAB Indústria Farmacêutica, Registro MS 1.5423.0227), bulas enviadas pelo usuário (farmacêutico responsável pela base) e conferidas diretamente em 07/11/2026.",
       "nomesComerciais": [
         "Advil",
         "Alivium",
@@ -314,8 +314,8 @@
       },
       "doseMaximaDiaAdultoMg": 3200,
       "fontesAdulto": [
-        "Bula DALSY® (comprimido revestido 400 mg e suspensão oral 20 mg/mL): dose de 400 mg por administração (1 comprimido, ou 10–20 mL), dose única ou até 3x/dia, intervalo de 4–6h, dose diária total não deve exceder 1.200 mg — uso a partir de 12 anos (~40 kg).",
-        "Bula Ibuprofeno 600 mg comprimido revestido genérico (GEOLAB): dose de 600 mg, 3 a 4 vezes ao dia, dose diária total não deve exceder 3.200 mg — uso exclusivamente adulto, sem indicação pediátrica em bula."
+        "Bula DALSY® (comprimido revestido 400 mg e suspensão oral 20 mg/mL): dose de 400 mg por administração (1 comprimido, ou 10 a 20 mL), dose única ou até 3x/dia, intervalo de 4 a 6h, dose diária total não deve exceder 1.200 mg; uso a partir de 12 anos (~40 kg).",
+        "Bula Ibuprofeno 600 mg comprimido revestido genérico (GEOLAB): dose de 600 mg, 3 a 4 vezes ao dia, dose diária total não deve exceder 3.200 mg; uso exclusivamente adulto, sem indicação pediátrica em bula."
       ],
       "entrada": {
         "adulto": {
@@ -358,12 +358,12 @@
         }
       ],
       "observacoesExtras": [
-        "Naproxeno (base) — NÃO confundir com naproxeno sódico (275/550 mg, ver item próprio): 275 mg de naproxeno sódico equivalem a 250 mg de naproxeno.",
-        "Uso pediátrico em bula apenas para artrite reumatoide juvenil: 10 mg/kg/dia em 2 tomadas (12/12 h). Só há comprimidos de 250/500 mg no mercado — conferir se a dose calculada é viável com a apresentação.",
-        "Adultos (bula NAPROSYN®/genéricos): 250 a 500 mg 2x/dia, ou 500 a 1000 mg em dose única diária; esquemas de gota aguda, enxaqueca e dismenorreia usam dose inicial maior — a dose total diária não deve exceder 1250 mg nessas indicações.",
+        "Naproxeno (base): NÃO confundir com naproxeno sódico (275/550 mg, ver item próprio): 275 mg de naproxeno sódico equivalem a 250 mg de naproxeno.",
+        "Uso pediátrico em bula apenas para artrite reumatoide juvenil: 10 mg/kg/dia em 2 tomadas (12/12 h). Só há comprimidos de 250/500 mg no mercado; conferir se a dose calculada é viável com a apresentação.",
+        "Adultos (bula NAPROSYN®/genéricos): 250 a 500 mg 2x/dia, ou 500 a 1000 mg em dose única diária; esquemas de gota aguda, enxaqueca e dismenorreia usam dose inicial maior; a dose total diária não deve exceder 1250 mg nessas indicações.",
         "Não usar por mais de 10 dias consecutivos sem orientação médica."
       ],
-      "fonte": "Bula ANVISA — NAPROSYN® (naproxeno) 250/500 mg; naproxeno genérico",
+      "fonte": "Bula ANVISA: NAPROSYN® (naproxeno) 250/500 mg; naproxeno genérico",
       "nomesComerciais": [
         "Naprosyn",
         "Naxotec",
@@ -380,7 +380,7 @@
       },
       "doseMaximaDiaAdultoMg": 1000,
       "fontesAdulto": [
-        "Bula NAPROSYN® (naproxeno) comprimidos 250 mg e 500 mg: 250 mg ou 500 mg duas vezes ao dia, ou 500–1000 mg em dose única diária; dose total diária não deve exceder 1250 mg (gota aguda/dismenorreia)."
+        "Bula NAPROSYN® (naproxeno) comprimidos 250 mg e 500 mg: 250 mg ou 500 mg duas vezes ao dia, ou 500 a 1000 mg em dose única diária; dose total diária não deve exceder 1250 mg (gota aguda/dismenorreia)."
       ],
       "entrada": {
         "adulto": {
@@ -410,11 +410,11 @@
             {
               "idadeMaxMeses": 143,
               "alerta": true,
-              "texto": "Menores de 12 anos: uso somente com orientação médica, conforme bula (FLANAX®) — não há posologia pediátrica de venda livre."
+              "texto": "Menores de 12 anos: uso somente com orientação médica, conforme bula (FLANAX®); não há posologia pediátrica de venda livre."
             },
             {
               "idadeMaxMeses": 9999,
-              "texto": "1 comprimido (275 mg), 1 a 2 vezes ao dia — não exceder 550 mg em 24 horas, salvo prescrição médica."
+              "texto": "1 comprimido (275 mg), 1 a 2 vezes ao dia; não exceder 550 mg em 24 horas, salvo prescrição médica."
             }
           ]
         },
@@ -427,21 +427,21 @@
             {
               "idadeMaxMeses": 143,
               "alerta": true,
-              "texto": "Menores de 12 anos: uso somente com orientação médica, conforme bula — usar outra opção pediátrica."
+              "texto": "Menores de 12 anos: uso somente com orientação médica, conforme bula; usar outra opção pediátrica."
             },
             {
               "idadeMaxMeses": 9999,
-              "texto": "1 comprimido (550 mg), 1 vez ao dia — não exceder 550 mg em 24 horas, salvo prescrição médica."
+              "texto": "1 comprimido (550 mg), 1 vez ao dia; não exceder 550 mg em 24 horas, salvo prescrição médica."
             }
           ]
         }
       ],
       "observacoesExtras": [
-        "Naproxeno sódico — NÃO confundir com naproxeno base (250/500 mg, ver item próprio): 275 mg de naproxeno sódico = 250 mg de naproxeno; 550 mg = 500 mg.",
+        "Naproxeno sódico: NÃO confundir com naproxeno base (250/500 mg, ver item próprio): 275 mg de naproxeno sódico = 250 mg de naproxeno; 550 mg = 500 mg.",
         "Bula FLANAX® (venda livre): 275 mg 1 a 2 vezes ao dia ou 550 mg 1 vez ao dia; a dose diária de 550 mg não deve ser excedida, salvo prescrição médica. Não usar por mais de 10 dias consecutivos sem orientação médica.",
-        "Cada comprimido de 275 mg contém 25 mg de sódio (550 mg: 50 mg) — considerar em dieta com restrição de sódio."
+        "Cada comprimido de 275 mg contém 25 mg de sódio (550 mg: 50 mg); considerar em dieta com restrição de sódio."
       ],
-      "fonte": "Bula ANVISA — FLANAX® (naproxeno sódico) 275/550 mg; naproxeno sódico genérico",
+      "fonte": "Bula ANVISA: FLANAX® (naproxeno sódico) 275/550 mg; naproxeno sódico genérico",
       "nomesComerciais": [
         "Flanax"
       ],
@@ -456,7 +456,7 @@
       },
       "doseMaximaDiaAdultoMg": 550,
       "fontesAdulto": [
-        "Bula FLANAX® (naproxeno sódico) 275 mg e 550 mg, Bayer: 275 mg 1–2x/dia ou 550 mg 1x/dia; não exceder 550 mg/dia salvo prescrição médica."
+        "Bula FLANAX® (naproxeno sódico) 275 mg e 550 mg, Bayer: 275 mg 1 a 2x/dia ou 550 mg 1x/dia; não exceder 550 mg/dia salvo prescrição médica."
       ],
       "entrada": {
         "adulto": {
@@ -506,9 +506,9 @@
         }
       ],
       "observacoesExtras": [
-        "Em otite média aguda, doses de 80-90 mg/kg/dia podem ser indicadas — confirmar protocolo.",
+        "Em otite média aguda, doses de 80-90 mg/kg/dia podem ser indicadas; confirmar protocolo.",
         "Bula (atualização): dose máxima pediátrica de 150 mg/kg/dia (não se aplica na prática dentro da faixa <40 kg, cujo teto natural pela fórmula de 50 mg/kg/dia é 2.000 mg/dia aos 40 kg); crianças >40 kg podem usar posologia de adulto (250-500 mg VO a cada 8 horas).",
-        "Bula (atualização): esquema alternativo de adulto — 875 mg VO a cada 12 horas (1.750 mg/dia), dentro do teto de 3 g/dia. Profilaxia de endocardite bacteriana: 2 g VO em dose única, 1 hora antes do procedimento (não calculado automaticamente)."
+        "Bula (atualização): esquema alternativo de adulto; 875 mg VO a cada 12 horas (1.750 mg/dia), dentro do teto de 3 g/dia. Profilaxia de endocardite bacteriana: 2 g VO em dose única, 1 hora antes do procedimento (não calculado automaticamente)."
       ],
       "fonte": "Bula ANVISA / SBP",
       "nomesComerciais": [
@@ -531,10 +531,10 @@
       },
       "doseMaximaDiaAdultoMg": 3000,
       "fontesAdulto": [
-        "Bula ANVISA — Amoxil (cápsulas), GSK Brasil, profissional de saúde",
-        "Bula ANVISA — Amoxil (pó para suspensão oral), GSK Brasil, 10/2025",
+        "Bula ANVISA: Amoxil (cápsulas), GSK Brasil, profissional de saúde",
+        "Bula ANVISA: Amoxil (pó para suspensão oral), GSK Brasil, 10/2025",
         "Drugs.com Amoxicillin Dosage Guide",
-        "Bula ANVISA — atualização de posologia fornecida pelo usuário (29/09/2026)"
+        "Bula ANVISA: atualização de posologia fornecida pelo usuário (29/09/2026)"
       ],
       "entrada": {
         "adulto": {
@@ -553,7 +553,7 @@
       "categoria": "Antibióticos",
       "doseBase": {
         "tipo": "ver_formulacoes",
-        "_nota": "Cada formulação abaixo calcula com a fórmula mg/kg própria da sua bula (proporção e fracionamento diferem entre as apresentações) — este doseBase não é usado pelo motor."
+        "_nota": "Cada formulação abaixo calcula com a fórmula mg/kg própria da sua bula (proporção e fracionamento diferem entre as apresentações); este doseBase não é usado pelo motor."
       },
       "idadeMinimaMeses": 2,
       "bloquearAbaixoIdadeMinima": true,
@@ -572,7 +572,7 @@
               "mgPorKgMax": 70,
               "fracionamento": 2,
               "frequenciaTexto": "de 12 em 12 horas",
-              "descricao": "adultos e crianças a partir de 2 meses — 25–45 mg/kg/dia para infecções leves/moderadas, 45–70 mg/kg/dia para infecções mais graves"
+              "descricao": "adultos e crianças a partir de 2 meses; 25 a 45 mg/kg/dia para infecções leves/moderadas, 45 a 70 mg/kg/dia para infecções mais graves"
             }
           ]
         },
@@ -589,13 +589,13 @@
               "mgPorKgMax": 60,
               "fracionamento": 3,
               "frequenciaTexto": "de 8 em 8 horas",
-              "descricao": "adultos e crianças a partir de 2 meses — 20–40 mg/kg/dia para infecções leves/moderadas, 40–60 mg/kg/dia para infecções mais graves"
+              "descricao": "adultos e crianças a partir de 2 meses; 20 a 40 mg/kg/dia para infecções leves/moderadas, 40 a 60 mg/kg/dia para infecções mais graves"
             }
           ]
         },
         {
           "tipo": "liquido",
-          "rotulo": "Clavulin ES 600 mg + 42,9 mg/5 mL (120 mg/mL) — otite média aguda recorrente/persistente",
+          "rotulo": "Clavulin ES 600 mg + 42,9 mg/5 mL (120 mg/mL); otite média aguda recorrente/persistente",
           "viaTexto": "via oral, de 12 em 12 horas, por 10 dias",
           "concentracaoMgMl": 120,
           "apresentacaoTexto": "frasco com 50 ou 100 mL após reconstituição + seringa dosadora",
@@ -610,7 +610,7 @@
               "mgPorKg": 90,
               "fracionamento": 2,
               "frequenciaTexto": "de 12 em 12 horas",
-              "descricao": "pediátrico a partir de 3 meses, otite média aguda recorrente/persistente — sem dados de uso acima de 40 kg nem em adultos (conferir peso manualmente)"
+              "descricao": "pediátrico a partir de 3 meses, otite média aguda recorrente/persistente; sem dados de uso acima de 40 kg nem em adultos (conferir peso manualmente)"
             }
           ]
         },
@@ -624,7 +624,7 @@
             {
               "idadeMaxMeses": 143,
               "alerta": true,
-              "texto": "Comprimido 500 mg + 125 mg: uso a partir de 12 anos — ou a partir de 40 kg, mesmo abaixo de 12 anos, conforme bula — para crianças menores, usar uma das suspensões orais."
+              "texto": "Comprimido 500 mg + 125 mg: uso a partir de 12 anos, ou a partir de 40 kg, mesmo abaixo de 12 anos, conforme bula, para crianças menores, usar uma das suspensões orais."
             },
             {
               "idadeMaxMeses": 9999,
@@ -642,7 +642,7 @@
             {
               "idadeMaxMeses": 143,
               "alerta": true,
-              "texto": "Comprimido 875 mg + 125 mg (BD): uso exclusivamente adulto, sem indicação pediátrica em bula — para crianças, usar o comprimido 500 mg + 125 mg (a partir de 12 anos/40 kg) ou uma das suspensões orais."
+              "texto": "Comprimido 875 mg + 125 mg (BD): uso exclusivamente adulto, sem indicação pediátrica em bula; para crianças, usar o comprimido 500 mg + 125 mg (a partir de 12 anos/40 kg) ou uma das suspensões orais."
             },
             {
               "idadeMaxMeses": 9999,
@@ -652,15 +652,15 @@
         }
       ],
       "observacoesExtras": [
-        "Dose calculada com base no componente amoxicilina (mg/kg se refere à amoxicilina, não ao ácido clavulânico) — conferir a proporção de cada apresentação antes de trocar uma pela outra: elas não são equivalentes em ácido clavulânico por mg de amoxicilina.",
-        "Insuficiência renal (ajuste não calculado automaticamente pela calculadora — conferir manualmente): comprimido 875 mg + 125 mg — TFG ≥30 mL/min sem ajuste, TFG <30 mL/min uso não recomendado. Comprimido 500 mg + 125 mg e suspensão 250 mg + 62,5 mg/5 mL (mesma proporção 4:1) — adultos: insuficiência leve sem ajuste, moderada 1 comprimido 500+125mg 12/12h, grave não recomendado; crianças: insuficiência leve sem ajuste, moderada 18,75 mg/kg 12/12h, grave 18,75 mg/kg em dose única diária (máx. 625 mg).",
-        "Comprimido 500 mg + 125 mg — infecções graves: a bula (genérico Ranbaxy) documenta a opção de aumentar a posologia, a critério médico, para até 50 mg/kg/dia divididos de 8 em 8 horas (dose usual equivalente a 25 mg/kg/dia) — acima do regime fixo padrão de 1 comprimido 3x/dia calculado por esta ferramenta; não aplicado automaticamente ao cálculo, que mantém o regime fixo usual como padrão.",
+        "Dose calculada com base no componente amoxicilina (mg/kg se refere à amoxicilina, não ao ácido clavulânico); conferir a proporção de cada apresentação antes de trocar uma pela outra: elas não são equivalentes em ácido clavulânico por mg de amoxicilina.",
+        "Insuficiência renal (ajuste não calculado automaticamente pela calculadora, conferir manualmente): comprimido 875 mg + 125 mg, TFG ≥30 mL/min sem ajuste, TFG <30 mL/min uso não recomendado. Comprimido 500 mg + 125 mg e suspensão 250 mg + 62,5 mg/5 mL (mesma proporção 4:1); adultos: insuficiência leve sem ajuste, moderada 1 comprimido 500+125mg 12/12h, grave não recomendado; crianças: insuficiência leve sem ajuste, moderada 18,75 mg/kg 12/12h, grave 18,75 mg/kg em dose única diária (máx. 625 mg).",
+        "Comprimido 500 mg + 125 mg, infecções graves: a bula (genérico Ranbaxy) documenta a opção de aumentar a posologia, a critério médico, para até 50 mg/kg/dia divididos de 8 em 8 horas (dose usual equivalente a 25 mg/kg/dia), acima do regime fixo padrão de 1 comprimido 3x/dia calculado por esta ferramenta; não aplicado automaticamente ao cálculo, que mantém o regime fixo usual como padrão.",
         "Insuficiência hepática: cautela e monitorização da função hepática em todas as apresentações; dados insuficientes em bula para recomendação específica de dose.",
         "Tratamento não deve ultrapassar 14 dias sem revisão médica, em qualquer apresentação oral.",
-        "Suspensão BD 400+57 mg/5 mL contém 2 mg de aspartamo por dose de 5 mL; Clavulin ES contém 7 mg de aspartamo por dose de 5 mL — cautela em pacientes fenilcetonúricos (fonte de fenilalanina).",
-        "Via intravenosa (Clavulin®, 500 mg+100 mg ou 1 g+200 mg — uso restrito a hospitais, não contemplada nesta calculadora): adultos e ≥12 anos — 1,2 g de 8/8h; crianças de 3 meses a 12 anos — 30 mg/kg de 8/8h; crianças de 0 a 3 meses (prematuros/RN) — 30 mg/kg de 12/12h."
+        "Suspensão BD 400+57 mg/5 mL contém 2 mg de aspartamo por dose de 5 mL; Clavulin ES contém 7 mg de aspartamo por dose de 5 mL; cautela em pacientes fenilcetonúricos (fonte de fenilalanina).",
+        "Via intravenosa (Clavulin®, 500 mg+100 mg ou 1 g+200 mg, uso restrito a hospitais, não contemplada nesta calculadora): adultos e ≥12 anos, 1,2 g de 8/8h; crianças de 3 meses a 12 anos, 30 mg/kg de 8/8h; crianças de 0 a 3 meses (prematuros/RN), 30 mg/kg de 12/12h."
       ],
-      "fonte": "Bula profissional Clavulin® BD comprimidos 875 mg+125 mg (GSK, MS 1.0107.0076) / bula profissional amoxicilina+clavulanato 875 mg+125 mg comprimidos, genérico EMS (MS 1.0235.0845), genérico Cellera/Delta (MS 1.0440.0203) e genérico Ranbaxy (MS 1.2352.0273) / bula profissional Clavulin® comprimidos 500 mg+125 mg (GSK, MS 1.0107.0076) e genérico Ranbaxy (MS 1.2352.0273) / bula profissional Clavulin® BD suspensão 400 mg+57 mg/5 mL (GSK, MS 1.0107.0076), genérico Eurofarma (MS 1.0043.1067) e genérico Cellera/Delta (MS 1.0440.0202) / bula profissional amoxicilina+clavulanato suspensão 250 mg+62,5 mg/5 mL, genérico Sandoz (MS 1.0047.0431) / bula profissional Clavulin® ES suspensão 600 mg+42,9 mg/5 mL (GSK, MS 1.0107.0076) / bula profissional Clavulin® pó para solução injetável (GSK, MS 1.0107.0076) — bulas enviadas pelo usuário (farmacêutico responsável pela base) e conferidas diretamente em 08/11/2026.",
+      "fonte": "Bula profissional Clavulin® BD comprimidos 875 mg+125 mg (GSK, MS 1.0107.0076) / bula profissional amoxicilina+clavulanato 875 mg+125 mg comprimidos, genérico EMS (MS 1.0235.0845), genérico Cellera/Delta (MS 1.0440.0203) e genérico Ranbaxy (MS 1.2352.0273) / bula profissional Clavulin® comprimidos 500 mg+125 mg (GSK, MS 1.0107.0076) e genérico Ranbaxy (MS 1.2352.0273) / bula profissional Clavulin® BD suspensão 400 mg+57 mg/5 mL (GSK, MS 1.0107.0076), genérico Eurofarma (MS 1.0043.1067) e genérico Cellera/Delta (MS 1.0440.0202) / bula profissional amoxicilina+clavulanato suspensão 250 mg+62,5 mg/5 mL, genérico Sandoz (MS 1.0047.0431) / bula profissional Clavulin® ES suspensão 600 mg+42,9 mg/5 mL (GSK, MS 1.0107.0076) / bula profissional Clavulin® pó para solução injetável (GSK, MS 1.0107.0076); bulas enviadas pelo usuário (farmacêutico responsável pela base) e conferidas diretamente em 08/11/2026.",
       "nomesComerciais": [
         "Clavulin",
         "Clavulin BD",
@@ -672,8 +672,8 @@
         "Lânico"
       ],
       "fontesAdulto": [
-        "Comprimido 875 mg+125 mg: Clavulin BD (GSK, MS 1.0107.0076), genérico EMS (MS 1.0235.0845), genérico Cellera/Delta (MS 1.0440.0203) e genérico Aché (MS 1.0573.0535) — uso adulto, 1 comprimido 2x/dia, idêntico entre referência e os três genéricos conferidos.",
-        "Comprimido 500 mg+125 mg: Clavulin (GSK, MS 1.0107.0076) e genérico Ranbaxy (MS 1.2352.0273) — uso a partir de 12 anos/40 kg, 1 comprimido 3x/dia, idêntico entre referência e genérico; o genérico Ranbaxy documenta ainda a opção de escalonamento para infecções graves (até 50 mg/kg/dia, 8/8h — ver observacoesExtras)."
+        "Comprimido 875 mg+125 mg: Clavulin BD (GSK, MS 1.0107.0076), genérico EMS (MS 1.0235.0845), genérico Cellera/Delta (MS 1.0440.0203) e genérico Aché (MS 1.0573.0535); uso adulto, 1 comprimido 2x/dia, idêntico entre referência e os três genéricos conferidos.",
+        "Comprimido 500 mg+125 mg: Clavulin (GSK, MS 1.0107.0076) e genérico Ranbaxy (MS 1.2352.0273), uso a partir de 12 anos/40 kg, 1 comprimido 3x/dia, idêntico entre referência e genérico; o genérico Ranbaxy documenta ainda a opção de escalonamento para infecções graves (até 50 mg/kg/dia, 8/8h, ver observacoesExtras)."
       ],
       "entrada": {
         "adulto": {
@@ -717,7 +717,7 @@
       ],
       "observacoesExtras": [
         "Esquema clássico: 10 mg/kg no 1º dia, 5 mg/kg do 2º ao 5º dia (1x/dia). Cálculo refere-se ao 1º dia.",
-        "Bula (atualização): indicação de DST (Chlamydia trachomatis, Neisseria gonorrhoeae, cancro mole): 1 g VO em dose única (adultos) — não calculado automaticamente.",
+        "Bula (atualização): indicação de DST (Chlamydia trachomatis, Neisseria gonorrhoeae, cancro mole): 1 g VO em dose única (adultos); não calculado automaticamente.",
         "Via endovenosa disponível como alternativa à via oral no esquema de 3 dias (mesma dose), não contemplada nesta calculadora."
       ],
       "fonte": "Bula ANVISA / SBP",
@@ -739,8 +739,8 @@
       },
       "doseMaximaDiaAdultoMg": 500,
       "fontesAdulto": [
-        "Bula ANVISA — Azitromicina di-hidratada (suspensão oral), Eurofarma",
-        "Medscape — Zithromax (azithromycin) dosing"
+        "Bula ANVISA: Azitromicina di-hidratada (suspensão oral), Eurofarma",
+        "Medscape: Zithromax (azithromycin) dosing"
       ],
       "entrada": {
         "adulto": {
@@ -784,8 +784,8 @@
         }
       ],
       "observacoesExtras": [
-        "Bula (atualização): em quadros mais graves, a dose pode ser aumentada para 50-100 mg/kg/dia a cada 6 horas — porém a dose máxima diária permanece em 2 g/dia mesmo nesse esquema (confirmado em bula).",
-        "Profilaxia de endocardite bacteriana (adultos): 2 g VO em dose única, 1 hora antes do procedimento — não calculado automaticamente."
+        "Bula (atualização): em quadros mais graves, a dose pode ser aumentada para 50-100 mg/kg/dia a cada 6 horas, porém a dose máxima diária permanece em 2 g/dia mesmo nesse esquema (confirmado em bula).",
+        "Profilaxia de endocardite bacteriana (adultos): 2 g VO em dose única, 1 hora antes do procedimento; não calculado automaticamente."
       ],
       "fonte": "Bula ANVISA",
       "nomesComerciais": [
@@ -808,8 +808,8 @@
       },
       "doseMaximaDiaAdultoMg": 4000,
       "fontesAdulto": [
-        "Bula ANVISA — Cefalexina (genéricos), resumo mdsaude.com",
-        "Guia Farmacêutico Hospital Sírio-Libanês — Cefalexina"
+        "Bula ANVISA: Cefalexina (genéricos), resumo mdsaude.com",
+        "Guia Farmacêutico Hospital Sírio-Libanês; Cefalexina"
       ],
       "entrada": {
         "adulto": {
@@ -854,9 +854,9 @@
       "observacoesExtras": [
         "Dose calculada com base no componente trimetoprima (TMP). Contraindicado abaixo de 2 meses.",
         "Bula (atualização): dose usual pediátrica por via oral revisada para 6 mg/kg/dia de TMP, fracionada a cada 12 horas.",
-        "Profilaxia de Pneumocystis jirovecii — adultos: 400 mg + 80 mg VO 1x/dia (80 mg/dia de TMP); crianças: 150 mg/m²/dia de TMP, fracionado em 2 doses, 3 dias consecutivos por semana (dose por superfície corporal — não calculada automaticamente).",
-        "Nocardiose (adultos): 800 mg + 160 mg VO a cada 6-8 horas por cerca de 3 meses — regime prolongado de alta dose, não calculado automaticamente.",
-        "Meningite (via endovenosa, adultos e crianças): 10-20 mg/kg/dia de TMP, fracionado a cada 6-12 horas — via não contemplada nesta calculadora."
+        "Profilaxia de Pneumocystis jirovecii, adultos: 400 mg + 80 mg VO 1x/dia (80 mg/dia de TMP); crianças: 150 mg/m²/dia de TMP, fracionado em 2 doses, 3 dias consecutivos por semana (dose por superfície corporal, não calculada automaticamente).",
+        "Nocardiose (adultos): 800 mg + 160 mg VO a cada 6-8 horas por cerca de 3 meses; regime prolongado de alta dose, não calculado automaticamente.",
+        "Meningite (via endovenosa, adultos e crianças): 10-20 mg/kg/dia de TMP, fracionado a cada 6-12 horas; via não contemplada nesta calculadora."
       ],
       "fonte": "Bula ANVISA / SBP",
       "nomesComerciais": [
@@ -880,7 +880,7 @@
       "doseMaximaDiaAdultoMg": 320,
       "fontesAdulto": [
         "Drugs.com Sulfamethoxazole/Trimethoprim Dosage Guide",
-        "Bula ANVISA — Bactrim/Bactrim F, resumo mdsaude.com"
+        "Bula ANVISA: Bactrim/Bactrim F, resumo mdsaude.com"
       ],
       "entrada": {
         "adulto": {
@@ -948,8 +948,8 @@
       },
       "doseMaximaDiaAdultoMg": 10,
       "fontesAdulto": [
-        "Bula Loratadina 10 mg (Cimed) — bula do paciente, Drogasil: https://img.drogasil.com.br/raiadrogasil_bula/Loratadina-10mg-Cimed.pdf",
-        "Bula Loratadina EMS Xarope 1 mg/mL — Bulário Eletrônico ANVISA: https://bula-anvisa.s3.sa-east-1.amazonaws.com/1023505060013_paciente.pdf"
+        "Bula Loratadina 10 mg (Cimed): bula do paciente, Drogasil: https://img.drogasil.com.br/raiadrogasil_bula/Loratadina-10mg-Cimed.pdf",
+        "Bula Loratadina EMS Xarope 1 mg/mL; Bulário Eletrônico ANVISA: https://bula-anvisa.s3.sa-east-1.amazonaws.com/1023505060013_paciente.pdf"
       ],
       "entrada": {
         "adulto": {
@@ -1034,7 +1034,7 @@
       },
       "doseMaximaDiaAdultoMg": 10,
       "fontesAdulto": [
-        "Bula Zyrtec (cetirizina) — profissional de saúde, GSK Brasil: https://br.gsk.com/media/41bpfefc/zyrtec.pdf"
+        "Bula Zyrtec (cetirizina): profissional de saúde, GSK Brasil: https://br.gsk.com/media/41bpfefc/zyrtec.pdf"
       ],
       "entrada": {
         "adulto": {
@@ -1073,12 +1073,12 @@
       "formulacoes": [
         {
           "tipo": "gotas",
-          "rotulo": "Solução oral gotas 2,8 mg/mL (0,1 mg/gota) — apresentação concentrada",
+          "rotulo": "Solução oral gotas 2,8 mg/mL (0,1 mg/gota); apresentação concentrada",
           "viaTexto": "via oral a cada 8 horas",
           "mgPorGota": 0.1,
           "apresentacaoTexto": "frasco gotejador",
           "restricoes": [
-            "ATENÇÃO: não confundir com a solução/xarope 0,4 mg/mL do SUS — a solução de 2,8 mg/mL é sete vezes mais concentrada. Conferir sempre o rótulo antes de orientar a posologia em gotas."
+            "ATENÇÃO: não confundir com a solução/xarope 0,4 mg/mL do SUS; a solução de 2,8 mg/mL é sete vezes mais concentrada. Conferir sempre o rótulo antes de orientar a posologia em gotas."
           ]
         },
         {
@@ -1097,8 +1097,8 @@
         }
       ],
       "observacoesExtras": [
-        "Efeito sedativo (anti-histamínico de 1ª geração) — orientar sobre sonolência.",
-        "Bula POLARAMINE®: gotas 2,8 mg/mL (28 gotas/mL = 0,1 mg/gota) — 2 a 6 anos: 5 gotas ou 1 gota/2 kg, 3x/dia (máx. 3 mg/dia = 30 gotas); 6 a 12 anos: 10 gotas ou 1 gota/2 kg, 3x/dia (máx. 6 mg/dia = 60 gotas); > 12 anos: 20 gotas 3–4x/dia (máx. 12 mg/dia).",
+        "Efeito sedativo (anti-histamínico de 1ª geração); orientar sobre sonolência.",
+        "Bula POLARAMINE®: gotas 2,8 mg/mL (28 gotas/mL = 0,1 mg/gota); 2 a 6 anos: 5 gotas ou 1 gota/2 kg, 3x/dia (máx. 3 mg/dia = 30 gotas); 6 a 12 anos: 10 gotas ou 1 gota/2 kg, 3x/dia (máx. 6 mg/dia = 60 gotas); > 12 anos: 20 gotas 3 a 4x/dia (máx. 12 mg/dia).",
         "Tetos diários por idade aplicados no cálculo conforme bula Polaramine: 2 a 6 anos, 3 mg/dia; 6 a 12 anos, 6 mg/dia; acima de 12 anos, 12 mg/dia. Solução 0,4 mg/mL: 2 a 6 anos 1,25 mL 3x/dia; 6 a 12 anos 2,5 mL 3x/dia."
       ],
       "fonte": "Bula profissional POLARAMINE (maleato de dexclorfeniramina), Cosmed, publicada em 03/12/2025 (Bulário Eletrônico ANVISA, consultado em 26/11/2026)",
@@ -1120,7 +1120,7 @@
       },
       "doseMaximaDiaAdultoMg": 12,
       "fontesAdulto": [
-        "Bula Polaramine (maleato de dexclorfeniramina) comprimido/gotas/xarope — Hypera, Drogasil: https://img.drogasil.com.br/raiadrogasil_bula/Polaramine-Hypera.pdf"
+        "Bula Polaramine (maleato de dexclorfeniramina) comprimido/gotas/xarope; Hypera, Drogasil: https://img.drogasil.com.br/raiadrogasil_bula/Polaramine-Hypera.pdf"
       ],
       "entrada": {
         "adulto": {
@@ -1181,7 +1181,7 @@
         }
       ],
       "observacoesExtras": [
-        "Sedativo — cautela em associação com outros depressores do SNC."
+        "Sedativo: cautela em associação com outros depressores do SNC."
       ],
       "fonte": "Bula ANVISA",
       "nomesComerciais": [
@@ -1202,8 +1202,8 @@
       },
       "doseMaximaDiaAdultoMg": 100,
       "fontesAdulto": [
-        "Bula Hixizine (dicloridrato de hidroxizina) — profissional de saúde, Theraskin: https://theraskin.com.br/wp-content/uploads/2022/07/Hixizine_Bula_Profissional.pdf",
-        "Drugs.com — Hydroxyzine Dosage Guide (conferência cruzada): https://www.drugs.com/dosage/hydroxyzine.html"
+        "Bula Hixizine (dicloridrato de hidroxizina); profissional de saúde, Theraskin: https://theraskin.com.br/wp-content/uploads/2022/07/Hixizine_Bula_Profissional.pdf",
+        "Drugs.com; Hydroxyzine Dosage Guide (conferência cruzada): https://www.drugs.com/dosage/hydroxyzine.html"
       ],
       "entrada": {
         "adulto": {
@@ -1226,7 +1226,7 @@
       "formulacoes": [
         {
           "tipo": "liquido",
-          "rotulo": "Solução oral 15 mg/5 mL - Xarope",
+          "rotulo": "Solução oral 15 mg/5 mL: Xarope",
           "viaTexto": "via oral, conforme faixa etária",
           "concentracaoMgMl": 3,
           "apresentacaoTexto": "frasco com 100 mL",
@@ -1251,7 +1251,7 @@
         },
         {
           "tipo": "liquido",
-          "rotulo": "Solução oral 30 mg/5 mL - Xarope",
+          "rotulo": "Solução oral 30 mg/5 mL: Xarope",
           "viaTexto": "via oral, conforme faixa etária",
           "concentracaoMgMl": 6,
           "apresentacaoTexto": "frasco com 100 mL",
@@ -1275,7 +1275,7 @@
           "faixasTexto": [
             {
               "idadeMaxMeses": 144,
-              "texto": "Não indicado até os 12 anos — usar apresentação líquida"
+              "texto": "Não indicado até os 12 anos: usar apresentação líquida"
             },
             {
               "idadeMaxMeses": 9999,
@@ -1288,14 +1288,26 @@
           "rotulo": "Solução inalatória 7,5 mg/mL",
           "viaTexto": "via inalatória, em 1 a 2 inalações por dia",
           "concentracaoMgMl": 7.5,
-          "apresentacaoTexto": "administrar 2 a 3 mL por inalação",
+          "apresentacaoTexto": "frasco com solução 7,5 mg/mL",
           "restricoes": [
             "Uso menos comum na prática brasileira atual; confirmar disponibilidade do nebulizador/apresentação antes de orientar."
+          ],
+          "textoAdulto": "2 a 3 mL por inalação, 1 a 2x/dia",
+          "faixasTexto": [
+            {
+              "idadeMaxMeses": 144,
+              "alerta": true,
+              "texto": "Dose pediátrica da solução inalatória não cadastrada nesta calculadora: conferir a bula do produto."
+            },
+            {
+              "idadeMaxMeses": 9999,
+              "texto": "2 a 3 mL por inalação, 1 a 2x/dia"
+            }
           ]
         }
       ],
       "observacoesExtras": [
-        "A bula também permite calcular a dose do xarope pediátrico à razão de 0,5 mg de ambroxol por quilograma de peso corpóreo, 3 vezes ao dia — método alternativo ao cálculo por faixa etária usado nesta calculadora.",
+        "A bula também permite calcular a dose do xarope pediátrico à razão de 0,5 mg de ambroxol por quilograma de peso corpóreo, 3 vezes ao dia; método alternativo ao cálculo por faixa etária usado nesta calculadora.",
         "Conferido com a bula do cloridrato de ambroxol xarope 3 e 6 mg/mL (genérico Airela, 2026): doses por idade iguais às cadastradas; alternativa de cálculo de 0,5 mg/kg 3x/dia; abaixo de 2 anos, somente sob prescrição médica."
       ],
       "fonte": "Bula profissional cloridrato de ambroxol xarope, genérico Airela, publicada em 11/09/2026 (Bulário Eletrônico ANVISA, consultado em 26/11/2026)",
@@ -1318,8 +1330,8 @@
       },
       "doseMaximaDiaAdultoMg": 90,
       "fontesAdulto": [
-        "Bula ANVISA Cloridrato de Ambroxol (Farmace) — xarope adulto 6 mg/mL: 'Adultos e crianças acima de 12 anos: 5 mL por via oral, 3 vezes ao dia' (15 mL/dia = 90 mg/dia) — https://farmace.com.br/wp-content/uploads/2024/03/cloridrato_ambroxol_paciente.pdf",
-        "Bula Cloridrato de Ambroxol (Drogasil, xarope) — https://www.drogasil.com.br/bulas/cloridrato-de-ambroxol"
+        "Bula ANVISA Cloridrato de Ambroxol (Farmace), xarope adulto 6 mg/mL: 'Adultos e crianças acima de 12 anos: 5 mL por via oral, 3 vezes ao dia' (15 mL/dia = 90 mg/dia), https://farmace.com.br/wp-content/uploads/2024/03/cloridrato_ambroxol_paciente.pdf",
+        "Bula Cloridrato de Ambroxol (Drogasil, xarope); https://www.drogasil.com.br/bulas/cloridrato-de-ambroxol"
       ],
       "somenteIdade": true,
       "entrada": {
@@ -1343,7 +1355,7 @@
       "formulacoes": [
         {
           "tipo": "liquido",
-          "rotulo": "Solução oral 4 mg/5 mL - Xarope infantil",
+          "rotulo": "Solução oral 4 mg/5 mL: Xarope infantil",
           "viaTexto": "via oral, conforme faixa etária",
           "concentracaoMgMl": 0.8,
           "apresentacaoTexto": "frasco com 120 mL",
@@ -1351,7 +1363,7 @@
             {
               "idadeMaxMeses": 23,
               "alerta": true,
-              "texto": "Bula não estabelece dose para menores de 2 anos. Uso nessa faixa etária não deve ser feito sem avaliação médica individual — não há dose padronizada a calcular aqui."
+              "texto": "Bula não estabelece dose para menores de 2 anos. Uso nessa faixa etária não deve ser feito sem avaliação médica individual; não há dose padronizada a calcular aqui."
             },
             {
               "idadeMaxMeses": 71,
@@ -1393,7 +1405,7 @@
           "faixasTexto": [
             {
               "idadeMaxMeses": 144,
-              "texto": "Não indicado até os 12 anos — usar apresentação líquida"
+              "texto": "Não indicado até os 12 anos: usar apresentação líquida"
             },
             {
               "idadeMaxMeses": 9999,
@@ -1403,7 +1415,7 @@
         }
       ],
       "observacoesExtras": [
-        "Bula não estabelece dose para menores de 2 anos — a calculadora exibe um alerta nessa faixa etária em vez de uma dose calculada.",
+        "Bula não estabelece dose para menores de 2 anos; a calculadora exibe um alerta nessa faixa etária em vez de uma dose calculada.",
         "Uso em nebulização (diluído em SF) existe na literatura mas está fora do escopo desta calculadora, que cobre apenas a via oral.",
         "Conferido com a bula do cloridrato de bromexina xarope infantil 0,8 mg/mL e adulto 1,6 mg/mL (genérico Pharlab, 2026): doses por idade iguais às cadastradas; alternativa de 0,1 mg/kg 3x/dia. A tabela da bula cita 8 mg/dia para 2 a 6 anos, mas o esquema de 2,5 mL 3x/dia soma 6 mg/dia (mantido)."
       ],
@@ -1427,8 +1439,8 @@
       },
       "doseMaximaDiaAdultoMg": 24,
       "fontesAdulto": [
-        "Bula ANVISA Bisolvon (Sanofi) — 'Adultos e adolescentes acima de 12 anos: 5 mL (8 mg) [xarope adulto] ou 4 mL (8 mg) [gotas], 3 vezes ao dia' / 'Adultos e adolescentes acima de 12 anos: 24 mg/dia' — https://img.drogasil.com.br/raiadrogasil_bula/Bissolvon.pdf",
-        "Bula ANVISA (paciente) Cloridrato de Bromexina — https://bkt-prd-grupopanvel-datalake-documents.s3.amazonaws.com/bulas/anomesdia=20260129/codigo_item=95261/bula_paciente.pdf"
+        "Bula ANVISA Bisolvon (Sanofi), 'Adultos e adolescentes acima de 12 anos: 5 mL (8 mg) [xarope adulto] ou 4 mL (8 mg) [gotas], 3 vezes ao dia' / 'Adultos e adolescentes acima de 12 anos: 24 mg/dia', https://img.drogasil.com.br/raiadrogasil_bula/Bissolvon.pdf",
+        "Bula ANVISA (paciente) Cloridrato de Bromexina; https://bkt-prd-grupopanvel-datalake-documents.s3.amazonaws.com/bulas/anomesdia=20260129/codigo_item=95261/bula_paciente.pdf"
       ],
       "somenteIdade": true,
       "entrada": {
@@ -1464,7 +1476,7 @@
           "concentracaoMgMl": 1,
           "apresentacaoTexto": "frasco com 100 mL",
           "restricoes": [
-            "ALERTA ANVISA: risco de arritmia (prolongamento de QT) — avaliar criteriosamente em menores de 35 kg."
+            "ALERTA ANVISA: risco de arritmia (prolongamento de QT); avaliar criteriosamente em menores de 35 kg."
           ]
         },
         {
@@ -1480,7 +1492,7 @@
       ],
       "observacoesExtras": [
         "Confirmar indicação e restrições vigentes na bula atual antes de recomendar.",
-        "Bula (Motilium®/genéricos) — crianças < 35 kg: 0,25 mg/kg (0,25 mL/kg da suspensão 1 mg/mL) 3 vezes ao dia, 15–30 min antes das refeições, podendo uma dose ao deitar; não exceder 1 mg/kg/dia (máx. 35 mg/dia). Usar a menor dose eficaz pelo menor tempo."
+        "Bula (Motilium®/genéricos): crianças < 35 kg: 0,25 mg/kg (0,25 mL/kg da suspensão 1 mg/mL) 3 vezes ao dia, 15 a 30 min antes das refeições, podendo uma dose ao deitar; não exceder 1 mg/kg/dia (máx. 35 mg/dia). Usar a menor dose eficaz pelo menor tempo."
       ],
       "fonte": "Bula ANVISA (com nota de segurança) / SBP",
       "nomesComerciais": [
@@ -1499,8 +1511,8 @@
       "doseMaximaDiaAdultoMg": 30,
       "pesoCorteAdultoKg": 35,
       "fontesAdulto": [
-        "Bula profissional de saúde - domperidona suspensão oral 1 mg/mL, Eurofarma (bulas-hm.eurofarma.com.br)",
-        "ANVISA - Nota/alerta de segurança sobre domperidona e risco de prolongamento do intervalo QT/arritmia (revisão de segurança pós-2013, alinhada à revisão EMA 2014)"
+        "Bula profissional de saúde: domperidona suspensão oral 1 mg/mL, Eurofarma (bulas-hm.eurofarma.com.br)",
+        "ANVISA: Nota/alerta de segurança sobre domperidona e risco de prolongamento do intervalo QT/arritmia (revisão de segurança pós-2013, alinhada à revisão EMA 2014)"
       ],
       "entrada": {
         "adulto": {
@@ -1599,7 +1611,7 @@
       "doseMaximaDiaAdultoMg": 24,
       "fontesAdulto": [
         "Bula profissional Cloridrato de Ondansetrona, Blau Farmacêutica",
-        "Guia Farmacêutico Hospital Sírio-Libanês - Ondansetrona (guiafarmaceutico.hsl.org.br)"
+        "Guia Farmacêutico Hospital Sírio-Libanês; Ondansetrona (guiafarmaceutico.hsl.org.br)"
       ],
       "entrada": {
         "adulto": {
@@ -1733,7 +1745,7 @@
           "concentracaoMgMl": null,
           "apresentacaoTexto": "frasco com 50 mL",
           "restricoes": [
-            "Dose em Unidades Internacionais (UI), não em mg — cálculo automático de volume não se aplica."
+            "Dose em Unidades Internacionais (UI), não em mg; cálculo automático de volume não se aplica."
           ],
           "textoDoseFixo": "Lactentes: 1 a 2 mL (100.000 a 200.000 UI), 4x/dia (prematuros e baixo peso: 1 mL, 4x/dia); crianças e adultos: 1 a 6 mL (100.000 a 600.000 UI), 4x/dia"
         }
@@ -1786,7 +1798,7 @@
         }
       ],
       "observacoesExtras": [
-        "Em candidíase sistêmica, dose de ataque de 6 mg/kg no 1º dia pode ser indicada — confirmar protocolo.",
+        "Em candidíase sistêmica, dose de ataque de 6 mg/kg no 1º dia pode ser indicada; confirmar protocolo.",
         "Bula da cápsula 150 mg (genérico Sanofi Medley, 23/10/2026, uso adulto): candidíase vaginal e balanite, 150 mg em dose única; candidíase vaginal recorrente, 150 mg 1x/mês por 4 a 12 meses; dermatomicoses, 150 mg 1x/semana por 2 a 4 semanas (até 6 na tinea pedis); onicomicose, 150 mg 1x/semana até a troca da unha. Dose única de 150 mg não é recomendada abaixo de 18 anos sem supervisão médica. Insuficiência renal com doses múltiplas: ClCr ≤ 50 mL/min, 50% da dose."
       ],
       "fonte": "Bula ANVISA",
@@ -1809,8 +1821,8 @@
       },
       "doseMaximaDiaAdultoMg": 400,
       "fontesAdulto": [
-        "Guia Farmacêutico Hospital Sírio-Libanês — Fluconazol: candidíase orofaríngea 50-100 mg 1x/dia por 7-14 dias; candidíase esofágica/sistêmica 100-200 mg 1-2x/dia; dose máxima geral 12 mg/kg/dia até 800 mg/dia.",
-        "Bula ANVISA — Fluconazol (cápsulas/suspensão), genéricos",
+        "Guia Farmacêutico Hospital Sírio-Libanês; Fluconazol: candidíase orofaríngea 50-100 mg 1x/dia por 7-14 dias; candidíase esofágica/sistêmica 100-200 mg 1-2x/dia; dose máxima geral 12 mg/kg/dia até 800 mg/dia.",
+        "Bula ANVISA: Fluconazol (cápsulas/suspensão), genéricos",
         "Bula profissional fluconazol 150 mg, genérico Sanofi Medley (Bulário Eletrônico ANVISA, consultado em 26/11/2026)"
       ],
       "entrada": {
@@ -1879,7 +1891,7 @@
       },
       "doseMaximaDiaAdultoMg": 400,
       "fontesAdulto": [
-        "Bula profissional Albendazol comprimidos — Aché/ANVISA: 'Adultos e crianças ≥2 anos: 400 mg (1 comprimido de 400 mg), dose única' para ascaridíase, ancilostomíase, tricuríase, enterobíase; oxiuríase."
+        "Bula profissional Albendazol comprimidos; Aché/ANVISA: 'Adultos e crianças ≥2 anos: 400 mg (1 comprimido de 400 mg), dose única' para ascaridíase, ancilostomíase, tricuríase, enterobíase; oxiuríase."
       ],
       "entrada": {
         "unico": "idade"
@@ -1936,7 +1948,7 @@
       },
       "doseMaximaDiaAdultoMg": 200,
       "fontesAdulto": [
-        "Bula profissional Mebendazol comprimidos 100 mg / suspensão 20 mg/mL — Geolab e genéricos, ANVISA: 'Adultos e crianças acima de 2 anos: 1 comprimido de 100 mg (ou 5 mL da suspensão) de 12/12h, por 3 dias consecutivos'."
+        "Bula profissional Mebendazol comprimidos 100 mg / suspensão 20 mg/mL; Geolab e genéricos, ANVISA: 'Adultos e crianças acima de 2 anos: 1 comprimido de 100 mg (ou 5 mL da suspensão) de 12/12h, por 3 dias consecutivos'."
       ],
       "entrada": {
         "unico": "idade"
@@ -1974,7 +1986,7 @@
         }
       ],
       "observacoesExtras": [
-        "Dose única — administrar preferencialmente após refeição.",
+        "Dose única: administrar preferencialmente após refeição.",
         "Bula do comprimido 1.000 mg (genérico Sandoz, 03/07/2026, uso adulto): tricomoníase, 2 g em dose única (tratar também o parceiro); amebíase intestinal e giardíase, 2 g em dose única; amebíase hepática, 1,5 a 2 g/dia por 5 a 7 dias. Tomar com líquido, após uma refeição, de preferência à noite; não partir nem mastigar."
       ],
       "fonte": "Bula ANVISA",
@@ -1997,7 +2009,7 @@
       },
       "doseMaximaDiaAdultoMg": 2000,
       "fontesAdulto": [
-        "Bula profissional Secnidazol 1000 mg comprimidos — Sandoz/genéricos, ANVISA (uso adulto): 'Giardíase e amebíase intestinal: 2 comprimidos de 1000 mg (2000 mg), dose única'; 'Tricomoníase: dose única de 2000 mg (mesma dose para o cônjuge)'.",
+        "Bula profissional Secnidazol 1000 mg comprimidos; Sandoz/genéricos, ANVISA (uso adulto): 'Giardíase e amebíase intestinal: 2 comprimidos de 1000 mg (2000 mg), dose única'; 'Tricomoníase: dose única de 2000 mg (mesma dose para o cônjuge)'.",
         "Bula profissional secnidazol 1.000 mg, genérico Sandoz (Bulário Eletrônico ANVISA, consultado em 26/11/2026)"
       ],
       "entrada": {
@@ -2073,7 +2085,7 @@
       },
       "doseMaximaDiaAdultoMg": 80,
       "fontesAdulto": [
-        "Bula ANVISA — Fosfato Sódico de Prednisolona, solução oral 3 mg/mL (Eurofarma/Prati-Donaduzzi), consultas.anvisa.gov.br/#/bulario (eurofarma.com.br/produtos/bulas/patient/pt/bula-prednisolona-solucao.pdf)"
+        "Bula ANVISA: Fosfato Sódico de Prednisolona, solução oral 3 mg/mL (Eurofarma/Prati-Donaduzzi), consultas.anvisa.gov.br/#/bulario (eurofarma.com.br/produtos/bulas/patient/pt/bula-prednisolona-solucao.pdf)"
       ],
       "entrada": {
         "adulto": {
@@ -2123,7 +2135,7 @@
       },
       "doseMaximaDiaAdultoMg": 120,
       "fontesAdulto": [
-        "Bula ANVISA (profissional) — Sulfato Ferroso, Farmanguinhos/Fiocruz, comprimido 40 mg de ferro elementar (far.fiocruz.br/.../Farmanguinhos-sulfato-ferroso_Bula_Profissional.pdf)"
+        "Bula ANVISA (profissional): Sulfato Ferroso, Farmanguinhos/Fiocruz, comprimido 40 mg de ferro elementar (far.fiocruz.br/.../Farmanguinhos-sulfato-ferroso_Bula_Profissional.pdf)"
       ],
       "entrada": {
         "adulto": {
@@ -2154,15 +2166,15 @@
             {
               "idadeMaxMeses": 23,
               "alerta": true,
-              "texto": "Bula não estabelece dose para menores de 2 anos. Uso nessa faixa etária não deve ser feito sem avaliação médica individual — não há dose padronizada a calcular aqui."
+              "texto": "Bula não estabelece dose para menores de 2 anos. Uso nessa faixa etária não deve ser feito sem avaliação médica individual; não há dose padronizada a calcular aqui."
             },
             {
               "idadeMaxMeses": 47,
-              "texto": "5 mL (100 mg), 2 a 3 vezes ao dia (200–300 mg/dia)"
+              "texto": "5 mL (100 mg), 2 a 3 vezes ao dia (200 a 300 mg/dia)"
             },
             {
               "idadeMaxMeses": 9999,
-              "texto": "5 mL (100 mg), 3 a 4 vezes ao dia (300–400 mg/dia) — a partir de 13 anos, considerar a apresentação de adulto (xarope 40 mg/mL, 600 mg 1x/dia)"
+              "texto": "5 mL (100 mg), 3 a 4 vezes ao dia (300 a 400 mg/dia); a partir de 13 anos, considerar a apresentação de adulto (xarope 40 mg/mL, 600 mg 1x/dia)"
             }
           ]
         },
@@ -2175,24 +2187,24 @@
           "faixasTexto": [
             {
               "idadeMaxMeses": 144,
-              "texto": "Não indicado até os 12 anos — usar apresentação líquida (xarope pediátrico)"
+              "texto": "Não indicado até os 12 anos: usar apresentação líquida (xarope pediátrico)"
             },
             {
               "idadeMaxMeses": 9999,
-              "texto": "1 envelope (200 mg), 2 a 3 vezes ao dia (400–600 mg/dia)"
+              "texto": "1 envelope (200 mg), 2 a 3 vezes ao dia (400 a 600 mg/dia)"
             }
           ]
         },
         {
           "tipo": "liquido",
-          "rotulo": "Solução oral 40 mg/mL - Xarope adulto",
+          "rotulo": "Solução oral 40 mg/mL: Xarope adulto",
           "viaTexto": "via oral, conforme faixa etária",
           "concentracaoMgMl": 40,
           "apresentacaoTexto": "frasco com 120 mL + copo dosador",
           "faixasTexto": [
             {
               "idadeMaxMeses": 144,
-              "texto": "Não indicado até os 12 anos — usar apresentação de xarope pediátrico (20 mg/mL)"
+              "texto": "Não indicado até os 12 anos: usar apresentação de xarope pediátrico (20 mg/mL)"
             },
             {
               "idadeMaxMeses": 9999,
@@ -2202,10 +2214,10 @@
         }
       ],
       "observacoesExtras": [
-        "Bula não estabelece dose para menores de 2 anos — a calculadora exibe um alerta nessa faixa etária em vez de uma dose calculada.",
-        "Não associar com antitussígenos — a redução do reflexo da tosse pode causar acúmulo de secreções.",
-        "Contém sorbitol — cautela em diabéticos e intolerância hereditária à frutose.",
-        "Esta calculadora cobre apenas a posologia mucolítica/expectorante oral. NÃO inclui o protocolo antídoto de intoxicação por paracetamol (ex.: 140 mg/kg ataque + 70 mg/kg 4/4h, ou esquema IV), que usa doses muito maiores e exige manejo hospitalar especializado — não deve ser calculado por esta ferramenta."
+        "Bula não estabelece dose para menores de 2 anos; a calculadora exibe um alerta nessa faixa etária em vez de uma dose calculada.",
+        "Não associar com antitussígenos; a redução do reflexo da tosse pode causar acúmulo de secreções.",
+        "Contém sorbitol: cautela em diabéticos e intolerância hereditária à frutose.",
+        "Esta calculadora cobre apenas a posologia mucolítica/expectorante oral. NÃO inclui o protocolo antídoto de intoxicação por paracetamol (ex.: 140 mg/kg ataque + 70 mg/kg 4/4h, ou esquema IV), que usa doses muito maiores e exige manejo hospitalar especializado; não deve ser calculado por esta ferramenta."
       ],
       "fonte": "Bula ANVISA (Eurofarma/EMS/Geolab)",
       "nomesComerciais": [
@@ -2227,8 +2239,8 @@
       },
       "doseMaximaDiaAdultoMg": 1200,
       "fontesAdulto": [
-        "Bula Fluimucil (Zambon) comprimido efervescente/granulado/xarope — 'comprimido de 600 mg: 1 vez ao dia, de preferência à noite'; 'comprimido de 200 mg: 2 a 3 vezes ao dia'; 'As doses descritas a seguir poderão ser aumentadas até o dobro a critério médico' — https://consultaremedios.com.br/fluimucil/bula",
-        "Bulário Zambon (documentos oficiais) — https://databaseprodotti.zambon.com/sites/default/files/product_downloads/FLUIMUCIL%20COM%20EFERV%20-%20PACIENTE.pdf"
+        "Bula Fluimucil (Zambon) comprimido efervescente/granulado/xarope, 'comprimido de 600 mg: 1 vez ao dia, de preferência à noite'; 'comprimido de 200 mg: 2 a 3 vezes ao dia'; 'As doses descritas a seguir poderão ser aumentadas até o dobro a critério médico', https://consultaremedios.com.br/fluimucil/bula",
+        "Bulário Zambon (documentos oficiais); https://databaseprodotti.zambon.com/sites/default/files/product_downloads/FLUIMUCIL%20COM%20EFERV%20-%20PACIENTE.pdf"
       ],
       "somenteIdade": true,
       "entrada": {
@@ -2300,7 +2312,7 @@
       ],
       "observacoesExtras": [
         "Faixa de 2 a 3 anos calculada por peso (2 mg/kg/dia, dividido em 2 administrações a cada 12 horas, com o Xarope Pediátrico); as demais faixas etárias seguem dose fixa em copo-dosador, conforme bula.",
-        "Segurança e eficácia não estabelecidas para menores de 2 anos — bula não define posologia para essa faixa etária.",
+        "Segurança e eficácia não estabelecidas para menores de 2 anos; bula não define posologia para essa faixa etária.",
         "Sem dose máxima diária adicional estabelecida pelo fabricante além do teto de adulto (200 mg/dia)."
       ],
       "fonte": "Bula ANVISA (Ache/Eurofarma/Cimed/Geolab)",
@@ -2320,10 +2332,10 @@
       },
       "doseMaximaDiaAdultoMg": 200,
       "fontesAdulto": [
-        "Bula paciente Brondilat (Aché), xarope adulto 10 mg/mL — 'Xarope Adulto: 1 copo dosador (10 mL) a cada 12 horas' (10 mL = 100 mg; 200 mg/dia) — https://www.ache.com.br/arquivos/bula-paciente-brondilat.pdf"
+        "Bula paciente Brondilat (Aché), xarope adulto 10 mg/mL, 'Xarope Adulto: 1 copo dosador (10 mL) a cada 12 horas' (10 mL = 100 mg; 200 mg/dia), https://www.ache.com.br/arquivos/bula-paciente-brondilat.pdf"
       ],
       "bloquearAbaixoIdadeMinima": true,
-      "textoAlertaIdadeMinima": "Segurança e eficácia não estabelecidas para menores de 2 anos — a bula não define posologia para essa faixa etária. Não administrar sem orientação médica específica.",
+      "textoAlertaIdadeMinima": "Segurança e eficácia não estabelecidas para menores de 2 anos; a bula não define posologia para essa faixa etária. Não administrar sem orientação médica específica.",
       "entrada": {
         "adulto": {
           "meses": 144,
@@ -2369,10 +2381,10 @@
       ],
       "observacoesExtras": [
         "Contraindicado para menores de 2 anos.",
-        "Dose pediátrica calculada por peso (1 mg/kg/dose, até 3x/dia, dose diária total de 3 mg/kg) — válida tanto para o xarope quanto para as gotas.",
-        "Atenção: a apresentação em gotas tem teto diário menor que o xarope — máximo de 120 gotas/dia (120 mg/dia); o xarope permite até 30 mL/dia (180 mg/dia)."
+        "Dose pediátrica calculada por peso (1 mg/kg/dose, até 3x/dia, dose diária total de 3 mg/kg); válida tanto para o xarope quanto para as gotas.",
+        "Atenção: a apresentação em gotas tem teto diário menor que o xarope; máximo de 120 gotas/dia (120 mg/dia); o xarope permite até 30 mL/dia (180 mg/dia)."
       ],
-      "fonte": "Bula ANVISA — Antux (Aché)",
+      "fonte": "Bula ANVISA: Antux (Aché)",
       "nomesComerciais": [
         "Antux"
       ],
@@ -2387,7 +2399,7 @@
       },
       "doseMaximaDiaAdultoMg": 180,
       "fontesAdulto": [
-        "Bula paciente Antux xarope (Aché) — 'Adultos: 10 mL (um copo dosador), três vezes ao dia, com intervalo não inferior a 6 horas entre as doses' (10 mL = 60 mg; 30 mL/dia = 180 mg/dia) — https://www.ache.com.br/wp-content/uploads/application/pdf/bula-paciente-antux-xarope.pdf"
+        "Bula paciente Antux xarope (Aché), 'Adultos: 10 mL (um copo dosador), três vezes ao dia, com intervalo não inferior a 6 horas entre as doses' (10 mL = 60 mg; 30 mL/dia = 180 mg/dia), https://www.ache.com.br/wp-content/uploads/application/pdf/bula-paciente-antux-xarope.pdf"
       ],
       "idadeRegimeAdultoMeses": 145,
       "entrada": {
@@ -2419,11 +2431,11 @@
             {
               "idadeMaxMeses": 23,
               "alerta": true,
-              "texto": "Bula não estabelece dose para menores de 2 anos. Uso nessa faixa etária não deve ser feito sem avaliação médica individual — não há dose padronizada a calcular aqui."
+              "texto": "Bula não estabelece dose para menores de 2 anos. Uso nessa faixa etária não deve ser feito sem avaliação médica individual; não há dose padronizada a calcular aqui."
             },
             {
               "idadeMaxMeses": 36,
-              "texto": "2,5 mL a 5 mL (¼ a ½ seringa dosadora), 4 vezes ao dia (15–30 mg/dia)"
+              "texto": "2,5 mL a 5 mL (¼ a ½ seringa dosadora), 4 vezes ao dia (15 a 30 mg/dia)"
             },
             {
               "idadeMaxMeses": 144,
@@ -2457,7 +2469,7 @@
       ],
       "observacoesExtras": [
         "Contraindicado em tosse produtiva (com catarro), insuficiência respiratória grave e asma.",
-        "Segurança e eficácia não estabelecidas para menores de 2 anos — bula não define posologia para essa faixa etária."
+        "Segurança e eficácia não estabelecidas para menores de 2 anos; bula não define posologia para essa faixa etária."
       ],
       "fonte": "Bula ANVISA (Biosintética/Prati-Donaduzzi)",
       "nomesComerciais": [
@@ -2478,7 +2490,7 @@
       },
       "doseMaximaDiaAdultoMg": 120,
       "fontesAdulto": [
-        "Bula profissional Vibral Xarope Adulto (Abbott) — 'Adultos e crianças acima de 12 anos: 1 copo-medida (10 mL), 4 vezes ao dia' (xarope adulto 3 mg/mL = 30 mg/dose; 120 mg/dia) — https://dam.abbott.com/pt-br/documents/pdfs/nossas-bulas/v/BU-21-vibral-bula-profissional-final.pdf"
+        "Bula profissional Vibral Xarope Adulto (Abbott), 'Adultos e crianças acima de 12 anos: 1 copo-medida (10 mL), 4 vezes ao dia' (xarope adulto 3 mg/mL = 30 mg/dose; 120 mg/dia), https://dam.abbott.com/pt-br/documents/pdfs/nossas-bulas/v/BU-21-vibral-bula-profissional-final.pdf"
       ],
       "somenteIdade": true,
       "entrada": {
@@ -2543,7 +2555,7 @@
       },
       "doseMaximaDiaAdultoMg": 8,
       "fontesAdulto": [
-        "Bula ANVISA (paciente/profissional) — CELESTONE® (betametasona) comprimidos 0,5 mg e 2 mg, gotas 0,5 mg/mL e elixir, Schering-Plough/MSD (saudedireta.com.br/catinc/drugs/bulas/celestone.pdf)"
+        "Bula ANVISA (paciente/profissional); CELESTONE® (betametasona) comprimidos 0,5 mg e 2 mg, gotas 0,5 mg/mL e elixir, Schering-Plough/MSD (saudedireta.com.br/catinc/drugs/bulas/celestone.pdf)"
       ],
       "entrada": {
         "adulto": {
@@ -2573,7 +2585,7 @@
           "faixasTexto": [
             {
               "idadeMaxMeses": 72,
-              "texto": "1,25–2,5 mL, 3x/dia (máx. 10 mL/dia)"
+              "texto": "1,25 a 2,5 mL, 3x/dia (máx. 10 mL/dia)"
             },
             {
               "idadeMaxMeses": 144,
@@ -2581,11 +2593,11 @@
             },
             {
               "idadeMaxMeses": 9999,
-              "texto": "5–10 mL, 3–4x/dia (máx. 40 mL/dia)"
+              "texto": "5 a 10 mL, 3 a 4x/dia (máx. 40 mL/dia)"
             }
           ],
           "restricoes": [
-            "Dose não é calculada pelo peso — ajustar conforme gravidade clínica e resposta terapêutica, respeitando o teto máximo diário."
+            "Dose não é calculada pelo peso; ajustar conforme gravidade clínica e resposta terapêutica, respeitando o teto máximo diário."
           ]
         },
         {
@@ -2611,7 +2623,7 @@
         }
       ],
       "observacoesExtras": [
-        "Associação de anti-histamínico (dexclorfeniramina) com corticoide (betametasona) — a dose deve ser individualizada pela gravidade clínica, não apenas pelo peso.",
+        "Associação de anti-histamínico (dexclorfeniramina) com corticoide (betametasona); a dose deve ser individualizada pela gravidade clínica, não apenas pelo peso.",
         "Xarope/gotas contraindicados para menores de 2 anos; comprimidos contraindicados para menores de 12 anos."
       ],
       "fonte": "Bula ANVISA (Cifarma/Cristália/Pharlab/Prati-Donaduzzi)",
@@ -2634,8 +2646,8 @@
       },
       "doseMaximaDiaAdultoMg": 16,
       "fontesAdulto": [
-        "Bula Celestamine (maleato de dexclorfeniramina + betametasona) comprimido — Drogalider: https://io.convertiez.com.br/m/drogalider/uploads/bulas/7891142126153/bula-celestamine-paciente.pdf",
-        "Bula Celestamine comprimido — bula.com.br (confirmação cruzada): https://bula.com.br/original/celestamine-comprimido"
+        "Bula Celestamine (maleato de dexclorfeniramina + betametasona) comprimido; Drogalider: https://io.convertiez.com.br/m/drogalider/uploads/bulas/7891142126153/bula-celestamine-paciente.pdf",
+        "Bula Celestamine comprimido: bula.com.br (confirmação cruzada): https://bula.com.br/original/celestamine-comprimido"
       ],
       "entrada": {
         "adulto": {
@@ -2714,7 +2726,7 @@
       ],
       "observacoesExtras": [
         "Faixa de 6 a 23 meses aprovada apenas para urticária idiopática crônica; rinite alérgica aprovada a partir de 2 anos.",
-        "Dose não é calculada por mg/kg — é fixa por faixa etária.",
+        "Dose não é calculada por mg/kg; é fixa por faixa etária.",
         "Bula Allegra (≥ 12 anos): rinite alérgica, 60 mg 2x/dia, 120 mg 1x/dia ou 180 mg 1x/dia; urticária, 60 mg 2x/dia ou 180 mg 1x/dia (120 mg não consta para urticária). A bula atual do Allegra no Bulário lista apenas comprimidos: conferir a suspensão oral pela bula do produto dispensado."
       ],
       "fonte": "Bula profissional ALLEGRA (cloridrato de fexofenadina) 60/120/180 mg, Opella, publicada em 15/12/2025 (Bulário Eletrônico ANVISA, consultado em 26/11/2026); suspensão oral: bula do produto dispensado",
@@ -2737,8 +2749,8 @@
       },
       "doseMaximaDiaAdultoMg": 180,
       "fontesAdulto": [
-        "Bula Allegra 180 mg — detalhamento de posologia, BulasMed: https://www.bulas.med.br/p/detalhamento-das-bulas/1159849/posologia-allegra-180-mg.htm",
-        "Bula Allegra (cloridrato de fexofenadina) — Sanofi-Aventis: https://www.farmaciaipam.com.br/_uploads/ProdutoDownload/produto_151.pdf"
+        "Bula Allegra 180 mg: detalhamento de posologia, BulasMed: https://www.bulas.med.br/p/detalhamento-das-bulas/1159849/posologia-allegra-180-mg.htm",
+        "Bula Allegra (cloridrato de fexofenadina); Sanofi-Aventis: https://www.farmaciaipam.com.br/_uploads/ProdutoDownload/produto_151.pdf"
       ],
       "entrada": {
         "adulto": {
@@ -2789,9 +2801,9 @@
       ],
       "observacoesExtras": [
         "Crianças com menos de 12 anos devem usar a suspensão pediátrica, não o comprimido.",
-        "Bula (atualização): dose de adulto varia por indicação — bronquite/sinusite: 500 mg VO a cada 12 horas (1 g/dia); faringoamigdalite/piodermite: 250 mg VO a cada 12 horas (500 mg/dia) por 10 dias; profilaxia de endocardite: 500 mg VO em dose única, 1 hora antes do procedimento.",
-        "Comprimido de liberação prolongada (não cadastrado nas apresentações acima): 500-1.000 mg VO 1x/dia, conforme indicação — uso restrito a ≥ 12 anos.",
-        "Via endovenosa: 1 g/dia lento, fracionado em 2 doses de 500 mg, por 7-14 dias (ou conversão para via oral) — não contemplada nesta calculadora."
+        "Bula (atualização): dose de adulto varia por indicação; bronquite/sinusite: 500 mg VO a cada 12 horas (1 g/dia); faringoamigdalite/piodermite: 250 mg VO a cada 12 horas (500 mg/dia) por 10 dias; profilaxia de endocardite: 500 mg VO em dose única, 1 hora antes do procedimento.",
+        "Comprimido de liberação prolongada (não cadastrado nas apresentações acima): 500-1.000 mg VO 1x/dia, conforme indicação; uso restrito a ≥ 12 anos.",
+        "Via endovenosa: 1 g/dia lento, fracionado em 2 doses de 500 mg, por 7-14 dias (ou conversão para via oral); não contemplada nesta calculadora."
       ],
       "fonte": "Bula ANVISA (Klaricid/EMS)",
       "nomesComerciais": [
@@ -2812,8 +2824,8 @@
       },
       "doseMaximaDiaAdultoMg": 1000,
       "fontesAdulto": [
-        "Bula ANVISA — Klaricid (comprimido liberação imediata), Abbott, profissional de saúde",
-        "Bula ANVISA — Klaricid UD (liberação prolongada), Abbott, profissional de saúde"
+        "Bula ANVISA: Klaricid (comprimido liberação imediata), Abbott, profissional de saúde",
+        "Bula ANVISA: Klaricid UD (liberação prolongada), Abbott, profissional de saúde"
       ],
       "entrada": {
         "adulto": {
@@ -2843,26 +2855,26 @@
           "faixasTextoPeso": [
             {
               "pesoMaxKg": 27,
-              "texto": "600.000 UI IM, dose única (faringoamigdalite estreptocócica)"
+              "texto": "2 mL (600.000 UI) IM, dose única (faringoamigdalite estreptocócica)"
             },
             {
               "pesoMaxKg": 9999,
-              "texto": "1.200.000 UI IM, dose única"
+              "texto": "4 mL (1.200.000 UI) IM, dose única"
             }
           ],
           "restricoes": [
-            "NUNCA administrar por via intravenosa (risco de embolia/óbito) — uso exclusivamente intramuscular.",
-            "Profilaxia de febre reumática: < 30 kg → 600.000 UI a cada 21 dias; ≥ 30 kg → 1.200.000 UI a cada 21 dias."
+            "NUNCA administrar por via intravenosa (risco de embolia/óbito); uso exclusivamente intramuscular.",
+            "Profilaxia de febre reumática: < 30 kg → 2 mL (600.000 UI) a cada 21 dias; ≥ 30 kg → 4 mL (1.200.000 UI) a cada 21 dias."
           ]
         }
       ],
       "observacoesExtras": [
-        "Dose expressa em Unidades Internacionais (UI), não em mg — cálculo automático de volume não se aplica.",
+        "Volume calculado pela concentração da suspensão: 300.000 UI/mL (600.000 UI = 2 mL; 1.200.000 UI = 4 mL).",
         "Investigar histórico de alergia a penicilinas antes da administração.",
         "Bula (atualização): dose usual de adulto para infecções estreptocócicas = 1.200.000 UI IM em dose única (mesma dose da faixa ≥ 27 kg acima).",
-        "Bula (atualização) — Sífilis primária, secundária e latente recorrente (adultos): 2.400.000 UI IM em dose única (1.200.000 UI em cada nádega).",
-        "Bula (atualização) — Sífilis terciária, latente tardia ou de duração incerta (adultos): 2.400.000 UI IM (1.200.000 UI em cada nádega), repetida semanalmente por 3 doses (total 7.200.000 UI).",
-        "Bula (atualização) — Sífilis primária, secundária ou latente em crianças < 2 anos: 50.000 UI/kg IM (não calculado automaticamente — dose diverge do esquema por faixa de peso acima, específico para sífilis)."
+        "Bula (atualização): Sífilis primária, secundária e latente recorrente (adultos): 8 mL (2.400.000 UI) IM em dose única: 4 mL em cada nádega.",
+        "Bula (atualização): Sífilis terciária, latente tardia ou de duração incerta (adultos): 8 mL (2.400.000 UI) IM, 4 mL em cada nádega, repetida semanalmente por 3 doses (total 7.200.000 UI).",
+        "Bula (atualização), Sífilis primária, secundária ou latente em crianças < 2 anos: 50.000 UI/kg IM, ou seja, 1 mL para cada 6 kg (não calculado automaticamente, dose diverge do esquema por faixa de peso acima, específico para sífilis)."
       ],
       "fonte": "Bula ANVISA (Benzetacil/Eurofarma)",
       "nomesComerciais": [
@@ -2909,8 +2921,8 @@
       "observacoesExtras": [
         "Contraindicado em neonatos com menos de 1 mês (risco de anemia hemolítica por imaturidade enzimática).",
         "Indicado para infecção urinária baixa; não atinge níveis terapêuticos adequados em pielonefrite.",
-        "Bula (atualização) — tabela de referência pediátrica por peso (ITU), compatível com a fórmula de 5-7 mg/kg/dia usada no cálculo: 7-12 kg → 12,5 mg a cada 6h; 12-22 kg → 25 mg a cada 6h; 22-31 kg → 37,5 mg a cada 6h; 31-42 kg → 50 mg a cada 6h; > 42 kg → 50-100 mg a cada 6h (posologia de adulto).",
-        "Profilaxia de infecção urinária de repetição (adultos): 50-100 mg VO 1x/dia por 6-12 meses — não calculado automaticamente (regime de dose única diária, diferente do esquema de tratamento a cada 6 horas)."
+        "Bula (atualização): tabela de referência pediátrica por peso (ITU), compatível com a fórmula de 5-7 mg/kg/dia usada no cálculo: 7-12 kg → 12,5 mg a cada 6h; 12-22 kg → 25 mg a cada 6h; 22-31 kg → 37,5 mg a cada 6h; 31-42 kg → 50 mg a cada 6h; > 42 kg → 50-100 mg a cada 6h (posologia de adulto).",
+        "Profilaxia de infecção urinária de repetição (adultos): 50-100 mg VO 1x/dia por 6-12 meses; não calculado automaticamente (regime de dose única diária, diferente do esquema de tratamento a cada 6 horas)."
       ],
       "fonte": "Bula ANVISA (Macrodantina/genéricos)",
       "nomesComerciais": [
@@ -2930,7 +2942,7 @@
       },
       "doseMaximaDiaAdultoMg": 400,
       "fontesAdulto": [
-        "Bula ANVISA — Macrodantina (nitrofurantoína), resumo mdsaude.com",
+        "Bula ANVISA: Macrodantina (nitrofurantoína), resumo mdsaude.com",
         "Drugs.com Nitrofurantoin Dosage Guide"
       ],
       "entrada": {
@@ -2976,9 +2988,9 @@
       "observacoesExtras": [
         "Cefalosporina de 1ª geração; boa opção para impetigo e infecções de pele/partes moles sensíveis.",
         "Bula (atualização): faixa geral pediátrica revisada para 25-50 mg/kg/dia (antes cadastrada como valor único de 30 mg/kg/dia), fracionada a cada 12 horas. Dose máxima geral: 2 g/dia.",
-        "Bula (atualização) — Faringite/amigdalite estreptocócica (crianças): 30 mg/kg/dia em dose única ou fracionada a cada 12 horas, mínimo 10 dias. Dose máxima diária de 1 g/dia (teto mais restritivo que o geral de 2 g/dia).",
-        "Bula (atualização) — Infecção do trato urinário (crianças): 30 mg/kg/dia em dose única ou fracionada a cada 12 horas, por 7-10 dias. Dose máxima diária de 2 g/dia.",
-        "Bula (atualização) — Adultos: faringite/amigdalite estreptocócica: 1 g/dia em dose única ou fracionada a cada 12 horas, mínimo 10 dias. ITU complicada: 2 g/dia fracionado a cada 12 horas, por 7-10 dias."
+        "Bula (atualização): Faringite/amigdalite estreptocócica (crianças): 30 mg/kg/dia em dose única ou fracionada a cada 12 horas, mínimo 10 dias. Dose máxima diária de 1 g/dia (teto mais restritivo que o geral de 2 g/dia).",
+        "Bula (atualização): Infecção do trato urinário (crianças): 30 mg/kg/dia em dose única ou fracionada a cada 12 horas, por 7-10 dias. Dose máxima diária de 2 g/dia.",
+        "Bula (atualização): Adultos: faringite/amigdalite estreptocócica: 1 g/dia em dose única ou fracionada a cada 12 horas, mínimo 10 dias. ITU complicada: 2 g/dia fracionado a cada 12 horas, por 7-10 dias."
       ],
       "fonte": "Bula ANVISA (genéricos)",
       "nomesComerciais": [
@@ -3001,8 +3013,8 @@
       },
       "doseMaximaDiaAdultoMg": 2000,
       "fontesAdulto": [
-        "Bula ANVISA — Cefadroxila (genéricos), Drogasil",
-        "Guia Farmacêutico Hospital Sírio-Libanês — Cefadroxil"
+        "Bula ANVISA: Cefadroxila (genéricos), Drogasil",
+        "Guia Farmacêutico Hospital Sírio-Libanês; Cefadroxil"
       ],
       "entrada": {
         "adulto": {
@@ -3045,10 +3057,10 @@
         }
       ],
       "observacoesExtras": [
-        "Alternativa em alergia a betalactâmicos; associada a estenose hipertrófica do piloro em uso neonatal precoce — cautela em < 2 semanas de vida.",
-        "Bula (atualização): dose máxima pediátrica revisada de 2 g/dia para 4 g/dia (confirmado em bula: \"não exceder 4 g/dia\"). Em casos graves, a dose usual pode ser dobrada — respeitar sempre o teto de 4 g/dia.",
-        "Bula (atualização) — indicações pediátricas com teto mais restritivo que o geral: clamídia (conjuntivite/pneumonia/anogenital < 45 kg) e coqueluche ≥ 6 meses — 50 ou 10 mg/kg/dose, respectivamente, com dose máxima diária de 2 g/dia (não 4 g/dia).",
-        "Bula (atualização) — indicações específicas de adulto (não calculadas automaticamente): amebíase intestinal 250 mg VO a cada 6h por 14 dias; acne vulgar 250-500 mg VO a cada 12h por 4-8 semanas; cancroide 500 mg VO a cada 8h por 7 dias; coqueluche/clamídia/uretrite 500 mg VO a cada 6h por 7 dias; donovanose/LGV 500 mg VO a cada 6h por 21 dias; impetigo 250 mg VO a cada 6h por 7 dias; profilaxia de endocardite 1 g VO 1h antes do procedimento + 500 mg 6h depois; pneumonia por legionella 1-4 g/dia fracionado em 2-4 doses."
+        "Alternativa em alergia a betalactâmicos; associada a estenose hipertrófica do piloro em uso neonatal precoce; cautela em < 2 semanas de vida.",
+        "Bula (atualização): dose máxima pediátrica revisada de 2 g/dia para 4 g/dia (confirmado em bula: \"não exceder 4 g/dia\"). Em casos graves, a dose usual pode ser dobrada; respeitar sempre o teto de 4 g/dia.",
+        "Bula (atualização), indicações pediátricas com teto mais restritivo que o geral: clamídia (conjuntivite/pneumonia/anogenital < 45 kg) e coqueluche ≥ 6 meses, 50 ou 10 mg/kg/dose, respectivamente, com dose máxima diária de 2 g/dia (não 4 g/dia).",
+        "Bula (atualização): indicações específicas de adulto (não calculadas automaticamente): amebíase intestinal 250 mg VO a cada 6h por 14 dias; acne vulgar 250-500 mg VO a cada 12h por 4-8 semanas; cancroide 500 mg VO a cada 8h por 7 dias; coqueluche/clamídia/uretrite 500 mg VO a cada 6h por 7 dias; donovanose/LGV 500 mg VO a cada 6h por 21 dias; impetigo 250 mg VO a cada 6h por 7 dias; profilaxia de endocardite 1 g VO 1h antes do procedimento + 500 mg 6h depois; pneumonia por legionella 1-4 g/dia fracionado em 2-4 doses."
       ],
       "fonte": "Bula ANVISA (genéricos)",
       "nomesComerciais": [
@@ -3068,7 +3080,7 @@
       },
       "doseMaximaDiaAdultoMg": 4000,
       "fontesAdulto": [
-        "Bula ANVISA — Estolato de Eritromicina 500 mg (genéricos)",
+        "Bula ANVISA: Estolato de Eritromicina 500 mg (genéricos)",
         "Drugs.com Erythromycin Dosage Guide"
       ],
       "entrada": {
@@ -3101,7 +3113,7 @@
           "rotulo": "Solução oral (gotas) 50 mg/mL (2,5 mg/gota)",
           "viaTexto": "via oral a cada 12 horas, diretamente na boca ou diluído em água com açúcar",
           "mgPorGota": 2.5,
-          "apresentacaoTexto": "frasco gotejador — 1 mL = 20 gotas",
+          "apresentacaoTexto": "frasco gotejador: 1 mL = 20 gotas",
           "usarDoseBaseSempre": true,
           "exibirEmAdulto": true
         },
@@ -3122,14 +3134,14 @@
         }
       ],
       "observacoesExtras": [
-        "USO PEDIÁTRICO CONTRAINDICADO PARA MENORES DE 12 ANOS no Brasil, por determinação da ANVISA, devido ao risco de hepatotoxicidade grave — cálculo mostrado apenas como referência para ≥ 12 anos.",
-        "As apresentações em gotas e suspensão oral são dosadas por peso (5 mg/kg/dia, fracionado em 2 tomadas, máx. 200 mg/dia) tanto para adolescentes (≥12 anos) quanto para adultos, conforme bula — diferente do comprimido, cuja dose de adulto (50-100 mg 2x/dia) é fixa e não calculada por peso.",
-        "Cápsula de liberação prolongada: 200 mg via oral 1x/dia (apresentação/esquema não calculado por esta ferramenta — dose diária total já no teto máximo de 200 mg).",
+        "USO PEDIÁTRICO CONTRAINDICADO PARA MENORES DE 12 ANOS no Brasil, por determinação da ANVISA, devido ao risco de hepatotoxicidade grave; cálculo mostrado apenas como referência para ≥ 12 anos.",
+        "As apresentações em gotas e suspensão oral são dosadas por peso (5 mg/kg/dia, fracionado em 2 tomadas, máx. 200 mg/dia) tanto para adolescentes (≥12 anos) quanto para adultos, conforme bula; diferente do comprimido, cuja dose de adulto (50-100 mg 2x/dia) é fixa e não calculada por peso.",
+        "Cápsula de liberação prolongada: 200 mg via oral 1x/dia (apresentação/esquema não calculado por esta ferramenta; dose diária total já no teto máximo de 200 mg).",
         "Comprimido orodispersível: 100 mg via oral 2x/dia (dentro da faixa de dose de adulto já calculada para comprimidos).",
         "Supositório: 100 mg via retal 2x/dia (mesma dose de adulto do comprimido; apresentação não cadastrada nesta ferramenta).",
-        "ATENÇÃO: a apresentação de 400 mg comercializada como \"Nimesulida Betaciclodextrina\" (ex. Maxsulid®, Lide) NÃO é equivalente mg-a-mg à nimesulida convencional — tem biodisponibilidade diferente e é dosada em 400 mg 2x/dia como produto distinto. Não deve ser calculada pela mesma trava de dose (200 mg/dia) desta ficha; não incluída como apresentação nesta ferramenta."
+        "ATENÇÃO: a apresentação de 400 mg comercializada como \"Nimesulida Betaciclodextrina\" (ex. Maxsulid®, Lide) NÃO é equivalente mg-a-mg à nimesulida convencional; tem biodisponibilidade diferente e é dosada em 400 mg 2x/dia como produto distinto. Não deve ser calculada pela mesma trava de dose (200 mg/dia) desta ficha; não incluída como apresentação nesta ferramenta."
       ],
-      "fonte": "Bula ANVISA / bula do fabricante — solução oral (gotas) 50 mg/mL (dados fornecidos e revisados pelo farmacêutico responsável pela base)",
+      "fonte": "Bula ANVISA / bula do fabricante; solução oral (gotas) 50 mg/mL (dados fornecidos e revisados pelo farmacêutico responsável pela base)",
       "nomesComerciais": [
         "Nisulid",
         "Scaflam",
@@ -3150,12 +3162,12 @@
       },
       "doseMaximaDiaAdultoMg": 200,
       "fontesAdulto": [
-        "Bula do fabricante — solução oral (gotas) Nimesulida 50 mg/mL: 1 gota (2,5 mg)/kg, 2x/dia, uso a partir de 12 anos incluindo adultos (dados fornecidos pelo farmacêutico responsável pela base).",
-        "Bula ANVISA — comprimidos/cápsulas/comprimidos orodispersíveis/supositórios: dose usual de 50-100 mg 2x/dia, máx. 200 mg/dia; cápsula de liberação prolongada 200 mg 1x/dia.",
-        "Bula ANVISA — NISULID® (Aché) comprimidos e comprimido dispersível 100 mg (ache.com.br/.../bula-paciente-nisulid-dispersivel-comprimidos.pdf)."
+        "Bula do fabricante: solução oral (gotas) Nimesulida 50 mg/mL: 1 gota (2,5 mg)/kg, 2x/dia, uso a partir de 12 anos incluindo adultos (dados fornecidos pelo farmacêutico responsável pela base).",
+        "Bula ANVISA: comprimidos/cápsulas/comprimidos orodispersíveis/supositórios: dose usual de 50-100 mg 2x/dia, máx. 200 mg/dia; cápsula de liberação prolongada 200 mg 1x/dia.",
+        "Bula ANVISA: NISULID® (Aché) comprimidos e comprimido dispersível 100 mg (ache.com.br/.../bula-paciente-nisulid-dispersivel-comprimidos.pdf)."
       ],
       "bloquearAbaixoIdadeMinima": true,
-      "textoAlertaIdadeMinima": "Não é possível aferir a posologia para menores de 12 anos completos — uso contraindicado no Brasil por determinação da ANVISA, devido ao risco de hepatotoxicidade grave.",
+      "textoAlertaIdadeMinima": "Não é possível aferir a posologia para menores de 12 anos completos; uso contraindicado no Brasil por determinação da ANVISA, devido ao risco de hepatotoxicidade grave.",
       "entrada": {
         "adulto": {
           "meses": 144,
@@ -3184,26 +3196,26 @@
             {
               "idadeMaxMeses": 23,
               "alerta": true,
-              "texto": "Bula não estabelece dose para menores de 2 anos. Uso nessa faixa etária não deve ser feito sem avaliação médica individual — não há dose padronizada a calcular aqui."
+              "texto": "Bula não estabelece dose para menores de 2 anos. Uso nessa faixa etária não deve ser feito sem avaliação médica individual; não há dose padronizada a calcular aqui."
             },
             {
               "idadeMaxMeses": 72,
-              "texto": "5 mL (66,7 mg), a cada 4 horas — máximo de 600 mg/dia"
+              "texto": "5 mL (66,7 mg), a cada 4 horas; máximo de 600 mg/dia"
             },
             {
               "idadeMaxMeses": 144,
-              "texto": "7,5 mL (100 mg), a cada 4 horas — máximo de 1200 mg/dia"
+              "texto": "7,5 mL (100 mg), a cada 4 horas; máximo de 1200 mg/dia"
             },
             {
               "idadeMaxMeses": 9999,
-              "texto": "15 mL (200 mg), a cada 4 horas — máximo de 2400 mg/dia"
+              "texto": "15 mL (200 mg), a cada 4 horas; máximo de 2400 mg/dia"
             }
           ]
         }
       ],
       "observacoesExtras": [
-        "Existe também apresentação infantil concentrada (Transpulmin Infantil, 6,67 mg/mL — metade da concentração) com posologia própria e ligeiramente diferente; para maior precisão, esta base usa apenas o xarope 13,3 mg/mL.",
-        "Segurança e eficácia não estabelecidas para menores de 2 anos — bula não define posologia para essa faixa etária."
+        "Existe também apresentação infantil concentrada (Transpulmin Infantil, 6,67 mg/mL; metade da concentração) com posologia própria e ligeiramente diferente; para maior precisão, esta base usa apenas o xarope 13,3 mg/mL.",
+        "Segurança e eficácia não estabelecidas para menores de 2 anos; bula não define posologia para essa faixa etária."
       ],
       "fonte": "Bula ANVISA Transpulmin (Zambon)",
       "nomesComerciais": [
@@ -3225,8 +3237,8 @@
       },
       "doseMaximaDiaAdultoMg": 2400,
       "fontesAdulto": [
-        "Bula Transpulmin Xarope (Zambon) — 'Adultos e crianças maiores de 12 anos: 15 mL (200 mg) a cada 4 horas. O limite máximo diário de administração do medicamento para adultos e crianças maiores de 12 anos é de 2400 mg/dia' — https://drconsulta.com/conteudo/transpulmin-xarope-bula/",
-        "Bula Guaifenesina (Drogasil) — mesmo esquema '15 mL (200 mg) a cada 4 horas', máximo 2400 mg/dia — https://www.drogasil.com.br/bulas/guaifenesina"
+        "Bula Transpulmin Xarope (Zambon); 'Adultos e crianças maiores de 12 anos: 15 mL (200 mg) a cada 4 horas. O limite máximo diário de administração do medicamento para adultos e crianças maiores de 12 anos é de 2400 mg/dia'; https://drconsulta.com/conteudo/transpulmin-xarope-bula/",
+        "Bula Guaifenesina (Drogasil), mesmo esquema '15 mL (200 mg) a cada 4 horas', máximo 2400 mg/dia, https://www.drogasil.com.br/bulas/guaifenesina"
       ],
       "somenteIdade": true,
       "entrada": {
@@ -3403,7 +3415,7 @@
       ],
       "observacoesExtras": [
         "Contraindicado para menores de 3 meses.",
-        "Manter a hidratação oral (soro de reidratação) durante todo o tratamento — a racecadotrila não substitui a reposição de líquidos.",
+        "Manter a hidratação oral (soro de reidratação) durante todo o tratamento; a racecadotrila não substitui a reposição de líquidos.",
         "Uso limitado a, no máximo, 7 dias.",
         "Bula Tiorfan granulado: 1,5 mg/kg 3x/dia; tabela por peso: < 9 kg, 10 mg; 9 a 13 kg, 20 mg; 14 a 27 kg, 30 mg; > 27 kg, 60 mg a cada 8 horas. Dose diária não deve exceder cerca de 6 mg/kg. Teto pediátrico de 60 mg por dose aplicado no cálculo."
       ],
@@ -3458,7 +3470,7 @@
         }
       ],
       "observacoesExtras": [
-        "Dose de manutenção para constipação funcional (0,4–0,8 g/kg/dia). Dose de desimpactação fecal é maior e deve ser individualizada pelo médico.",
+        "Dose de manutenção para constipação funcional (0,4 a 0,8 g/kg/dia). Dose de desimpactação fecal é maior e deve ser individualizada pelo médico.",
         "Titular a dose conforme resposta clínica (frequência e consistência das evacuações)."
       ],
       "fonte": "Bula ANVISA (Muvinlax/genéricos) / referências de constipação funcional pediátrica",
@@ -3511,7 +3523,7 @@
         }
       ],
       "observacoesExtras": [
-        "Dose não é calculada por peso — é orientada por evento (a cada evacuação líquida), respeitando o teto máximo diário.",
+        "Dose não é calculada por peso: é orientada por evento (a cada evacuação líquida), respeitando o teto máximo diário.",
         "Manter hidratação oral; loperamida não substitui a reposição de líquidos.",
         "Bula do cloridrato de loperamida comprimido 2 mg (genérico Laboratório Globo, 13/10/2026): uso somente em adultos. Diarreia aguda: 4 mg iniciais e 2 mg após cada evacuação líquida, máximo 16 mg/dia; suspender após fezes formadas ou 24 h sem evacuar. Uso pediátrico a partir de 6 anos depende da bula do produto dispensado: conferir antes de orientar."
       ],
@@ -3573,7 +3585,7 @@
             }
           ],
           "restricoes": [
-            "Contraindicado para menores de 4 meses — risco de engasgo/aspiração.",
+            "Contraindicado para menores de 4 meses; risco de engasgo/aspiração.",
             "Aplicar em pequenas quantidades diretamente na mucosa, evitando o fundo da garganta."
           ]
         }
@@ -3589,7 +3601,7 @@
         "modo": "mesma_pediatrica"
       },
       "fontesAdulto": [
-        "Bula Daktarin Gel Oral (miconazol 20 mg/g) — Janssen/ANVISA: 'Adultos e crianças ≥2 anos: aplicar ½ colher-medida (2,5 mL) de gel, 4 vezes ao dia'."
+        "Bula Daktarin Gel Oral (miconazol 20 mg/g); Janssen/ANVISA: 'Adultos e crianças ≥2 anos: aplicar ½ colher-medida (2,5 mL) de gel, 4 vezes ao dia'."
       ],
       "entrada": {
         "unico": "idade"
@@ -3626,7 +3638,7 @@
         }
       ],
       "observacoesExtras": [
-        "Dose de referência para giardíase; a amebíase usa esquema posológico diferente (mais prolongado/dose maior) — confirmar na bula conforme indicação."
+        "Dose de referência para giardíase; a amebíase usa esquema posológico diferente (mais prolongado/dose maior); confirmar na bula conforme indicação."
       ],
       "fonte": "Bula ANVISA (Flagyl Pediátrico)",
       "nomesComerciais": [
@@ -3648,7 +3660,7 @@
       },
       "doseMaximaDiaAdultoMg": 750,
       "fontesAdulto": [
-        "Bula profissional Flagyl (metronidazol) — Sanofi/ANVISA: 'Giardíase, adultos: 250 mg, 3 vezes ao dia, por 5 dias'."
+        "Bula profissional Flagyl (metronidazol); Sanofi/ANVISA: 'Giardíase, adultos: 250 mg, 3 vezes ao dia, por 5 dias'."
       ],
       "entrada": {
         "adulto": {
@@ -3704,8 +3716,8 @@
         "vezesDia": 1
       },
       "fontesAdulto": [
-        "Bula profissional Revectina (ivermectina 6 mg) — Abbott/ANVISA: tabela peso x dose para estrongiloidíase/filariose/ascaridíase/escabiose/pediculose, ~200 mcg/kg dose única (15-24 kg: ½ comp.; 25-44 kg: 1 comp.; 45-64 kg: 1½ comp.; 65-79 kg: 2 comp.; ≥80 kg: 2½ comp.).",
-        "Drugs.com — Ivermectin Dosage Guide (tabela de peso para estrongiloidíase e oncocercose, adultos)."
+        "Bula profissional Revectina (ivermectina 6 mg); Abbott/ANVISA: tabela peso x dose para estrongiloidíase/filariose/ascaridíase/escabiose/pediculose, ~200 mcg/kg dose única (15-24 kg: ½ comp.; 25-44 kg: 1 comp.; 45-64 kg: 1½ comp.; 65-79 kg: 2 comp.; ≥80 kg: 2½ comp.).",
+        "Drugs.com; Ivermectin Dosage Guide (tabela de peso para estrongiloidíase e oncocercose, adultos)."
       ],
       "entrada": {
         "unico": "peso"
@@ -3734,8 +3746,8 @@
         }
       ],
       "observacoesExtras": [
-        "Segurança em menores de 4 anos não bem estabelecida — confirmar indicação e faixa etária na bula do produto e diretriz vigente.",
-        "Para teníase, a dose usual é menor (10–25 mg/kg dose única) — confirmar indicação antes de calcular."
+        "Segurança em menores de 4 anos não bem estabelecida; confirmar indicação e faixa etária na bula do produto e diretriz vigente.",
+        "Para teníase, a dose usual é menor (10 a 25 mg/kg dose única); confirmar indicação antes de calcular."
       ],
       "fonte": "Bula ANVISA / referências de esquistossomose",
       "nomesComerciais": [
@@ -3752,7 +3764,7 @@
         "vezesDia": 1
       },
       "fontesAdulto": [
-        "Bula profissional Praziquantel — Farmanguinhos/Fiocruz, ANVISA: esquistossomose, adultos 50 mg/kg dose única (esquemas alternativos: 40 mg/kg dose única ou 20 mg/kg 3x/dia com intervalo de 4-6h); crianças ≥4 anos 60 mg/kg dose única."
+        "Bula profissional Praziquantel; Farmanguinhos/Fiocruz, ANVISA: esquistossomose, adultos 50 mg/kg dose única (esquemas alternativos: 40 mg/kg dose única ou 20 mg/kg 3x/dia com intervalo de 4-6h); crianças ≥4 anos 60 mg/kg dose única."
       ],
       "entrada": {
         "unico": "peso"
@@ -3812,7 +3824,7 @@
       },
       "doseMaximaDiaAdultoMg": 1000,
       "fontesAdulto": [
-        "Bula profissional Annita (nitazoxanida) comprimido revestido 500 mg — ANVISA: 'Crianças acima de 12 anos e adultos: 1 comprimido (500 mg) de 12/12h, por 3 dias consecutivos'."
+        "Bula profissional Annita (nitazoxanida) comprimido revestido 500 mg; ANVISA: 'Crianças acima de 12 anos e adultos: 1 comprimido (500 mg) de 12/12h, por 3 dias consecutivos'."
       ],
       "entrada": {
         "adulto": {
@@ -3835,26 +3847,26 @@
       "formulacoes": [
         {
           "tipo": "gotas",
-          "rotulo": "Solução oral (gotas) — concentração usual 200 UI/gota",
+          "rotulo": "Solução oral (gotas): concentração usual 200 UI/gota",
           "viaTexto": "via oral, 1x/dia",
           "mgPorGota": null,
           "apresentacaoTexto": "frasco gotejador (concentração pode variar por fabricante)",
           "faixasTexto": [
             {
               "idadeMaxMeses": 12,
-              "texto": "400 UI/dia (≈ 2 gotas) — profilaxia de rotina"
+              "texto": "400 UI/dia (≈ 2 gotas): profilaxia de rotina"
             },
             {
               "idadeMaxMeses": 216,
-              "texto": "600 UI/dia (≈ 3 gotas) — profilaxia de rotina"
+              "texto": "600 UI/dia (≈ 3 gotas): profilaxia de rotina"
             },
             {
               "idadeMaxMeses": 9999,
-              "texto": "600–2.000 UI/dia (dose usual de manutenção em adultos; individualizar conforme exposição solar, idade e necessidade clínica — limite superior tolerável de 4.000 UI/dia sem avaliação médica)"
+              "texto": "3 a 10 gotas por dia (600 a 2.000 UI, na concentração usual de 200 UI/gota); individualizar conforme exposição solar, idade e necessidade clínica; limite superior tolerável de 4.000 UI/dia (20 gotas) sem avaliação médica"
             }
           ],
           "restricoes": [
-            "Dose expressa em Unidades Internacionais (UI), não em mg — cálculo automático de volume não se aplica.",
+            "Dose expressa em Unidades Internacionais (UI), não em mg; cálculo automático de volume não se aplica.",
             "Doses de tratamento de hipovitaminose D confirmada são maiores e devem ser individualizadas pelo médico."
           ]
         }
@@ -3874,8 +3886,8 @@
       },
       "doseMaximaDiaAdultoMg": 4000,
       "fontesAdulto": [
-        "NIH Office of Dietary Supplements — Vitamin D, Fact Sheet for Health Professionals (ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/): RDA 600 UI/dia (19-70a) a 800 UI/dia (>70a); UL = 4.000 UI/dia (100 mcg) para todos os adultos",
-        "IOM/National Academies — Dietary Reference Intakes for Calcium and Vitamin D (2011)"
+        "NIH Office of Dietary Supplements; Vitamin D, Fact Sheet for Health Professionals (ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/): RDA 600 UI/dia (19-70a) a 800 UI/dia (>70a); UL = 4.000 UI/dia (100 mcg) para todos os adultos",
+        "IOM/National Academies: Dietary Reference Intakes for Calcium and Vitamin D (2011)"
       ],
       "entrada": {
         "adulto": {
@@ -3932,8 +3944,8 @@
       },
       "doseMaximaDiaAdultoMg": 40,
       "fontesAdulto": [
-        "NIH Office of Dietary Supplements — Zinc, Fact Sheet for Health Professionals (ods.od.nih.gov/factsheets/Zinc-HealthProfessional/): RDA 8 mg/dia (mulheres) a 11 mg/dia (homens); UL = 40 mg/dia para adultos",
-        "IOM/National Academies — Dietary Reference Intakes for Vitamin A, Vitamin K, Arsenic, Boron, ... and Zinc (2001)"
+        "NIH Office of Dietary Supplements; Zinc, Fact Sheet for Health Professionals (ods.od.nih.gov/factsheets/Zinc-HealthProfessional/): RDA 8 mg/dia (mulheres) a 11 mg/dia (homens); UL = 40 mg/dia para adultos",
+        "IOM/National Academies: Dietary Reference Intakes for Vitamin A, Vitamin K, Arsenic, Boron... and Zinc (2001)"
       ],
       "entrada": {
         "adulto": {
@@ -3974,7 +3986,7 @@
         }
       ],
       "observacoesExtras": [
-        "Dose varia conforme indicação (profilática vs. tratamento de anemia megaloblástica) — confirmar com o prescritor.",
+        "Dose varia conforme indicação (profilática vs. tratamento de anemia megaloblástica); confirmar com o prescritor.",
         "Fracionamento do comprimido pode ser impreciso; considerar formulação manipulada em lactentes se necessário."
       ],
       "fonte": "Referência geral / Bula ANVISA",
@@ -3989,7 +4001,7 @@
       },
       "doseMaximaDiaAdultoMg": 5,
       "fontesAdulto": [
-        "NIH Office of Dietary Supplements — Folate, Fact Sheet for Health Professionals (ods.od.nih.gov/factsheets/Folate-HealthProfessional/): RDA 400 mcg DFE/dia; UL = 1.000 mcg/dia (formas sintéticas/suplementos, uso rotineiro)",
+        "NIH Office of Dietary Supplements; Folate, Fact Sheet for Health Professionals (ods.od.nih.gov/factsheets/Folate-HealthProfessional/): RDA 400 mcg DFE/dia; UL = 1.000 mcg/dia (formas sintéticas/suplementos, uso rotineiro)",
         "Referência geral de tratamento de anemia megaloblástica/carência de folato em adultos (1-5 mg/dia)"
       ],
       "entrada": {
@@ -4013,7 +4025,7 @@
       "formulacoes": [
         {
           "tipo": "gotas",
-          "rotulo": "Solução oral (megadose) — uso em programas de suplementação",
+          "rotulo": "Solução oral (megadose): uso em programas de suplementação",
           "viaTexto": "via oral, conforme calendário do programa",
           "mgPorGota": null,
           "apresentacaoTexto": "frasco/ampola conforme protocolo do Ministério da Saúde",
@@ -4032,19 +4044,19 @@
             }
           ],
           "restricoes": [
-            "Dose expressa em Unidades Internacionais (UI) — cálculo automático de volume não se aplica."
+            "Dose expressa em Unidades Internacionais (UI); cálculo automático de volume não se aplica."
           ]
         }
       ],
       "observacoesExtras": [
-        "Esquema de megadose do Programa Nacional de Suplementação de Vitamina A (Ministério da Saúde/OMS), indicado principalmente em áreas de risco de carência — não é suplementação diária de rotina.",
+        "Esquema de megadose do Programa Nacional de Suplementação de Vitamina A (Ministério da Saúde/OMS), indicado principalmente em áreas de risco de carência; não é suplementação diária de rotina.",
         "Superdosagem de vitamina A é tóxica (hipervitaminose A); respeitar rigorosamente o intervalo entre doses do programa."
       ],
       "fonte": "Ministério da Saúde / OMS (Programa Nacional de Suplementação de Vitamina A)",
       "doseMaximaDiaAdultoMg": 10000,
       "fontesAdulto": [
-        "NIH Office of Dietary Supplements — Vitamin A and Carotenoids, Fact Sheet for Health Professionals (ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/): RDA 900 mcg RAE / 3.000 UI (homens) e 700 mcg RAE / 2.333 UI (mulheres); UL = 3.000 mcg RAE / 10.000 UI/dia (vitamina A pré-formada) para adultos",
-        "Ministério da Saúde/OMS — Programa Nacional de Suplementação de Vitamina A (esquema de megadose periódica, população-alvo: crianças <5 anos; em alguns protocolos da OMS, puérperas)"
+        "NIH Office of Dietary Supplements; Vitamin A and Carotenoids, Fact Sheet for Health Professionals (ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/): RDA 900 mcg RAE / 3.000 UI (homens) e 700 mcg RAE / 2.333 UI (mulheres); UL = 3.000 mcg RAE / 10.000 UI/dia (vitamina A pré-formada) para adultos",
+        "Ministério da Saúde/OMS: Programa Nacional de Suplementação de Vitamina A (esquema de megadose periódica, população-alvo: crianças <5 anos; em alguns protocolos da OMS, puérperas)"
       ],
       "entrada": {
         "pediatrico": [
@@ -4064,13 +4076,13 @@
       "formulacoes": [
         {
           "tipo": "gotas",
-          "rotulo": "Solução oral (gotas) — associação Vitamina A + D3",
+          "rotulo": "Solução oral (gotas): associação Vitamina A + D3",
           "viaTexto": "via oral, 1x/dia",
           "mgPorGota": null,
           "apresentacaoTexto": "frasco gotejador (composição de UI por gota varia por fabricante)",
-          "textoDoseFixo": "Verificar posologia exata na bula do produto dispensado — composição de UI de vitamina A e D por gota varia significativamente entre fabricantes.",
+          "textoDoseFixo": "Verificar posologia exata na bula do produto dispensado; composição de UI de vitamina A e D por gota varia significativamente entre fabricantes.",
           "restricoes": [
-            "Dose expressa em Unidades Internacionais (UI) — cálculo automático de volume não se aplica."
+            "Dose expressa em Unidades Internacionais (UI); cálculo automático de volume não se aplica."
           ]
         }
       ],
@@ -4080,7 +4092,7 @@
       ],
       "fonte": "Bula de fabricante (referência genérica) / orientação SBP",
       "fontesAdulto": [
-        "NIH Office of Dietary Supplements — Vitamin A Fact Sheet (UL adulto 10.000 UI/dia) e Vitamin D Fact Sheet (UL adulto 4.000 UI/dia), apenas como referência de componentes isolados"
+        "NIH Office of Dietary Supplements; Vitamin A Fact Sheet (UL adulto 10.000 UI/dia) e Vitamin D Fact Sheet (UL adulto 4.000 UI/dia), apenas como referência de componentes isolados"
       ],
       "entrada": {
         "unico": "nenhum"
@@ -4118,7 +4130,7 @@
       ],
       "observacoesExtras": [
         "Esquema usual de suplementação (\"1 gota/kg/dia\", equivalente a ~10 mg/kg/dia); doses terapêuticas para deficiência franca (escorbuto) são maiores e devem ser individualizadas.",
-        "Concentração por gota varia entre fabricantes (ex.: 10 mg/gota vs. 8,33 mg/gota) — confirmar na bula do produto dispensado antes de orientar."
+        "Concentração por gota varia entre fabricantes (ex.: 10 mg/gota vs. 8,33 mg/gota): confirmar na bula do produto dispensado antes de orientar."
       ],
       "fonte": "Bula ANVISA (Redoxon/genéricos) / SBP (Departamento de Nutrologia)",
       "doseAdulto": {
@@ -4132,7 +4144,7 @@
       },
       "doseMaximaDiaAdultoMg": 2000,
       "fontesAdulto": [
-        "NIH Office of Dietary Supplements — Vitamin C, Fact Sheet for Health Professionals (ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/): RDA 90 mg/dia (homens) e 75 mg/dia (mulheres); UL = 2.000 mg/dia para adultos"
+        "NIH Office of Dietary Supplements; Vitamin C, Fact Sheet for Health Professionals (ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/): RDA 90 mg/dia (homens) e 75 mg/dia (mulheres); UL = 2.000 mg/dia para adultos"
       ],
       "entrada": {
         "adulto": {
@@ -4155,19 +4167,19 @@
       "formulacoes": [
         {
           "tipo": "gotas",
-          "rotulo": "Solução oral (gotas) — associação de vitaminas do complexo B",
+          "rotulo": "Solução oral (gotas): associação de vitaminas do complexo B",
           "viaTexto": "via oral, 1x/dia",
           "mgPorGota": null,
           "apresentacaoTexto": "frasco gotejador (composição varia por fabricante)",
-          "textoDoseFixo": "Posologia usual de 5 a 10 gotas, 1x/dia — confirmar dose exata e composição (B1, B2, B6, B12 etc.) na bula do produto específico dispensado."
+          "textoDoseFixo": "Posologia usual de 5 a 10 gotas, 1x/dia; confirmar dose exata e composição (B1, B2, B6, B12 etc.) na bula do produto específico dispensado."
         }
       ],
       "observacoesExtras": [
-        "\"Complexo B\" reúne formulações muito heterogêneas entre fabricantes (variam as vitaminas incluídas e as concentrações) — não existe uma dose de referência única aplicável a todos os produtos."
+        "\"Complexo B\" reúne formulações muito heterogêneas entre fabricantes (variam as vitaminas incluídas e as concentrações); não existe uma dose de referência única aplicável a todos os produtos."
       ],
       "fonte": "Referência geral / bula do fabricante específico",
       "fontesAdulto": [
-        "NIH Office of Dietary Supplements — Fact Sheets individuais de Vitamin B6 (UL 100 mg/dia), Niacin (UL 35 mg/dia forma suplementar) e Folate (UL 1.000 mcg/dia), usados apenas como referência de componentes isolados"
+        "NIH Office of Dietary Supplements; Fact Sheets individuais de Vitamin B6 (UL 100 mg/dia), Niacin (UL 35 mg/dia forma suplementar) e Folate (UL 1.000 mcg/dia), usados apenas como referência de componentes isolados"
       ],
       "entrada": {
         "unico": "nenhum"
@@ -4202,7 +4214,7 @@
           "mgPorGota": null,
           "apresentacaoTexto": "frasco gotejador (concentração por gota varia por fabricante)",
           "restricoes": [
-            "Concentração de UI/mg por gota varia entre fabricantes — confirmar na bula do produto dispensado antes de orientar."
+            "Concentração de UI/mg por gota varia entre fabricantes; confirmar na bula do produto dispensado antes de orientar."
           ]
         }
       ],
@@ -4221,7 +4233,7 @@
       },
       "doseMaximaDiaAdultoMg": 1000,
       "fontesAdulto": [
-        "NIH Office of Dietary Supplements — Vitamin E, Fact Sheet for Health Professionals (ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/): RDA 15 mg alfa-tocoferol/dia (≥14 anos); UL = 1.000 mg/dia (formas suplementares) para adultos ≥19 anos"
+        "NIH Office of Dietary Supplements; Vitamin E, Fact Sheet for Health Professionals (ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/): RDA 15 mg alfa-tocoferol/dia (≥14 anos); UL = 1.000 mg/dia (formas suplementares) para adultos ≥19 anos"
       ],
       "entrada": {
         "adulto": {
@@ -4244,15 +4256,15 @@
       "formulacoes": [
         {
           "tipo": "gotas",
-          "rotulo": "Solução oral (gotas) — polivitamínico multi-componente",
+          "rotulo": "Solução oral (gotas): polivitamínico multi-componente",
           "viaTexto": "via oral, conforme bula",
           "mgPorGota": null,
           "apresentacaoTexto": "frasco gotejador (composição e concentração variam por fabricante)",
-          "textoDoseFixo": "Dose variável conforme a formulação e a marca do produto — seguir estritamente a posologia da bula específica do polivitamínico dispensado."
+          "textoDoseFixo": "Dose variável conforme a formulação e a marca do produto; seguir estritamente a posologia da bula específica do polivitamínico dispensado."
         }
       ],
       "observacoesExtras": [
-        "Polivitamínicos reúnem combinações muito heterogêneas de vitaminas (A, C, D, E, complexo B) em concentrações que variam amplamente entre fabricantes — não existe fórmula de cálculo única.",
+        "Polivitamínicos reúnem combinações muito heterogêneas de vitaminas (A, C, D, E, complexo B) em concentrações que variam amplamente entre fabricantes; não existe fórmula de cálculo única.",
         "Para a maioria das crianças com alimentação variada e equilibrada, a suplementação rotineira com polivitamínico não é necessária (SBP); avaliar a real indicação clínica antes de recomendar."
       ],
       "fonte": "Referência geral / bula do fabricante específico / orientação SBP",
@@ -4284,7 +4296,7 @@
         }
       ],
       "observacoesExtras": [
-        "Dose calculada em ferro elementar. Profilático: 1–2 mg/kg/dia | Terapêutico: 3–6 mg/kg/dia (mesma faixa terapêutica de referência do sulfato ferroso).",
+        "Dose calculada em ferro elementar. Profilático: 1 a 2 mg/kg/dia | Terapêutico: 3 a 6 mg/kg/dia (mesma faixa terapêutica de referência do sulfato ferroso).",
         "Frequentemente melhor tolerado no trato gastrointestinal do que o sulfato ferroso, sendo uma alternativa comum em caso de intolerância."
       ],
       "fonte": "Bula ANVISA (referência genérica de complexo férrico polimaltosado)",
@@ -4299,7 +4311,7 @@
       },
       "doseMaximaDiaAdultoMg": 300,
       "fontesAdulto": [
-        "Bula ANVISA — NORIPURUM® (ferripolimaltose/ferro polimaltosado), comprimido mastigável 100 mg e solução oral 50 mg/mL de ferro elementar, Takeda Pharma/Blanver (blanver.com.br/wp-content/uploads/2025/07/bula_Noripurum_Paciente.pdf)"
+        "Bula ANVISA: NORIPURUM® (ferripolimaltose/ferro polimaltosado), comprimido mastigável 100 mg e solução oral 50 mg/mL de ferro elementar, Takeda Pharma/Blanver (blanver.com.br/wp-content/uploads/2025/07/bula_Noripurum_Paciente.pdf)"
       ],
       "entrada": {
         "adulto": {
@@ -4316,74 +4328,112 @@
       "nome": "Salbutamol",
       "categoria": "Respiratório / Broncodilatadores",
       "doseBase": {
-        "tipo": "mgkg_dose",
-        "doseMgKg": {
-          "min": 0.1,
-          "max": 0.15
-        },
-        "vezesDia": 4,
-        "doseMaximaDoseMg": 4
+        "tipo": "individualizado"
       },
       "idadeMinimaMeses": 0,
       "formulacoes": [
         {
           "tipo": "nebulizacao",
           "rotulo": "Solução para nebulização 5 mg/mL",
-          "viaTexto": "via inalatória (nebulização), a cada 6 horas conforme necessidade",
+          "viaTexto": "via inalatória (nebulização)",
           "concentracaoMgMl": 5,
-          "apresentacaoTexto": "diluir 0,5 mL (10 gotas) em SF 0,9% até completar 2,5 mL",
+          "apresentacaoTexto": "frasco com 10 mL (5 mg/mL)",
+          "textoAdulto": "0,5 a 1 mL, até 4x/dia",
+          "faixasTexto": [
+            {
+              "idadeMaxMeses": 143,
+              "texto": "0,5 mL, até 4x/dia"
+            },
+            {
+              "idadeMaxMeses": 9999,
+              "texto": "0,5 a 1 mL, até 4x/dia"
+            }
+          ],
           "restricoes": [
-            "Via preferencial em crise aguda por início de ação mais rápido; usar sob supervisão."
-          ]
+            "Inalar pela boca até cessar a névoa (cerca de 10 minutos). Descartar a sobra do copo do nebulizador.",
+            "Crianças menores de 12 anos: algumas podem precisar de até 1 mL por nebulização (bula).",
+            "Adultos (bula): também pode ser usado sem diluir, 2 mL (10 mg) no nebulizador até a broncodilatação (3 a 5 minutos), sob orientação médica.",
+            "Abaixo de 18 meses a eficácia é incerta e pode ocorrer hipoxemia transitória: considerar oxigênio suplementar.",
+            "Frasco aberto: usar em até 30 dias."
+          ],
+          "diluicaoTexto": "diluir em soro fisiológico 0,9% estéril até completar 2 a 2,5 mL no copinho do nebulizador"
         },
         {
           "tipo": "liquido",
           "rotulo": "Xarope 2 mg/5 mL (0,4 mg/mL)",
-          "viaTexto": "via oral a cada 6-8 horas",
+          "viaTexto": "via oral",
           "concentracaoMgMl": 0.4,
-          "apresentacaoTexto": "frasco com 120 mL + copo dosador"
+          "apresentacaoTexto": "frasco com 120 mL + copo dosador de 15 mL",
+          "textoAdulto": "10 mL, 3 a 4x/dia",
+          "faixasTexto": [
+            {
+              "idadeMaxMeses": 23,
+              "alerta": true,
+              "texto": "Xarope: uso a partir de 2 anos (bula Aerolin). Abaixo dessa idade, usar a via inalatória, conforme orientação médica."
+            },
+            {
+              "idadeMaxMeses": 71,
+              "texto": "2,5 a 5 mL, 3 a 4x/dia"
+            },
+            {
+              "idadeMaxMeses": 143,
+              "texto": "5 mL, 3 a 4x/dia"
+            },
+            {
+              "idadeMaxMeses": 9999,
+              "texto": "5 a 10 mL, 3 a 4x/dia"
+            }
+          ],
+          "restricoes": [
+            "Adultos: se a broncodilatação não for adequada, cada dose pode subir aos poucos até 20 mL. Idosos e pacientes muito sensíveis a beta-agonistas: começar com 5 mL, 3 a 4x/dia.",
+            "Não usar como tratamento da crise aguda: início de ação em cerca de 30 minutos."
+          ]
         },
         {
           "tipo": "spray",
-          "rotulo": "Aerossol dosimetrado (MDI) 100 mcg/dose",
-          "viaTexto": "via inalatória, conforme crise",
-          "mgPorGota": null,
-          "apresentacaoTexto": "frasco com espaçador e máscara (uso preferencial em crianças < 5 anos)",
-          "textoDoseFixo": "1-2 jatos (100-200 mcg), a cada 6 horas, com espaçador e máscara facial",
+          "rotulo": "Aerossol dosimetrado 100 mcg/jato",
+          "viaTexto": "via inalatória oral, de preferência com espaçador",
+          "apresentacaoTexto": "frasco com 200 doses",
+          "textoAdulto": "1 a 2 jatos na crise, até 4x/dia",
+          "faixasTexto": [
+            {
+              "idadeMaxMeses": 143,
+              "texto": "1 jato na crise (pode subir para 2 jatos), até 4x/dia"
+            },
+            {
+              "idadeMaxMeses": 9999,
+              "texto": "1 a 2 jatos na crise, até 4x/dia"
+            }
+          ],
           "restricoes": [
-            "Via inalatória (spray/nebulização) é preferível à via oral para o tratamento de crises agudas, por início de ação mais rápido e menos efeitos adversos."
+            "Antes de exercício físico: adultos 2 jatos; crianças 1 jato (pode subir para 2).",
+            "Uso contínuo: até 2 jatos, 4x/dia. Não passar de 4 vezes ao dia.",
+            "Agitar antes de usar e acionar junto com a inspiração. Crianças pequenas: usar espaçador com máscara facial."
           ]
         }
       ],
       "observacoesExtras": [
-        "A via oral (xarope) não é recomendada para crises agudas, devido ao início de ação lento (cerca de 30 min) e maior incidência de tremores/taquicardia; é mais usada em manutenção quando a via inalatória não está disponível.",
-        "Efeitos adversos comuns: taquicardia, tremores, hipocalemia em doses altas."
+        "Precisar usar mais vezes do que o habitual indica piora do controle da asma: encaminhar para reavaliação médica.",
+        "Efeitos adversos comuns: tremor, dor de cabeça, taquicardia e palpitações; hipocalemia em doses altas.",
+        "Não usar junto com betabloqueadores não seletivos, como o propranolol.",
+        "Doses conferidas nas bulas Aerolin xarope (GSK, aprovada pela Anvisa em 29/08/2023), Aerolin solução para nebulização 5 mg/mL (GSK) e Aerogold aerossol 100 mcg/dose (Glenmark)."
       ],
-      "fonte": "Bula ANVISA (Aerolin/genéricos) / Neoped / PedBook",
+      "fonte": "Bulas Aerolin xarope e Aerolin solução para nebulização (GSK) / Aerogold aerossol (Glenmark)",
       "nomesComerciais": [
         "Aerolin",
         "Aerojet",
         "Neutoss",
         "Aerodini",
-        "Butalab"
+        "Butalab",
+        "Aerogold"
       ],
-      "doseAdulto": {
-        "modo": "fixa",
-        "doseMg": {
-          "min": 2,
-          "max": 4
-        },
-        "vezesDia": 4,
-        "doseMaximaDiaMg": 16
-      },
-      "doseMaximaDiaAdultoMg": 16,
       "entrada": {
         "adulto": {
-          "meses": 144,
-          "rotulo": "a partir de 12 anos"
+          "meses": 216,
+          "rotulo": "a partir de 18 anos"
         },
         "pediatrico": [
-          "peso"
+          "idade"
         ]
       }
     },
@@ -4398,20 +4448,32 @@
       "ocultarPeso": true,
       "formulacoes": [
         {
-          "tipo": "spray",
-          "rotulo": "Suspensão para nebulização 0,25 mg/mL ou 0,5 mg/mL",
+          "tipo": "nebulizacao",
+          "rotulo": "Suspensão para nebulização 0,5 mg/mL",
           "viaTexto": "via inalatória (nebulização)",
-          "mgPorGota": null,
-          "apresentacaoTexto": "ampola/frasco de 2 mL",
-          "textoDoseFixo": "Manutenção: 0,25-1 mg/dia (dose única ou dividida 12/12h) | Crise aguda/crupe: 2 mg em dose única, podendo repetir conforme orientação médica",
+          "concentracaoMgMl": 0.5,
+          "apresentacaoTexto": "ampola de 2 mL (1 mg)",
+          "textoDoseFixo": "Manutenção: 0,5 a 2 mL por dia (0,25 a 1 mg), em dose única ou dividida de 12/12h | Crise aguda/crupe: 4 mL (2 mg) em dose única, podendo repetir conforme orientação médica",
           "restricoes": [
-            "Dose fixa, não calculada por peso — conforme bula ANVISA (Pulmicort/genéricos)."
+            "Dose fixa, não calculada por peso; conforme bula ANVISA (Pulmicort/genéricos)."
+          ]
+        },
+        {
+          "tipo": "nebulizacao",
+          "rotulo": "Suspensão para nebulização 0,25 mg/mL",
+          "viaTexto": "via inalatória (nebulização)",
+          "concentracaoMgMl": 0.25,
+          "apresentacaoTexto": "ampola de 2 mL (0,5 mg)",
+          "textoDoseFixo": "Manutenção: 1 a 4 mL por dia (0,25 a 1 mg), em dose única ou dividida de 12/12h | Crise aguda/crupe: 8 mL (2 mg) em dose única, podendo repetir conforme orientação médica",
+          "restricoes": [
+            "Dose fixa, não calculada por peso; conforme bula ANVISA (Pulmicort/genéricos).",
+            "Na crise, a apresentação de 0,5 mg/mL exige metade do volume (4 mL)."
           ]
         }
       ],
       "observacoesExtras": [
         "Indicado para manutenção de asma (anti-inflamatório inalatório) e crupe (laringotraqueobronquite viral) em bebês e crianças.",
-        "Uso prolongado em altas doses pode associar-se a candidíase orofaríngea — orientar higiene oral/lavagem da face após uso."
+        "Uso prolongado em altas doses pode associar-se a candidíase orofaríngea; orientar higiene oral/lavagem da face após uso."
       ],
       "fonte": "Bula ANVISA (Pulmicort/Busonid) / Neoped",
       "nomesComerciais": [
@@ -4428,7 +4490,7 @@
       },
       "doseMaximaDiaAdultoMg": 4,
       "fontesAdulto": [
-        "Bula ANVISA Pulmicort® (budesonida) suspensão para nebulização, AstraZeneca — 'Adultos e idosos: dose inicial 1-2 mg/dia (1-2x/dia); manutenção 0,5-4 mg/dia, podendo aumentar em casos muito graves'; 'dose única diária: 0,25-1 mg/dia' — https://www.astrazeneca.com.br/content/dam/az-br/Medicine/medicine-pdf/Pulmicort_Suspens%C3%A3o_para_Nebuliza%C3%A7%C3%A3o_Bula_Paciente.pdf"
+        "Bula ANVISA Pulmicort® (budesonida) suspensão para nebulização, AstraZeneca, 'Adultos e idosos: dose inicial 1-2 mg/dia (1-2x/dia); manutenção 0,5-4 mg/dia, podendo aumentar em casos muito graves'; 'dose única diária: 0,25-1 mg/dia', https://www.astrazeneca.com.br/content/dam/az-br/Medicine/medicine-pdf/Pulmicort_Suspens%C3%A3o_para_Nebuliza%C3%A7%C3%A3o_Bula_Paciente.pdf"
       ],
       "entrada": {
         "unico": "nenhum"
@@ -4547,7 +4609,7 @@
       },
       "doseMaximaDiaAdultoMg": 5,
       "fontesAdulto": [
-        "Bula Desalex (desloratadina) — bula do paciente, Organon: https://www.organon.com/brazil/wp-content/uploads/sites/33/2023/06/desalex_bula_paciente.pdf"
+        "Bula Desalex (desloratadina): bula do paciente, Organon: https://www.organon.com/brazil/wp-content/uploads/sites/33/2023/06/desalex_bula_paciente.pdf"
       ],
       "entrada": {
         "adulto": {
@@ -4578,7 +4640,7 @@
           "textoDoseFixo": "Aplicar em todo o corpo (couro cabeludo à planta dos pés; em crianças, incluir face e couro cabeludo), deixar agir 8-14h e lavar. Repetir em 7 dias se necessário.",
           "restricoes": [
             "Primeira linha para escabiose a partir de 2 meses de idade.",
-            "Para menores de 2 meses, a primeira escolha costuma ser enxofre tópico 5-10% — permetrina não é recomendada nessa faixa."
+            "Para menores de 2 meses, a primeira escolha costuma ser enxofre tópico 5-10%; permetrina não é recomendada nessa faixa."
           ]
         }
       ],
@@ -4597,7 +4659,7 @@
         "modo": "mesma_pediatrica"
       },
       "fontesAdulto": [
-        "Bula Permenati 5% (permetrina) — Nativita/ANVISA: aplicação em todo o corpo, deixar agir 8-14h antes de lavar; volume aplicado varia por tamanho corporal, não por peso (crianças 2-5 anos: até 7,5 mL; 6-12 anos: até 15 mL; ≥12 anos/adultos: até 30 mL, podendo chegar a 60 mL para cobertura corporal total em pessoas de maior porte)."
+        "Bula Permenati 5% (permetrina); Nativita/ANVISA: aplicação em todo o corpo, deixar agir 8-14h antes de lavar; volume aplicado varia por tamanho corporal, não por peso (crianças 2-5 anos: até 7,5 mL; 6-12 anos: até 15 mL; ≥12 anos/adultos: até 30 mL, podendo chegar a 60 mL para cobertura corporal total em pessoas de maior porte)."
       ],
       "entrada": {
         "unico": "nenhum"
@@ -4622,7 +4684,7 @@
           "apresentacaoTexto": "bisnaga de 15-30 g",
           "textoDoseFixo": "Aplicar camada fina na área afetada, 1-2x/dia, por até 7 dias (reavaliar se sem melhora em 4 semanas)",
           "restricoes": [
-            "Crianças e lactentes absorvem proporcionalmente mais corticosteroide tópico que adultos (maior razão superfície/peso corporal) — usar a menor quantidade eficaz.",
+            "Crianças e lactentes absorvem proporcionalmente mais corticosteroide tópico que adultos (maior razão superfície/peso corporal); usar a menor quantidade eficaz.",
             "Evitar uso oclusivo prolongado sob fraldas (a fralda já atua como curativo oclusivo)."
           ]
         }
@@ -4656,13 +4718,28 @@
           "apresentacaoTexto": "envelope para diluir em 1 litro de água filtrada/fervida",
           "textoDoseFixo": "Plano A (prevenção, em casa): ≈10 mL/kg por episódio de vômito/diarreia (< 1 ano: 50-100 mL; 1-10 anos: 100-200 mL; > 10 anos: à vontade) | Plano B (unidade de saúde): 50-100 mL/kg em 4-6 horas, fracionado a cada 10-15 min",
           "restricoes": [
+            "Plano A, volume de referência por idade: menores de 1 ano, 50 a 100 mL; 1 a 10 anos, 100 a 200 mL; maiores de 10 anos, à vontade.",
             "Oferecer em pequenas porções e com frequência para melhorar a aceitação e reduzir vômitos.",
             "Manter aleitamento materno e alimentação habitual durante o tratamento."
+          ],
+          "planosMlPorKg": [
+            {
+              "rotulo": "Plano A (em casa)",
+              "min": 10,
+              "max": 10,
+              "sufixo": "após cada evacuação líquida ou vômito"
+            },
+            {
+              "rotulo": "Plano B (unidade de saúde)",
+              "min": 50,
+              "max": 100,
+              "sufixo": "em 4 a 6 horas, em goles a cada 10 a 15 minutos"
+            }
           ]
         }
       ],
       "observacoesExtras": [
-        "Diluir sempre em 1 litro de água — soluções mais concentradas que o recomendado podem ser perigosas (hipernatremia).",
+        "Diluir sempre em 1 litro de água; soluções mais concentradas que o recomendado podem ser perigosas (hipernatremia).",
         "Sinais de desidratação grave (letargia, olhos fundos, sinal da prega positivo, incapacidade de ingerir líquidos) exigem avaliação médica imediata para hidratação venosa (Plano C)."
       ],
       "fonte": "Ministério da Saúde / OMS / SBP (Guia de Diarreia Aguda)",
@@ -4675,11 +4752,11 @@
         "modo": "mesma_pediatrica"
       },
       "fontesAdulto": [
-        "Ministério da Saúde - Manejo do Paciente com Diarreia / Fluxograma Diarreia e Vômitos (saude.df.gov.br)",
-        "Ministério da Saúde / OMS - Doenças Diarreicas Agudas (gov.br/saude)"
+        "Ministério da Saúde: Manejo do Paciente com Diarreia / Fluxograma Diarreia e Vômitos (saude.df.gov.br)",
+        "Ministério da Saúde / OMS: Doenças Diarreicas Agudas (gov.br/saude)"
       ],
       "entrada": {
-        "unico": "nenhum"
+        "unico": "peso"
       }
     },
     {
@@ -4798,7 +4875,7 @@
         "Esquema de fase aguda: dose inicial pode ser dobrada nos primeiros dias, conforme orientação médica, depois reduzida.",
         "Referência baseada em bula internacional (Smecta); confirmar a posologia exata do produto comercializado no Brasil antes de orientar."
       ],
-      "fonte": "Bula de referência internacional (Smecta) — confirmar produto nacional",
+      "fonte": "Bula de referência internacional (Smecta); confirmar produto nacional",
       "doseAdulto": {
         "modo": "fixa",
         "doseMg": {
@@ -4810,8 +4887,8 @@
       },
       "doseMaximaDiaAdultoMg": 9000,
       "fontesAdulto": [
-        "Monografia diosmectita (referência internacional/Vidal - AccessMedicina, accessmedicina.mhmedical.com)",
-        "Diosmectita - Informação Geral (indice.eu, base em bula Smecta/SmectaGo)"
+        "Monografia diosmectita (referência internacional/Vidal; AccessMedicina, accessmedicina.mhmedical.com)",
+        "Diosmectita: Informação Geral (indice.eu, base em bula Smecta/SmectaGo)"
       ],
       "entrada": {
         "adulto": {
@@ -4858,10 +4935,10 @@
       },
       "doseMaximaDiaAdultoMg": 10,
       "fontesAdulto": [
-        "Sleep Foundation — Melatonin Dosage: How Much Melatonin Should I Take? (sleepfoundation.org/melatonin/melatonin-dosage-how-much-should-you-take) — dose usual para insônia em adultos: 1-5 mg",
-        "American Academy of Sleep Medicine (AASM) — Clinical Practice Guideline for the Pharmacologic Treatment of Chronic Insomnia in Adults (2017), PubMed 27998379",
-        "Revisão de literatura — 'Optimal Melatonin Dose in Older Adults: A Clinical Review of the Literature', PubMed 31383052",
-        "Nota regulatória ANVISA — autorização de melatonina como suplemento alimentar restrita a ≥19 anos, consumo diário máximo de 0,21 mg (gov.br/saude; x.com/anvisa_oficial/status/1449101371114917890)"
+        "Sleep Foundation: Melatonin Dosage: How Much Melatonin Should I Take? (sleepfoundation.org/melatonin/melatonin-dosage-how-much-should-you-take); dose usual para insônia em adultos: 1-5 mg",
+        "American Academy of Sleep Medicine (AASM); Clinical Practice Guideline for the Pharmacologic Treatment of Chronic Insomnia in Adults (2017), PubMed 27998379",
+        "Revisão de literatura: 'Optimal Melatonin Dose in Older Adults: A Clinical Review of the Literature', PubMed 31383052",
+        "Nota regulatória ANVISA: autorização de melatonina como suplemento alimentar restrita a ≥19 anos, consumo diário máximo de 0,21 mg (gov.br/saude; x.com/anvisa_oficial/status/1449101371114917890)"
       ],
       "entrada": {
         "adulto": {
@@ -4902,8 +4979,8 @@
         "modo": "mesma_pediatrica"
       },
       "fontesAdulto": [
-        "Bula ANVISA Cloranfenicol colírio (Neo Química) — 'Instile 1 ou 2 gotas no olho afetado, a cada 1 ou 2 horas, de acordo com a orientação médica'; indicado para uso adulto — https://www.saudedireta.com.br/catinc/drugs/bulas/cloranfenicolneoquimica.pdf",
-        "Bula Cloranfenicol Allergan colírio — mesma posologia (1-2 gotas a cada 1-2h); 'uso adulto' — https://consultaremedios.com.br/cloranfenicol-allergan/bula"
+        "Bula ANVISA Cloranfenicol colírio (Neo Química), 'Instile 1 ou 2 gotas no olho afetado, a cada 1 ou 2 horas, de acordo com a orientação médica'; indicado para uso adulto, https://www.saudedireta.com.br/catinc/drugs/bulas/cloranfenicolneoquimica.pdf",
+        "Bula Cloranfenicol Allergan colírio, mesma posologia (1-2 gotas a cada 1-2h); 'uso adulto', https://consultaremedios.com.br/cloranfenicol-allergan/bula"
       ],
       "entrada": {
         "unico": "nenhum"
@@ -4944,7 +5021,7 @@
         "modo": "mesma_pediatrica"
       },
       "fontesAdulto": [
-        "Bula ANVISA Tobrex® (tobramicina colírio 0,3%, Novartis) — 'Infecções leves a moderadas: uma ou duas gotas a cada 4 horas'; 'Infecções graves: duas gotas de hora em hora até melhora, depois reduzir'; 'a tobramicina é segura e eficaz para uso em crianças... não é necessária alteração da posologia' (mesmo esquema adulto/pediátrico) — https://www.saudedireta.com.br/catinc/drugs/bulas/tobrex.pdf"
+        "Bula ANVISA Tobrex® (tobramicina colírio 0,3%, Novartis); 'Infecções leves a moderadas: uma ou duas gotas a cada 4 horas'; 'Infecções graves: duas gotas de hora em hora até melhora, depois reduzir'; 'a tobramicina é segura e eficaz para uso em crianças... não é necessária alteração da posologia' (mesmo esquema adulto/pediátrico); https://www.saudedireta.com.br/catinc/drugs/bulas/tobrex.pdf"
       ],
       "entrada": {
         "unico": "nenhum"
@@ -4984,7 +5061,7 @@
         "modo": "mesma_pediatrica"
       },
       "fontesAdulto": [
-        "Bula ANVISA Ciloxan® Otológico (ciprofloxacino 0,3%, Novartis) — 'Instilar 3 a 4 gotas no conduto auditivo externo do ouvido afetado 2 a 3 vezes ao dia'; 'duração do tratamento em geral não excede 5 a 10 dias'; indicado para 'uso adulto e pediátrico', sem posologia diferenciada por idade; segurança/eficácia não estabelecidas em crianças menores de 1 ano — https://www.saudedireta.com.br/catinc/drugs/bulas/ciloxanotologico.pdf"
+        "Bula ANVISA Ciloxan® Otológico (ciprofloxacino 0,3%, Novartis), 'Instilar 3 a 4 gotas no conduto auditivo externo do ouvido afetado 2 a 3 vezes ao dia'; 'duração do tratamento em geral não excede 5 a 10 dias'; indicado para 'uso adulto e pediátrico', sem posologia diferenciada por idade; segurança/eficácia não estabelecidas em crianças menores de 1 ano, https://www.saudedireta.com.br/catinc/drugs/bulas/ciloxanotologico.pdf"
       ],
       "entrada": {
         "unico": "nenhum"
@@ -5009,8 +5086,8 @@
           "apresentacaoTexto": "frasco gotejador com 5 ou 10 mL",
           "textoDoseFixo": "3-4 gotas no ouvido afetado, 2 a 4x/dia",
           "restricoes": [
-            "Contém corticoide (fluocinolona) — uso prolongado pode causar atrofia local; não usar por período superior ao orientado.",
-            "Contém neomicina — ototoxicidade relatada com uso tópico; evitar se houver suspeita de perfuração timpânica.",
+            "Contém corticoide (fluocinolona); uso prolongado pode causar atrofia local; não usar por período superior ao orientado.",
+            "Contém neomicina: ototoxicidade relatada com uso tópico; evitar se houver suspeita de perfuração timpânica.",
             "Contém lidocaína (anestésico local) na formulação."
           ]
         }
@@ -5023,7 +5100,7 @@
         "modo": "mesma_pediatrica"
       },
       "fontesAdulto": [
-        "Bula ANVISA de associação neomicina + polimixina B + fluocinolona (+ lidocaína) solução otológica, ex. Otosylase (Geolab), equivalente genérico de Otosynalar — 'três ou quatro gotas instiladas na orelha, 2 a 4 vezes ao dia', indicado para uso adulto e pediátrico sem distinção posológica por idade; recomendação de restringir uso em crianças 'a um curto período de tempo e à menor quantidade possível' — https://www.geolab.com.br/wp-content/uploads/2021/05/OTOSYLASE-Bula-Profissional.pdf"
+        "Bula ANVISA de associação neomicina + polimixina B + fluocinolona (+ lidocaína) solução otológica, ex. Otosylase (Geolab), equivalente genérico de Otosynalar, 'três ou quatro gotas instiladas na orelha, 2 a 4 vezes ao dia', indicado para uso adulto e pediátrico sem distinção posológica por idade; recomendação de restringir uso em crianças 'a um curto período de tempo e à menor quantidade possível', https://www.geolab.com.br/wp-content/uploads/2021/05/OTOSYLASE-Bula-Profissional.pdf"
       ],
       "entrada": {
         "unico": "nenhum"
@@ -5056,10 +5133,10 @@
         }
       ],
       "observacoesExtras": [
-        "Dose por evento (não diária) — repetir a cada 5 a 15 minutos conforme resposta clínica, sem número fixo de repetições estabelecido pela fonte.",
+        "Dose por evento (não diária): repetir a cada 5 a 15 minutos conforme resposta clínica, sem número fixo de repetições estabelecido pela fonte.",
         "Acionar suporte de emergência (SAMU 192) em paralelo à administração.",
-        "Entrada adicionada em 11/09/2026 com a fórmula clássica de anafilaxia (0,01 mg/kg/dose, máximo 0,3 mg, podendo repetir a cada 5-15 min), consistente com diretrizes consagradas (SBP/AAP) — ainda não verificada diretamente em bula ANVISA de um produto específico. Revisão pendente.",
-        "Anafilaxia (IM, face anterolateral da coxa): crianças 0,01 mg/kg (máx. 0,3 mg); adolescentes e adultos 0,3–0,5 mg (máx. 0,5 mg por dose). Pode repetir a cada 5–15 min conforme resposta (bula e consenso SBP/ASBAI)."
+        "Entrada adicionada em 11/09/2026 com a fórmula clássica de anafilaxia (0,01 mg/kg/dose, máximo 0,3 mg, podendo repetir a cada 5-15 min), consistente com diretrizes consagradas (SBP/AAP); ainda não verificada diretamente em bula ANVISA de um produto específico. Revisão pendente.",
+        "Anafilaxia (IM, face anterolateral da coxa): crianças 0,01 mg/kg (máx. 0,3 mg); adolescentes e adultos 0,3 a 0,5 mg (máx. 0,5 mg por dose). Pode repetir a cada 5 a 15 min conforme resposta (bula e consenso SBP/ASBAI)."
       ],
       "fonte": "Diretrizes clínicas SBP/AAP para anafilaxia pediátrica",
       "nomesComerciais": [
@@ -5123,7 +5200,7 @@
         },
         {
           "tipo": "gotas",
-          "rotulo": "Solução oral gotas 10 mg/mL — cálculo por peso (bula, até 6 anos)",
+          "rotulo": "Solução oral gotas 10 mg/mL: cálculo por peso (bula, até 6 anos)",
           "viaTexto": "via oral, 3 vezes ao dia",
           "mgPorGota": 0.5,
           "apresentacaoTexto": "frasco gotejador com 20 mL (1 mL = 20 gotas)",
@@ -5132,20 +5209,20 @@
               "idadeMaxMeses": 2,
               "mgPorKg": 4.5,
               "fracionamento": 3,
-              "descricao": "crianças até 3 meses — 1,5 mg/kg/dose, 3 vezes ao dia"
+              "descricao": "crianças até 3 meses: 1,5 mg/kg/dose, 3 vezes ao dia"
             },
             {
               "idadeMaxMeses": 11,
               "mgPorKg": 2.1,
               "fracionamento": 3,
-              "descricao": "crianças de 3 a 11 meses — 0,7 mg/kg/dose, 3 vezes ao dia"
+              "descricao": "crianças de 3 a 11 meses: 0,7 mg/kg/dose, 3 vezes ao dia"
             },
             {
               "idadeMaxMeses": 72,
               "mgPorKgMin": 0.9,
               "mgPorKgMax": 1.5,
               "fracionamento": 3,
-              "descricao": "crianças de 1 a 6 anos — 0,3 a 0,5 mg/kg/dose, 3 vezes ao dia"
+              "descricao": "crianças de 1 a 6 anos: 0,3 a 0,5 mg/kg/dose, 3 vezes ao dia"
             },
             {
               "idadeMaxMeses": 9999,
@@ -5166,7 +5243,7 @@
             {
               "idadeMaxMeses": 72,
               "alerta": true,
-              "texto": "Drágea: uso aprovado em bula somente a partir de 6 anos (engolir inteira, sem partir/mastigar) — para crianças mais novas, usar a solução oral em gotas."
+              "texto": "Drágea: uso aprovado em bula somente a partir de 6 anos (engolir inteira, sem partir/mastigar); para crianças mais novas, usar a solução oral em gotas."
             },
             {
               "idadeMaxMeses": 9999,
@@ -5177,7 +5254,7 @@
         {
           "tipo": "injetavel",
           "rotulo": "Solução injetável 20 mg/mL (IM)",
-          "viaTexto": "via intramuscular, lenta — pode repetir conforme necessidade clínica, respeitando o teto diário",
+          "viaTexto": "via intramuscular, lenta: pode repetir conforme necessidade clínica, respeitando o teto diário",
           "concentracaoMgMl": 20,
           "apresentacaoTexto": "ampola de 1 mL",
           "faixasTexto": [
@@ -5191,7 +5268,7 @@
             },
             {
               "idadeMaxMeses": 9999,
-              "texto": "1 a 2 ampolas (20 a 40 mg = 1 a 2 mL), podendo repetir várias vezes ao dia — adultos e adolescentes acima de 12 anos."
+              "texto": "1 a 2 mL (1 a 2 ampolas), podendo repetir várias vezes ao dia; adultos e adolescentes acima de 12 anos."
             }
           ],
           "restricoes": [
@@ -5202,12 +5279,12 @@
       ],
       "observacoesExtras": [
         "Contraindicado em miastenia grave e megacólon e em hipersensibilidade ao butilbrometo de escopolamina; não é indicado na diarreia aguda ou persistente da criança. Cautela (risco anticolinérgico): glaucoma de ângulo fechado, obstrução intestinal ou urinária e taquiarritmias.",
-        "Drágea contém sacarose (41,2 mg por drágea; até 411,8 mg na dose máxima diária recomendada) — usar com cautela em diabéticos; contraindicada em condições hereditárias raras de intolerância à frutose, má-absorção de glicose-galactose ou deficiência de sacarase-isomaltase.",
-        "Solução gotas contém sódio (28 mg por dose única máxima; até 140 mg na dose diária máxima para adultos e crianças acima de 6 anos) — usar com cautela em pacientes com dieta hipossódica controlada.",
-        "Fonte: bula profissional Buscopan® drágea e solução gotas (CosMed Indústria de Cosméticos e Medicamentos S.A., Registro MS 1.7817.0890) e bula profissional Buscopan® solução injetável (Boehringer Ingelheim/CosMed, Registro MS 1.0367.0014) — bulas enviadas pelo usuário (farmacêutico responsável pela base) e conferidas diretamente em 07/11/2026.",
+        "Drágea contém sacarose (41,2 mg por drágea; até 411,8 mg na dose máxima diária recomendada); usar com cautela em diabéticos; contraindicada em condições hereditárias raras de intolerância à frutose, má-absorção de glicose-galactose ou deficiência de sacarase-isomaltase.",
+        "Solução gotas contém sódio (28 mg por dose única máxima; até 140 mg na dose diária máxima para adultos e crianças acima de 6 anos); usar com cautela em pacientes com dieta hipossódica controlada.",
+        "Fonte: bula profissional Buscopan® drágea e solução gotas (CosMed Indústria de Cosméticos e Medicamentos S.A., Registro MS 1.7817.0890) e bula profissional Buscopan® solução injetável (Boehringer Ingelheim/CosMed, Registro MS 1.0367.0014); bulas enviadas pelo usuário (farmacêutico responsável pela base) e conferidas diretamente em 07/11/2026.",
         "Revisado em 15/11/2026 com a bula Buscopan® drágea e solução oral gotas (Boehringer Ingelheim, Registro MS 1.0367.0014) enviada pelo usuário: posologia por idade confirmada (lactentes 10 gotas 3x/dia; 1 a 6 anos 10 a 20 gotas 3x/dia; > 6 anos e adultos 20 a 40 gotas ou 1 a 2 drágeas, 3 a 5x/dia) e acrescentado o cálculo por peso previsto em bula para até 6 anos."
       ],
-      "fonte": "Bula profissional Buscopan® — drágea e solução gotas (Registro MS 1.7817.0890) e solução injetável (Registro MS 1.0367.0014); bula Buscopan® drágea e gotas (Boehringer Ingelheim, MS 1.0367.0014)",
+      "fonte": "Bula profissional Buscopan®: drágea e solução gotas (Registro MS 1.7817.0890) e solução injetável (Registro MS 1.0367.0014); bula Buscopan® drágea e gotas (Boehringer Ingelheim, MS 1.0367.0014)",
       "nomesComerciais": [
         "Buscopan",
         "Buscopan Simples",
@@ -5239,7 +5316,7 @@
       "categoria": "Gastrointestinal",
       "doseBase": {
         "tipo": "individualizado",
-        "_nota": "Associação em dose fixa — posologia por comprimido conforme bula, sem cálculo por peso."
+        "_nota": "Associação em dose fixa: posologia por comprimido conforme bula, sem cálculo por peso."
       },
       "idadeMinimaMeses": 12,
       "bloquearAbaixoIdadeMinima": true,
@@ -5248,7 +5325,7 @@
         {
           "tipo": "gotas",
           "rotulo": "Solução oral gotas 6,67 mg/mL + 333,4 mg/mL (0,33 mg de escopolamina + 16,67 mg de dipirona por gota)",
-          "viaTexto": "via oral, 3 a 4 vezes ao dia — pode dissolver as gotas em um pouco de água",
+          "viaTexto": "via oral, 3 a 4 vezes ao dia: pode dissolver as gotas em um pouco de água",
           "apresentacaoTexto": "frasco gotejador com 20 mL (1 mL = 20 gotas)",
           "exibirEmAdulto": true,
           "faixasTexto": [
@@ -5266,12 +5343,12 @@
             }
           ],
           "restricoes": [
-            "Contém 21,8 mg de sódio por mL (20 gotas): até 174,4 mg na dose diária máxima de adulto — considerar em dieta com restrição de sódio."
+            "Contém 21,8 mg de sódio por mL (20 gotas): até 174,4 mg na dose diária máxima de adulto; considerar em dieta com restrição de sódio."
           ]
         },
         {
           "tipo": "gotas",
-          "rotulo": "Solução oral gotas 6,67 mg/mL + 333,4 mg/mL — cálculo por peso (bula, 1 a 12 anos)",
+          "rotulo": "Solução oral gotas 6,67 mg/mL + 333,4 mg/mL; cálculo por peso (bula, 1 a 12 anos)",
           "viaTexto": "via oral, 3 a 4 vezes ao dia",
           "mgPorGota": 0.33,
           "apresentacaoTexto": "frasco gotejador com 20 mL (1 mL = 20 gotas)",
@@ -5282,7 +5359,7 @@
               "mgPorKgMax": 0.2,
               "fracionamento": 1,
               "frequenciaTexto": "por dose",
-              "descricao": "crianças de 1 a 6 anos — 0,1 a 0,2 mg/kg/dose de butilbrometo de escopolamina"
+              "descricao": "crianças de 1 a 6 anos: 0,1 a 0,2 mg/kg/dose de butilbrometo de escopolamina"
             },
             {
               "idadeMaxMeses": 144,
@@ -5290,7 +5367,7 @@
               "mgPorKgMax": 0.2,
               "fracionamento": 1,
               "frequenciaTexto": "por dose",
-              "descricao": "crianças acima de 6 anos — 0,2 mg/kg/dose de butilbrometo de escopolamina"
+              "descricao": "crianças acima de 6 anos: 0,2 mg/kg/dose de butilbrometo de escopolamina"
             },
             {
               "idadeMaxMeses": 9999,
@@ -5331,13 +5408,13 @@
         "Cautela anticolinérgica: glaucoma, taquicardia, estenoses do trato gastrintestinal, megacólon, miastenia grave e hipertrofia prostática com retenção urinária.",
         "Não somar a outros medicamentos que contenham dipirona (respeitar o teto diário de dipirona)."
       ],
-      "fonte": "Bulas Buscopan® Composto comprimidos revestidos e solução oral gotas (Boehringer Ingelheim, Registro MS 1.0367.0013) — enviadas pelo usuário em 15/11/2026",
+      "fonte": "Bulas Buscopan® Composto comprimidos revestidos e solução oral gotas (Boehringer Ingelheim, Registro MS 1.0367.0013); enviadas pelo usuário em 15/11/2026",
       "nomesComerciais": [
         "Buscopan Composto",
         "Butilbrometo de escopolamina + dipirona (genérico)"
       ],
       "fontesAdulto": [
-        "Bula Buscopan® Composto (MS 1.0367.0013): comprimidos revestidos, uso adulto — 1 a 2 comprimidos, 3 a 4 vezes ao dia.",
+        "Bula Buscopan® Composto (MS 1.0367.0013): comprimidos revestidos, uso adulto; 1 a 2 comprimidos, 3 a 4 vezes ao dia.",
         "Bula Buscopan® Composto solução oral gotas: adultos 20 a 40 gotas, 3 a 4 vezes ao dia."
       ],
       "entrada": {
@@ -5357,7 +5434,7 @@
       "categoria": "Gastrointestinal",
       "doseBase": {
         "tipo": "individualizado",
-        "_nota": "Associação em dose fixa — posologia por comprimido conforme bula, sem cálculo por peso."
+        "_nota": "Associação em dose fixa: posologia por comprimido conforme bula, sem cálculo por peso."
       },
       "idadeMinimaMeses": 120,
       "bloquearAbaixoIdadeMinima": true,
@@ -5373,11 +5450,11 @@
             {
               "idadeMaxMeses": 215,
               "alerta": true,
-              "texto": "Comprimido de uso adulto (bula BuscoDuo®): não há posologia definida para 10 a 17 anos — avaliar com o prescritor."
+              "texto": "Comprimido de uso adulto (bula BuscoDuo®): não há posologia definida para 10 a 17 anos; avaliar com o prescritor."
             },
             {
               "idadeMaxMeses": 9999,
-              "texto": "1 a 2 comprimidos, 3 vezes ao dia — não ultrapassar 6 comprimidos/dia (60 mg de escopolamina + 3 g de paracetamol)."
+              "texto": "1 a 2 comprimidos, 3 vezes ao dia; não ultrapassar 6 comprimidos/dia (60 mg de escopolamina + 3 g de paracetamol)."
             }
           ],
           "restricoes": [
@@ -5393,7 +5470,7 @@
         "Procurar atendimento imediato se a dor abdominal for intensa, persistente ou vier com febre, vômitos, queda de pressão, desmaio ou sangue nas fezes.",
         "Cautela anticolinérgica: glaucoma de ângulo fechado, obstrução intestinal ou urinária e taquiarritmias."
       ],
-      "fonte": "Bula profissional BuscoDuo® (Boehringer Ingelheim, 2011) — enviada pelo usuário em 15/11/2026",
+      "fonte": "Bula profissional BuscoDuo® (Boehringer Ingelheim, 2011); enviada pelo usuário em 15/11/2026",
       "nomesComerciais": [
         "BuscoDuo"
       ],
@@ -5464,11 +5541,11 @@
         }
       ],
       "observacoesExtras": [
-        "Esquema calculado nesta ferramenta: uso anti-inflamatório sistêmico (dose inicial), 0,08-0,3 mg/kg/dia, divididos de 12/12h — faixa amplamente citada na literatura pediátrica padrão. Dexametasona tem esquemas bastante diferentes por indicação; as demais abaixo são de referência (texto), não calculadas automaticamente:",
+        "Esquema calculado nesta ferramenta: uso anti-inflamatório sistêmico (dose inicial), 0,08-0,3 mg/kg/dia, divididos de 12/12h; faixa amplamente citada na literatura pediátrica padrão. Dexametasona tem esquemas bastante diferentes por indicação; as demais abaixo são de referência (texto), não calculadas automaticamente:",
         "Exacerbação de asma: 0,6 mg/kg em dose única no primeiro dia, máximo 16 mg (nova dose em 24h depende de reavaliação clínica).",
         "Crupe (laringotraqueíte): 0,6 mg/kg em dose única, máximo 12 mg (0,15 mg/kg é alternativa publicada para quadros leves).",
         "Meningite bacteriana: 0,15 mg/kg/dose IV a cada 6 horas por 4 dias, iniciada antes ou junto da primeira dose do antibiótico, sem atrasar o antimicrobiano.",
-        "Edema cerebral vasogênico associado a tumor e profilaxia de edema de via aérea na extubação: protocolos especializados (oncologia/UTI), com esquema por etapa de tratamento — fora do escopo desta calculadora; consultar protocolo institucional.",
+        "Edema cerebral vasogênico associado a tumor e profilaxia de edema de via aérea na extubação: protocolos especializados (oncologia/UTI), com esquema por etapa de tratamento; fora do escopo desta calculadora; consultar protocolo institucional.",
         "Bula Decadron (Aché) conferida em 26/11/2026: não traz dose pediátrica em mg/kg (orienta reduzir a dose em crianças conforme a gravidade); a faixa de 0,08 a 0,3 mg/kg/dia usada no cálculo vem da literatura pediátrica. Adultos: dose inicial de 0,75 a 15 mg/dia conforme a doença, em 2 a 4 tomadas; doenças crônicas, iniciar com 0,5 a 1 mg/dia; terapia maciça, 10 a 15 mg/dia."
       ],
       "fonte": "Bula profissional DECADRON comprimidos 0,5/0,75/4 mg (dexametasona), Aché, publicada em 10/04/2025 (Bulário Eletrônico ANVISA, consultado em 26/11/2026); dose pediátrica mg/kg: literatura pediátrica padrão",
