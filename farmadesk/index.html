@@ -6,6 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Indicações</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Cinzel:wght@600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -34,7 +35,7 @@
     --rule:#d7dade;
     --muted:#767c84;
     --red:#d4152a;
-    --red-bright:#ea2c41;
+    --red-bright:#e4172c;
     --danger:#d4152a;
   }
   body.light .card{background:#f1f2f5;}
@@ -632,7 +633,7 @@
     opacity:0;
     transition:max-height .35s cubic-bezier(.4,0,.2,1), opacity .3s ease;
     background:#f8f9fb;
-    border-top:2px solid #e2233f;
+    border-top:2px solid #e4172c;
   }
   .card.open .card-body{max-height:6000px; opacity:1; transition:max-height .35s cubic-bezier(.4,0,.2,1), opacity .4s ease .05s;}
   .body-inner{
@@ -671,7 +672,7 @@
     display:inline-block;
     width:3px;
     height:14px;
-    background:#e2233f;
+    background:#e4172c;
     border-radius:2px;
     flex-shrink:0;
   }
@@ -740,7 +741,7 @@
     position:absolute;
     left:0;top:8px;
     width:6px;height:6px;
-    background:#e2233f;
+    background:#e4172c;
     border-radius:50%;
   }
   .block > ul > li:last-child{margin-bottom:0;}
@@ -767,7 +768,7 @@
     content:'›';
     position:absolute;
     left:10px;top:6px;
-    color:#e2233f;
+    color:#e4172c;
     font-size:15px;
     font-weight:700;
     line-height:1;
@@ -1650,7 +1651,7 @@
     border:1px solid #dfe3ec; background:#fff; color:#2c2c3e; border-radius:999px; padding:6px 11px; font-weight:600; font-size:12px; line-height:1; font-family:inherit; cursor:pointer; white-space:nowrap;
     transition: background .15s, border-color .15s, color .15s;
   }
-  .fd-sec:hover{ border-color:#e2233f; color:#e2233f; }
+  .fd-sec:hover{ border-color:#e4172c; color:#e4172c; }
   .fd-acoes{ display:flex; gap:6px; flex-wrap:wrap; }
   .fd-act{
     display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 11px; border-radius:10px; cursor:pointer;
@@ -1659,7 +1660,7 @@
   }
   .fd-act svg{ width:15px; height:15px; flex:none; }
   .fd-act:hover{ border-color:#c9cfdc; transform:translateY(-1px); box-shadow:0 4px 12px -6px rgba(0,0,0,.25); }
-  .fd-act.fd-primario{ background:linear-gradient(135deg,#e4172c,#b5101f); color:#fff; border-color:transparent; box-shadow:0 6px 16px -8px rgba(228,23,44,.8); }
+  .fd-act.fd-primario{ background:linear-gradient(135deg,#e4172c,#a10f1f); color:#fff; border-color:transparent; box-shadow:0 6px 16px -8px rgba(228,23,44,.8); }
   .fd-act.fd-ok{ background:#16a34a; color:#fff; border-color:transparent; }
   .fd-act.fd-ativo{ background:#dcfce7; border-color:#86efac; color:#14532d; }
   .fd-menu{
@@ -1767,6 +1768,364 @@
   @media (max-width:640px){ .fd-eyebrow{ font-size:9.5px; letter-spacing:.06em; margin-bottom:10px; } }
   /* Indicadores "X MIP / Y Rx" removidos dos cabeçalhos dos cards */
   .fd-meta{ display:none !important; }
+
+  /* =====================================================================
+     MODELO 1: "Atlas clínico" (09/12/2026)
+     Fundo azul-petróleo profundo com grade sutil, painéis de vidro,
+     destaque verde-azulado e uma cor própria para cada sistema.
+     ===================================================================== */
+  :root{
+    --m1-bg:#14101a; --m1-bg-2:#1d1420; --m1-vidro:rgba(255,255,255,.045); --m1-vidro-2:rgba(255,255,255,.07);
+    --m1-borda:rgba(190,170,190,.16); --m1-borda-2:rgba(190,170,190,.28);
+    --m1-tx:#f1eaf0; --m1-tx-2:#b3a6b4; --m1-ac:#e4172c; --m1-ac-2:#ff8a96;
+    --m1-corpo-1:#3a3150; --m1-corpo-2:#2a2340; --m1-grade:rgba(255,138,150,.07);
+    --ink:#f1eaf0; --muted:#b3a6b4; --page-bg:#14101a; --paper:#14101a; --paper-dim:#211a27; --card:#211a27; --rule:#352a3c;
+    --red:#e4172c; --red-bright:#eb3d4f; --red-deep:#a10f1f;
+  }
+  body.light{
+    --m1-bg:#f2eff4; --m1-bg-2:#ebe6ee; --m1-vidro:rgba(255,255,255,.78); --m1-vidro-2:#ffffff;
+    --m1-borda:rgba(15,23,42,.09); --m1-borda-2:rgba(15,23,42,.16);
+    --m1-tx:#1f1622; --m1-tx-2:#6b5d70; --m1-ac:#d4152a; --m1-ac-2:#a10f1f;
+    --m1-corpo-1:#e5e1ea; --m1-corpo-2:#d3cdd9; --m1-grade:rgba(212,21,42,.08);
+    --ink:#1f1622; --muted:#6b5d70; --page-bg:#f2eff4; --paper:#f2eff4; --paper-dim:#f8f6f9; --card:#ffffff; --rule:#e0dae4;
+    --red:#d4152a; --red-bright:#d4152a; --red-deep:#7a0f1a;
+  }
+  html body{
+    background:
+      radial-gradient(900px 500px at 12% -8%, rgba(228,23,44,.16), transparent 60%),
+      radial-gradient(800px 520px at 100% 10%, rgba(168,85,247,.10), transparent 60%),
+      radial-gradient(circle at 1px 1px, rgba(190,170,190,.10) 1px, transparent 0) 0 0/22px 22px,
+      var(--m1-bg) !important;
+    background-attachment: fixed !important;
+    color: var(--m1-tx) !important;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif !important;
+  }
+  html body.light{
+    background:
+      radial-gradient(900px 500px at 12% -8%, rgba(228,23,44,.14), transparent 60%),
+      radial-gradient(800px 520px at 100% 10%, rgba(168,85,247,.10), transparent 60%),
+      radial-gradient(circle at 1px 1px, rgba(15,23,42,.07) 1px, transparent 0) 0 0/22px 22px,
+      var(--m1-bg) !important;
+  }
+
+  /* ---------- Cabeçalho em vidro ---------- */
+  html body header.top{
+    background: linear-gradient(180deg, rgba(20,16,26,.92), rgba(20,16,26,.78)) !important;
+    backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    border-bottom: 1px solid var(--m1-borda) !important;
+    border-radius: 0 0 22px 22px !important;
+    box-shadow: 0 18px 40px -26px rgba(0,0,0,.8), inset 0 -1px 0 rgba(255,138,150,.18) !important;
+  }
+  html body.light header.top{ background: linear-gradient(180deg, rgba(255,255,255,.94), rgba(255,255,255,.82)) !important; box-shadow: 0 16px 34px -26px rgba(15,23,42,.35), inset 0 -1px 0 rgba(212,21,42,.2) !important; }
+  html body header.top::after{ content:""; position:absolute; left:8%; right:8%; bottom:-1px; height:2px; border-radius:2px;
+    background: linear-gradient(90deg, transparent, #a10f1f, #e4172c, #ff6b7a, transparent); opacity:.9; }
+  html body .brand-text h1{ letter-spacing:-.02em; }
+  html body .brand-text h1 span{ color: #e4172c !important; }
+  html body .study-counter, html body .home-btn-top, html body .theme-toggle-top, html body .btn-top.ghost{
+    background: var(--m1-vidro) !important; border: 1px solid var(--m1-borda) !important; color: var(--m1-tx) !important;
+    border-radius: 12px !important; box-shadow: none !important;
+  }
+  html body .study-counter:hover, html body .home-btn-top:hover, html body .theme-toggle-top:hover, html body .btn-top.ghost:hover{
+    border-color: var(--m1-ac) !important; color: var(--m1-ac-2) !important;
+  }
+  html body .search-wrap{
+    background: var(--m1-vidro) !important; border: 1px solid var(--m1-borda-2) !important; border-radius: 16px !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.04) !important;
+  }
+  html body.light .search-wrap{ background:#fff !important; }
+  html body .search-wrap:focus-within{ box-shadow: 0 0 0 3px rgba(228,23,44,.28), 0 16px 34px -16px rgba(228,23,44,.5) !important; border-color: var(--m1-ac) !important; }
+  html body #search{ color: var(--m1-tx) !important; }
+  html body .search-btn{ background: linear-gradient(135deg, #e4172c, #b5101f) !important; border:none !important; border-radius: 12px !important; color:#fff !important; box-shadow: 0 8px 18px -8px rgba(228,23,44,.8) !important; }
+  html body .clear-btn{ border-radius: 12px !important; background: transparent !important; border:1px solid var(--m1-borda) !important; color: var(--m1-tx-2) !important; }
+
+  /* ---------- Lateral: sistemas com cor própria ---------- */
+  html body .sidebar-title, html body .fav-sidebar-title{
+    font-size: 11px !important; letter-spacing: .16em !important; color: var(--m1-tx-2) !important; border:none !important; padding-left:0 !important;
+  }
+  html body .sidebar-title::before{ display:none !important; }
+  html body #sysList{ background: var(--m1-vidro) !important; border: 1px solid var(--m1-borda) !important; border-radius: 20px !important; padding: 8px !important;
+    box-shadow: 0 20px 40px -30px rgba(0,0,0,.8) !important; backdrop-filter: blur(10px); display:flex; flex-direction:column; gap:3px; }
+  html body .sys-btn{
+    background: transparent !important; border: 1px solid transparent !important; border-radius: 14px !important;
+    padding: 7px 10px 7px 7px !important; min-height: 46px; color: var(--m1-tx) !important; box-shadow: none !important;
+    font-weight: 600 !important; transition: background .18s ease, border-color .18s ease, transform .18s ease !important;
+  }
+  html body .sys-btn .sys-btn-left{ gap: 11px !important; }
+  html body .sys-btn .m1-ico{
+    width: 32px; height: 32px; border-radius: 10px; flex: none; display: grid; place-items: center;
+    color: var(--sys); background: color-mix(in srgb, var(--sys) 16%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sys) 35%, transparent);
+    transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+  }
+  html body .sys-btn .m1-ico svg{ color: inherit !important; }
+  html body .sys-btn .count{ background: var(--m1-vidro-2) !important; color: var(--m1-tx-2) !important; border-radius: 999px !important; padding: 2px 8px !important; font-weight: 700 !important; border:none !important; }
+  html body .sys-btn:hover{ background: color-mix(in srgb, var(--sys) 9%, transparent) !important; border-color: color-mix(in srgb, var(--sys) 30%, transparent) !important; transform: translateX(3px); }
+  html body .sys-btn.active{
+    background: linear-gradient(90deg, color-mix(in srgb, var(--sys) 24%, transparent), color-mix(in srgb, var(--sys) 6%, transparent)) !important;
+    border-color: color-mix(in srgb, var(--sys) 55%, transparent) !important; color: var(--m1-tx) !important;
+  }
+  html body .sys-btn.active::before{ display:none !important; }
+  html body .sys-btn.active .m1-ico{ background: var(--sys); color: #16101a; box-shadow: 0 6px 16px -6px var(--sys); }
+  html body .sys-btn.active .count{ background: var(--sys) !important; color: #16101a !important; }
+  html body .sys-all-hint{ background: linear-gradient(135deg, #e4172c, #b5101f) !important; color:#fff !important; box-shadow: 0 6px 16px -6px rgba(228,23,44,.9) !important; }
+
+  html body .sys-btn{ align-items:center !important; }
+  html body .sys-btn .sys-btn-left{ align-items:center !important; }
+  html body .sys-btn .count{ align-self:center !important; margin-top:0 !important; }
+  html body.light .sys-btn .count, html body.light .mc-item b{ background:#f1edf3 !important; color:#6b5d70 !important; }
+  html body .sys-btn .sys-icon{ opacity:1 !important; margin-top:0 !important; }
+  html body #sysList.sys-alerta-ativa .sys-btn[data-slug="all"] .sys-all-hint{ margin-left:20px !important; }
+  /* ---------- Faixa superior do conteúdo ---------- */
+  html body .fd-eyebrow{ background: transparent !important; border: 1px solid var(--m1-borda-2) !important; color: var(--m1-ac-2) !important; border-radius: 999px !important; letter-spacing:.14em !important; }
+  html body .fd-eyebrow-dot{ background: var(--m1-ac) !important; box-shadow: 0 0 0 4px rgba(228,23,44,.18) !important; }
+  html body #count{ color: var(--m1-tx-2) !important; }
+  html body #countNumber{ color: var(--m1-tx) !important; }
+  html body .fd-chip{ background: var(--m1-vidro) !important; border: 1px solid var(--m1-borda) !important; color: var(--m1-tx) !important; border-radius: 12px !important; box-shadow:none !important; }
+  html body .fd-chip:hover{ border-color: var(--m1-ac) !important; color: var(--m1-ac-2) !important; }
+
+  /* ---------- Tela inicial: atlas ---------- */
+  html body .welcome-panel{
+    background: linear-gradient(180deg, var(--m1-vidro-2), var(--m1-vidro)) !important;
+    border: 1px solid var(--m1-borda) !important; border-radius: 28px !important;
+    box-shadow: 0 30px 60px -40px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.05) !important;
+    backdrop-filter: blur(12px); padding: 30px 30px 26px !important; max-width: 900px !important; text-align: left !important;
+  }
+  html body.light .welcome-panel{ box-shadow: 0 30px 60px -44px rgba(15,23,42,.45), inset 0 1px 0 #fff !important; }
+  html body .m1-hero{ text-align:left; margin-bottom: 4px; }
+  html body .m1-eyebrow{ display:inline-flex; align-items:center; gap:8px; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--m1-ac-2); }
+  html body .m1-eyebrow::before{ content:""; width:22px; height:2px; border-radius:2px; background: linear-gradient(90deg, #e4172c, #ff6b7a); }
+  html body .welcome-title{ font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important; font-size: 30px !important; font-weight: 800 !important;
+    letter-spacing: -.03em !important; text-transform: none !important; margin: 8px 0 6px !important; color: var(--m1-tx) !important; text-align:left !important; }
+  html body .welcome-desc{ color: var(--m1-tx-2) !important; font-size: 14.5px !important; text-align:left !important; margin: 0 0 6px !important; max-width: 620px; }
+  html body .welcome-desc strong{ color: var(--m1-ac-2) !important; }
+  html body .mapa-corpo{ grid-template-columns: minmax(230px, 280px) minmax(0,1fr) !important; align-items:center !important; gap: 30px !important; margin: 18px 0 24px !important; }
+  html body .mc-figura{ background: radial-gradient(closest-side, rgba(228,23,44,.10), transparent); border-radius: 24px; padding: 6px 0 2px; }
+  html body .mc-svg{ max-width: 290px !important; }
+  html body .mc-corpo{ filter: drop-shadow(0 0 14px rgba(228,23,44,.22)); }
+  html body .m1-detalhe path{ stroke: var(--m1-grade); stroke: rgba(255,138,150,.22); stroke-width: .8; }
+  html body.light .m1-detalhe path{ stroke: rgba(212,21,42,.25); }
+  html body .mc-orgaos path, html body .mc-orgaos ellipse, html body .mc-orgaos circle{ fill: rgba(255,138,150,.07) !important; stroke: rgba(255,138,150,.32) !important; stroke-width: .7 !important; }
+  html body .mc-orgaos .mc-coracao{ fill: rgba(244,63,94,.32) !important; stroke: rgba(244,63,94,.6) !important; }
+  html body .mc-orgaos .mc-olho{ fill: rgba(230,237,245,.55) !important; stroke: none !important; }
+  html body.light .mc-orgaos path, html body.light .mc-orgaos ellipse, html body.light .mc-orgaos circle{ fill: rgba(212,21,42,.07) !important; stroke: rgba(212,21,42,.35) !important; }
+  html body.light .mc-orgaos .mc-olho{ fill: #1f1622 !important; }
+  html body .m1-scan{ stroke: rgba(255,138,150,.55); stroke-width: 1; filter: drop-shadow(0 0 4px #eb3d4f); animation: m1Scan 5.5s ease-in-out infinite; }
+  @keyframes m1Scan{ 0%{ transform: translateY(10px); opacity:0 } 10%{ opacity:.9 } 50%{ transform: translateY(380px); opacity:.9 } 60%{ opacity:0 } 100%{ transform: translateY(380px); opacity:0 } }
+  html body .mc-alvo{ fill: color-mix(in srgb, var(--sys) 28%, transparent) !important; stroke: var(--sys) !important; stroke-width: 1.4 !important; }
+  html body .mc-nucleo{ fill: var(--sys) !important; }
+  html body .mc-pulso{ stroke: var(--sys) !important; }
+  html body .mc-ponto:hover .mc-alvo, html body .mc-ponto.mc-ativo .mc-alvo, html body .mc-ponto:focus .mc-alvo{ fill: var(--sys) !important; r: 8.5; }
+  html body .mc-ponto:hover .mc-nucleo, html body .mc-ponto.mc-ativo .mc-nucleo{ fill: #fff !important; }
+  html body .mc-dica{ display:inline-flex; gap:6px; align-items:center; padding: 6px 12px; border-radius: 999px; background: var(--m1-vidro); border:1px solid var(--m1-borda); color: var(--m1-tx-2) !important; font-size: 12px !important; }
+  html body .mc-legenda{ grid-template-columns: 1fr !important; gap: 6px !important; }
+  html body .mc-legenda-titulo{ color: var(--m1-tx-2) !important; letter-spacing: .16em !important; }
+  html body .mc-item{
+    background: var(--m1-vidro) !important; border: 1px solid var(--m1-borda) !important; border-radius: 14px !important;
+    padding: 8px 10px 8px 8px !important; gap: 10px !important; color: var(--m1-tx) !important; font-weight: 600; font-size: 13px !important;
+  }
+  html body .mc-item .m1-ico{ width: 30px; height: 30px; border-radius: 9px; display:grid; place-items:center; flex:none;
+    color: var(--sys); background: color-mix(in srgb, var(--sys) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sys) 32%, transparent); }
+  html body .mc-item .m1-ico svg{ color: inherit !important; }
+  html body .mc-item b{ background: var(--m1-vidro-2); border-radius: 999px; padding: 2px 8px; color: var(--m1-tx-2) !important; }
+  html body .mc-item:hover, html body .mc-item.mc-ativo{ border-color: color-mix(in srgb, var(--sys) 60%, transparent) !important; background: color-mix(in srgb, var(--sys) 10%, transparent) !important; transform: translateY(-2px) !important; }
+  html body .mc-item:hover .m1-ico, html body .mc-item.mc-ativo .m1-ico{ background: var(--sys); color:#16101a; }
+  html body .welcome-cards{ display:grid !important; grid-template-columns: 1fr !important; gap: 8px !important; }
+  html body .wc-item{ display:flex !important; gap:12px !important; align-items:flex-start !important; }
+  html body .wc-item{
+    background: var(--m1-vidro) !important; border: 1px solid var(--m1-borda) !important; border-left: 1px solid var(--m1-borda) !important;
+    border-radius: 16px !important; padding: 14px !important; box-shadow: none !important;
+  }
+  html body .wc-item::before{ display:none !important; }
+  html body .wc-item > svg{ color: var(--m1-ac-2) !important; background: rgba(228,23,44,.12); padding: 7px; width: 34px !important; height: 34px !important; border-radius: 10px; flex:none; }
+  html body .wc-item strong{ color: var(--m1-tx) !important; }
+  html body .wc-item span{ color: var(--m1-tx-2) !important; }
+
+  /* ---------- Cartões de condição ---------- */
+  html body .card{
+    background: var(--m1-vidro) !important; border: 1px solid var(--m1-borda) !important; border-radius: 20px !important;
+    box-shadow: 0 18px 36px -30px rgba(0,0,0,.9) !important; backdrop-filter: blur(10px);
+  }
+  html body.light .card{ background: #fff !important; box-shadow: 0 16px 30px -26px rgba(15,23,42,.4) !important; }
+  html body .card:hover, html body .card.open{ border-color: rgba(255,138,150,.4) !important; }
+  html body .card-head{ background: transparent !important; border-bottom-color: var(--m1-borda) !important; }
+  html body .cond-title{ color: var(--m1-tx) !important; font-weight: 800 !important; letter-spacing: -.015em; text-shadow:none !important; }
+  html body .system-tag{ border-radius: 999px !important; text-shadow:none !important; }
+  html body .fd-act.fd-primario{ background: linear-gradient(135deg, #e4172c, #b5101f) !important; }
+
+  html body .block-label{ background: linear-gradient(90deg, #2a1520 0%, #3a1b26 100%) !important; border-radius: 12px 12px 0 0; }
+  html body .block{ border-radius: 14px !important; overflow:hidden; }
+  html body .card.open .card-head{ box-shadow: inset 0 -2px 0 rgba(228,23,44,.6) !important; }
+  /* ---------- Coluna da direita (favoritos e recentes) ---------- */
+  html body .fav-list, html body .fd-rec-list{ background: var(--m1-vidro) !important; border: 1px solid var(--m1-borda) !important; border-radius: 16px !important; }
+  html body .fav-item{ border-radius: 12px !important; }
+
+  /* ---------- Rodapé ---------- */
+  html body footer .legal-box, html body footer .source-badge{ background: var(--m1-vidro) !important; border: 1px solid var(--m1-borda) !important; border-radius: 16px !important; }
+  html body footer .legal-box strong{ color: var(--m1-ac-2) !important; }
+  html body footer p[style*="--red"]{ color: var(--m1-ac-2) !important; }
+
+  /* ---------- Celular ---------- */
+  @media (max-width: 900px){
+    html body .mapa-corpo{ grid-template-columns: 1fr !important; }
+    html body .welcome-panel{ padding: 20px 16px !important; border-radius: 22px !important; }
+    html body .welcome-title{ font-size: 23px !important; }
+    html body .welcome-cards{ grid-template-columns: 1fr !important; }
+    html body .mc-legenda{ grid-template-columns: 1fr !important; }
+    html body .mc-svg{ max-width: 220px !important; }
+    html body .mc-item{ font-size: 13px !important; padding: 7px 9px !important; }
+    html body .mc-item .m1-ico{ width: 26px; height: 26px; }
+  }
+  @media (prefers-reduced-motion: reduce){ html body .m1-scan{ animation: none; opacity: 0; } }
+
+
+  /* =====================================================================
+     09/12/2026: menu lateral modernizado e alinhado à caixa do corpo.
+     No computador a lista central de sistemas sai (era repetida) e o menu
+     lateral acende junto com a região do corpo sob o cursor.
+     ===================================================================== */
+  @media (min-width: 901px){
+    html body .mc-legenda{ display:none !important; }
+    html body .mapa-corpo{ grid-template-columns: 1fr !important; justify-items:center; }
+    html body .mc-svg{ max-width: 300px !important; }
+    html body aside.sidebar .sidebar-title{ display:none !important; }
+    html body #sysList{ padding: 14px 10px 10px !important; gap: 2px !important; border-radius: 24px !important;
+      background: linear-gradient(180deg, var(--m1-vidro-2), var(--m1-vidro)) !important; }
+    html body #sysList::before{ content:"Sistemas"; display:block; padding: 0 10px 10px; margin-bottom: 6px;
+      font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--m1-tx-2);
+      border-bottom: 1px solid var(--m1-borda); }
+    html body .sys-btn{ position:relative; min-height: 42px !important; padding: 5px 10px 5px 8px !important; border-radius: 12px !important; font-size: 13.5px !important; overflow:visible !important; }
+    html body .sys-btn::after{ content:""; position:absolute; left:-10px; top:9px; bottom:9px; width:3px; border-radius:0 3px 3px 0;
+      background: var(--sys); opacity:0; transform: scaleY(.4); transition: opacity .18s ease, transform .18s ease; }
+    html body .sys-btn .m1-ico{ width: 28px !important; height: 28px !important; border-radius: 9px !important; }
+    html body .sys-btn .m1-ico svg{ width: 15px; height: 15px; }
+    html body .sys-btn .count{ background: transparent !important; color: var(--m1-tx-2) !important; font-size: 12px !important; padding: 0 2px !important; min-width: 22px; text-align: right; }
+    html body .sys-btn:hover, html body .sys-btn.m1-hl{
+      background: color-mix(in srgb, var(--sys) 13%, transparent) !important; border-color: color-mix(in srgb, var(--sys) 40%, transparent) !important; transform: translateX(4px) !important; }
+    html body .sys-btn:hover::after, html body .sys-btn.m1-hl::after, html body .sys-btn.active::after{ opacity:1; transform: scaleY(1); }
+    html body .sys-btn.m1-hl .m1-ico, html body .sys-btn:hover .m1-ico{ background: var(--sys) !important; color: #16101a !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--sys) 22%, transparent) !important; }
+    html body .sys-btn.m1-hl .count, html body .sys-btn:hover .count{ color: var(--sys) !important; font-weight: 800 !important; }
+    html body .sys-btn.active .count{ background: var(--sys) !important; color:#16101a !important; padding: 1px 8px !important; border-radius: 999px !important; }
+    html body #sysList.sys-alerta-ativa .sys-btn[data-slug="all"] .sys-all-hint{ display:none !important; }
+    html body.light .sys-btn .count{ background: transparent !important; }
+    html body.light .sys-btn.active .count{ background: var(--sys) !important; color:#fff !important; }
+  }
+  /* 09/12/2026: botão Início (volta ao atlas) */
+  html body .fd-chip.fd-inicio{ background: linear-gradient(135deg, rgba(228,23,44,.22), rgba(181,16,31,.16)) !important; border-color: rgba(235,61,79,.5) !important; color: var(--m1-ac-2) !important; font-weight: 700 !important; }
+  html body .fd-chip.fd-inicio:hover{ background: linear-gradient(135deg, #e4172c, #b5101f) !important; color:#fff !important; border-color: transparent !important; }
+  html body .fd-chip.fd-inicio svg{ width:15px; height:15px; }
+  /* 09/12/2026: cartões da lista menores e com o mesmo formato (selo em cima, título embaixo) */
+  html body .card-head{ padding: 10px 16px 10px 18px !important; gap: 10px !important; min-height: 0 !important; }
+  html body .head-left{ flex-direction: column !important; align-items: flex-start !important; gap: 4px !important; flex-wrap: nowrap !important; min-width: 0; }
+  html body .system-tag{ font-size: 9px !important; padding: 2px 7px !important; letter-spacing: .1em !important; }
+  html body h2.cond-title{ font-size: 15px !important; font-weight: 700 !important; line-height: 1.3 !important; letter-spacing: -.01em !important; }
+  html body .card{ border-radius: 16px !important; }
+  html body #cards .card + .card{ margin-top: 8px !important; }
+  @media (max-width: 900px){
+    html body h2.cond-title{ font-size: 14px !important; }
+    html body .card-head{ padding: 9px 12px 9px 14px !important; }
+  }
+  /* 09/12/2026: sem ancoragem automática de rolagem na lista (evita saltos) */
+  #cards{ overflow-anchor: none; }
+
+  /* =====================================================================
+     09/12/2026: condição aberta em janela central (no lugar de expandir)
+     ===================================================================== */
+  .fd-modal-topo{ display:none; }
+  html body.fd-modal-aberto{ overflow:hidden !important; }
+  #fdModalFundo{ position:fixed; inset:0; z-index:900; background: rgba(4,10,20,.62); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    opacity:0; pointer-events:none; transition: opacity .2s ease; }
+  body.light #fdModalFundo{ background: rgba(15,23,42,.38); }
+  body.fd-modal-aberto #fdModalFundo{ opacity:1; pointer-events:auto; }
+  /* o cartão aberto não pode ter transform/filtro, senão a janela fixa fica presa a ele */
+  html body .card.open{ transform:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; filter:none !important; z-index:auto !important; isolation:auto !important; contain:none !important; will-change:auto !important; }
+  html body .card.open .card-head{ box-shadow:none !important; }
+  html body .card.open .chevron{ transform:none !important; }
+  html body .card.open .card-body{
+    position: fixed !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%);
+    width: min(1080px, 94vw) !important; max-height: 90vh !important; max-height: 90dvh !important; overflow-y: auto !important; overflow-x: hidden !important;
+    z-index: 1000 !important; border-radius: 22px !important; border-top: none !important; opacity: 1 !important;
+    box-shadow: 0 40px 90px -30px rgba(0,0,0,.75), 0 0 0 1px rgba(190,170,190,.25) !important;
+    animation: fdJanela .22s cubic-bezier(.2,.8,.2,1); transition: none !important; overscroll-behavior: contain;
+  }
+  @keyframes fdJanela{ from{ opacity:0; transform: translate(-50%, -47%) scale(.98); } to{ opacity:1; transform: translate(-50%, -50%); } }
+  html body .card.open .fd-modal-topo{
+    display:flex; align-items:center; gap:14px; justify-content:space-between;
+    position: sticky; top: 0; z-index: 5; padding: 16px 20px 14px 24px;
+    background: linear-gradient(135deg, #1d1420, #2a1520); color: #f1eaf0;
+    border-bottom: 3px solid var(--fd-cor, #e4172c);
+  }
+  html body.light .card.open .fd-modal-topo{ background: linear-gradient(135deg, #ffffff, #f6eff2); color:#1f1622; }
+  .fd-modal-tit{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+  .fd-modal-tit h2{ margin:0; font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; color: inherit; }
+  .fd-modal-tit .system-tag{ align-self:flex-start; }
+  .fd-modal-fechar{ flex:none; width:40px; height:40px; border-radius:12px; display:grid; place-items:center; cursor:pointer;
+    background: rgba(190,170,190,.14); border:1px solid rgba(190,170,190,.28); color: inherit; transition: background .15s ease, transform .15s ease; }
+  .fd-modal-fechar svg{ width:18px; height:18px; }
+  .fd-modal-fechar:hover{ background: var(--fd-cor, #e4172c); color:#16101a; transform: rotate(90deg); }
+  html body .card.open .body-inner{ padding: 6px 12px 28px !important; font-size: 14.5px !important; line-height: 1.7 !important; }
+  @media (max-width: 700px){
+    html body .card.open .card-body{ left:0 !important; top:0 !important; transform:none; width:100vw !important; height:100dvh !important; max-height:100dvh !important; border-radius:0 !important; animation: fdJanelaMob .2s ease; }
+    @keyframes fdJanelaMob{ from{ opacity:0; transform: translateY(16px); } to{ opacity:1; transform:none; } }
+    html body .card.open .fd-modal-topo{ padding: 12px 14px 10px 16px; }
+    .fd-modal-tit h2{ font-size: 17px; }
+    html body .card.open .body-inner{ font-size: 14px !important; padding: 4px 4px 90px !important; }
+  }
+  @media print{ #fdModalFundo{ display:none !important; } }
+  body.fd-modal-aberto .mobile-bottom-nav, body.fd-modal-aberto .back-to-top{ display:none !important; }
+  /* 09/12/2026: caixas recolhíveis */
+  html body .block > .block-label{ cursor:pointer; user-select:none; }
+  html body .block > .block-label:hover{ filter: brightness(1.15); }
+  .fd-seta-caixa{ margin-left:auto; width:26px; height:26px; flex:none; display:grid; place-items:center; border-radius:8px;
+    background: rgba(255,255,255,.10); color:#f1eaf0; transition: transform .2s ease, background .15s ease; }
+  .fd-seta-caixa svg{ width:15px; height:15px; }
+  .block > .block-label:hover .fd-seta-caixa{ background: rgba(255,138,150,.28); }
+  .block.fd-fechado > .block-label .fd-seta-caixa{ transform: rotate(-90deg); }
+  html body .block.fd-fechado > *:not(.block-label){ display:none !important; }
+  html body .block.fd-fechado > .block-label{ border-radius: 12px !important; }
+  .fd-act.fd-todas svg{ width:14px; height:14px; transition: transform .2s ease; }
+  .fd-act.fd-todas.fd-todas-fechadas svg{ transform: rotate(-90deg); }
+  @media print{ .block.fd-fechado > *:not(.block-label){ display:revert !important; } .fd-seta-caixa{ display:none !important; } }
+  /* 09/12/2026: volta à paleta vermelha + Modo Balcão destacado quando ativo */
+  html body .btn-top.ghost.quick-mode-btn.active, html body.light .btn-top.ghost.quick-mode-btn.active{
+    background: linear-gradient(135deg, #e4172c, #a10f1f) !important; border-color: transparent !important; color: #fff !important;
+    box-shadow: 0 0 0 3px rgba(228,23,44,.28), 0 8px 20px -8px rgba(228,23,44,.9) !important; }
+  html body .btn-top.ghost.quick-mode-btn.active svg{ color:#fff !important; }
+  html body .btn-top.ghost.quick-mode-btn.active:hover{ filter: brightness(1.08); color:#fff !important; }
+  /* 09/12/2026: caixa do atlas compacta (cabe inteira na tela): corpo à esquerda,
+     título e avisos à direita */
+  @media (min-width: 901px){
+    html body .welcome-panel{ display:grid !important; grid-template-columns: 230px minmax(0,1fr); column-gap: 30px; row-gap: 14px;
+      align-items: start; padding: 22px 26px !important; max-width: none !important; }
+    html body .welcome-panel .m1-hero{ grid-column: 2; grid-row: 1; margin: 0; }
+    html body .welcome-panel .mapa-corpo{ grid-column: 1; grid-row: 1 / span 2; margin: 0 !important; align-self: center; }
+    html body .welcome-panel .welcome-cards{ grid-column: 2; grid-row: 2; grid-template-columns: 1fr !important; gap: 6px !important; }
+    html body .welcome-title{ font-size: 24px !important; margin: 6px 0 4px !important; }
+    html body .welcome-desc{ font-size: 13.5px !important; margin: 0 !important; }
+    html body .mc-svg{ width: auto !important; max-width: 230px !important; height: clamp(280px, calc(100vh - 470px), 400px) !important; }
+    html body .mc-dica{ margin-top: 2px !important; font-size: 11.5px !important; padding: 4px 10px; }
+    html body .wc-item{ padding: 10px 12px !important; gap: 10px !important; }
+    html body .wc-item > svg{ width: 28px !important; height: 28px !important; padding: 6px !important; }
+    html body .wc-item strong{ font-size: 12.5px !important; }
+    html body .wc-item span{ font-size: 11.5px !important; line-height: 1.4 !important; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+    html body .wc-item{ padding: 8px 12px !important; align-items:center !important; }
+    html body .wc-item strong{ display:block; margin-bottom:1px; }
+    /* menu lateral um pouco mais baixo, para terminar junto com a caixa do corpo */
+    html body .sys-btn{ min-height: 37px !important; padding-top: 3px !important; padding-bottom: 3px !important; }
+    html body .sys-btn .m1-ico{ width: 26px !important; height: 26px !important; }
+    html body #sysList{ padding-top: 12px !important; }
+    html body #sysList::before{ padding-bottom: 8px !important; margin-bottom: 4px !important; }
+    html body .wc-item:hover span{ -webkit-line-clamp: unset; display: block; }
+  }
+  /* 09/12/2026: total de condições em destaque no topo do menu lateral */
+  .m1-sys-topo{ display:none; }
+  @media (min-width: 901px){
+    html body #sysList::before{ display:none !important; content:none !important; }
+    html body .m1-sys-topo{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding: 0 6px 10px 10px; margin-bottom: 4px; border-bottom: 1px solid var(--m1-borda); }
+    html body .m1-sys-topo span{ font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--m1-tx-2); }
+    html body .m1-sys-topo b{ display:inline-flex; align-items:baseline; gap:5px; padding: 4px 11px 4px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color:#fff;
+      background: linear-gradient(135deg, #e4172c, #a10f1f); box-shadow: 0 6px 16px -8px rgba(228,23,44,.9), inset 0 1px 0 rgba(255,255,255,.2); }
+    html body .m1-sys-topo b em{ font-style: normal; font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
+  }
 </style>
 </head>
 <body>
@@ -2257,6 +2616,8 @@ function countFor(slug){
   return allConditions.filter(c => c.systemSlug === slug).length;
 }
 
+const MODELO_COR = {"sistema-respiratorio": "#38bdf8", "sistema-cardiovascular": "#f43f5e", "sistema-gastrointestinal": "#f59e0b", "sistema-geniturinario": "#a78bfa", "sistema-endocrino-e-metabolico": "#84cc16", "sistema-nervoso": "#fb923c", "sistema-musculoesqueletico": "#818cf8", "dermatologia": "#34d399", "oftalmologia": "#facc15", "otorrinolaringologia": "#e879f9", "infectologia": "#2dd4bf"};
+function corSis(slug){ return MODELO_COR[slug] || "#e4172c"; }
 const SYSTEM_ICONS = {
   all: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
   'sistema-respiratorio': '<path d="M9 2v6a3 3 0 0 1-3 3H4a2 2 0 0 0-2 2v3a4 4 0 0 0 4 4h1"/><path d="M15 2v6a3 3 0 0 0 3 3h2a2 2 0 0 1 2 2v3a4 4 0 0 1-4 4h-1"/><line x1="12" y1="2" x2="12" y2="9"/>',
@@ -2291,15 +2652,15 @@ function mapaCorpoHTML(){
   const lab = s => { const x = systems.find(y => y.slug === s); return x ? x.label : s; };
   const pontos = MAPA_PONTOS.filter(p => systems.some(s => s.slug === p.slug));
   const svgPontos = pontos.map((p, i) => `
-    <g class="mc-ponto" data-mapa-slug="${p.slug}" tabindex="0" role="button" aria-label="${lab(p.slug)} (${countFor(p.slug)} condições)" onclick="abrirSistemaMapa('${p.slug}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirSistemaMapa('${p.slug}')}" onmouseenter="realcarMapa('${p.slug}',true)" onmouseleave="realcarMapa('${p.slug}',false)" onfocus="realcarMapa('${p.slug}',true)" onblur="realcarMapa('${p.slug}',false)">
-      <circle class="mc-pulso" cx="${p.x}" cy="${p.y}" r="9" style="animation-delay:${(i * .23).toFixed(2)}s"/>
-      <circle class="mc-alvo" cx="${p.x}" cy="${p.y}" r="7"/>
-      <circle class="mc-nucleo" cx="${p.x}" cy="${p.y}" r="2.6"/>
+    <g class="mc-ponto" style="--sys:${corSis(p.slug)}" data-mapa-slug="${p.slug}" tabindex="0" role="button" aria-label="${lab(p.slug)} (${countFor(p.slug)} condições)" onclick="abrirSistemaMapa('${p.slug}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirSistemaMapa('${p.slug}')}" onmouseenter="realcarMapa('${p.slug}',true)" onmouseleave="realcarMapa('${p.slug}',false)" onfocus="realcarMapa('${p.slug}',true)" onblur="realcarMapa('${p.slug}',false)">
+      <circle class="mc-pulso" cx="${p.x}" cy="${p.y}" r="8" style="animation-delay:${(i * .27).toFixed(2)}s"/>
+      <circle class="mc-alvo" cx="${p.x}" cy="${p.y}" r="6.5"/>
+      <circle class="mc-nucleo" cx="${p.x}" cy="${p.y}" r="2.4"/>
       <title>${lab(p.slug)} · ${countFor(p.slug)} condições</title>
     </g>`).join('');
   const legenda = systems.map(s => `
-    <button type="button" class="mc-item" data-mapa-slug="${s.slug}" onclick="abrirSistemaMapa('${s.slug}')" onmouseenter="realcarMapa('${s.slug}',true)" onmouseleave="realcarMapa('${s.slug}',false)">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${SYSTEM_ICONS[s.slug] || SYSTEM_ICONS.all}</svg>
+    <button type="button" class="mc-item" style="--sys:${corSis(s.slug)}" data-mapa-slug="${s.slug}" onclick="abrirSistemaMapa('${s.slug}')" onmouseenter="realcarMapa('${s.slug}',true)" onmouseleave="realcarMapa('${s.slug}',false)">
+      <span class="m1-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${SYSTEM_ICONS[s.slug] || SYSTEM_ICONS.all}</svg></span>
       <span>${s.label.replace(/^Sistema /,'')}</span><b>${countFor(s.slug)}</b>
     </button>`).join('');
   return `
@@ -2307,48 +2668,63 @@ function mapaCorpoHTML(){
     <div class="mc-figura">
       <svg viewBox="0 0 200 400" class="mc-svg" aria-label="Mapa do corpo: toque numa região para ver as condições">
         <defs>
-          <linearGradient id="mcPele" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mc-corpo-1)"/><stop offset="1" stop-color="var(--mc-corpo-2)"/></linearGradient>
+          <linearGradient id="m1Pele" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--m1-corpo-1)"/><stop offset="1" stop-color="var(--m1-corpo-2)"/></linearGradient>
+          <radialGradient id="m1Base" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e4172c" stop-opacity=".45"/><stop offset="1" stop-color="#e4172c" stop-opacity="0"/></radialGradient>
+          <linearGradient id="m1Borda" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a96" stop-opacity=".9"/><stop offset="1" stop-color="#ff8a96" stop-opacity=".15"/></linearGradient>
+          <pattern id="m1Grade" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="var(--m1-grade)" stroke-width=".5"/></pattern>
         </defs>
-        <g class="mc-corpo" fill="url(#mcPele)">
-          <ellipse cx="100" cy="40" rx="25" ry="29"/>
-          <ellipse cx="74.5" cy="45" rx="4" ry="7"/><ellipse cx="125.5" cy="45" rx="4" ry="7"/>
-          <rect x="89" y="64" width="22" height="22" rx="7"/>
-          <path d="M66 86 Q100 77 134 86 L148 95 Q155 100 153 113 L141 196 Q138 214 128 224 L72 224 Q62 214 59 196 L47 113 Q45 100 52 95 Z"/>
-          <path d="M51 98 Q39 103 37 119 L28 186 Q27 194 31 199 L38 200 Q42 196 43 188 L55 124 Z"/>
-          <path d="M149 98 Q161 103 163 119 L172 186 Q173 194 169 199 L162 200 Q158 196 157 188 L145 124 Z"/>
-          <ellipse cx="33" cy="208" rx="7" ry="10"/><ellipse cx="167" cy="208" rx="7" ry="10"/>
-          <path d="M72 220 L99 220 L97 360 Q96 370 88 370 L82 370 Q75 370 75 360 Z"/>
-          <path d="M101 220 L128 220 L125 360 Q125 370 118 370 L112 370 Q104 370 103 360 Z"/>
-          <ellipse cx="85" cy="378" rx="13" ry="7"/><ellipse cx="115" cy="378" rx="13" ry="7"/>
+        <ellipse cx="100" cy="380" rx="70" ry="12" fill="url(#m1Base)"/>
+        <ellipse cx="100" cy="380" rx="58" ry="8" fill="none" stroke="#eb3d4f" stroke-opacity=".45" stroke-width=".8"/>
+        <ellipse cx="100" cy="380" rx="40" ry="5" fill="none" stroke="#eb3d4f" stroke-opacity=".3" stroke-width=".8"/>
+        <line class="m1-scan" x1="22" x2="178" y1="0" y2="0"/>
+        <g class="mc-corpo" fill="url(#m1Pele)" stroke="url(#m1Borda)" stroke-width="1.1" stroke-linejoin="round">
+          <path d="M100 10c14 0 24 11 24 27 0 11-4 20-10 25-2 2-3 4-3 7v4c0 3 2 5 5 6l18 6c9 3 15 10 16 20l8 60c1 7 2 15 4 22l4 15c1 4-1 8-5 8h-2c-4 0-6-3-7-7l-4-17c-2-8-4-16-5-24l-6-40-3 46c0 6 1 12 2 18l2 14c1 5 1 9 0 14l-6 104c0 4-1 8-2 12l-1 6c-1 4 2 7 8 9l4 2c3 2 2 5-2 5h-21c-3 0-5-2-5-5l1-13c0-5 0-10-1-15l-4-62c0-3-2-5-4-5s-4 2-4 5l-4 62c-1 5-1 10-1 15l1 13c0 3-2 5-5 5H66c-4 0-5-3-2-5l4-2c6-2 9-5 8-9l-1-6c-1-4-2-8-2-12l-6-104c-1-5-1-9 0-14l2-14c1-6 2-12 2-18l-3-46-6 40c-1 8-3 16-5 24l-4 17c-1 4-3 7-7 7h-2c-4 0-6-4-5-8l4-15c2-7 3-15 4-22l8-60c1-10 7-17 16-20l18-6c3-1 5-3 5-6v-4c0-3-1-5-3-7-6-5-10-14-10-25 0-16 10-27 24-27z"/>
+        </g>
+        <g class="m1-detalhe" fill="none" stroke-linecap="round">
+          <path d="M84 96c5 4 11 6 16 6s11-2 16-6"/>
+          <path d="M100 104v94"/>
+          <path d="M82 150c6 3 12 4 18 4s12-1 18-4"/>
+          <path d="M86 205c4 6 9 9 14 9s10-3 14-9"/>
         </g>
         <g class="mc-orgaos">
-          <path d="M80 104 Q70 108 70 130 Q70 150 82 150 Q94 150 95 132 L95 108 Q92 102 80 104 Z"/>
-          <path d="M120 104 Q130 108 130 130 Q130 150 118 150 Q106 150 105 132 L105 108 Q108 102 120 104 Z"/>
-          <path d="M113 120 q-6 -6 -10 0 q-4 6 10 16 q14 -10 10 -16 q-4 -6 -10 0 z" class="mc-coracao"/>
-          <path d="M84 158 Q100 152 116 160 Q122 176 108 184 Q98 188 88 182 Q78 174 84 158 Z"/>
-          <path d="M88 202 Q100 196 112 202 Q112 214 100 218 Q88 214 88 202 Z"/>
-          <ellipse cx="94" cy="38" rx="4.5" ry="2.6" class="mc-olho"/><ellipse cx="106" cy="38" rx="4.5" ry="2.6" class="mc-olho"/>
-          <ellipse cx="100" cy="76" rx="7" ry="3.5"/>
-          <circle cx="113" cy="300" r="7"/>
+          <path d="M82 108c-8 3-11 12-11 24 0 13 5 20 12 20 8 0 11-7 11-20v-18c0-5-5-8-12-6z"/>
+          <path d="M118 108c8 3 11 12 11 24 0 13-5 20-12 20-8 0-11-7-11-20v-18c0-5 5-8 12-6z"/>
+          <path d="M113 121c-5-5-9-1-9 2 0 5 5 9 9 12 4-3 9-7 9-12 0-3-4-7-9-2z" class="mc-coracao"/>
+          <path d="M86 160c8-5 22-5 30 1 5 6 2 18-8 22-9 3-18 1-22-6-3-5-3-12 0-17z"/>
+          <path d="M90 203c6-4 14-4 20 0 1 8-4 13-10 14-6-1-11-6-10-14z"/>
+          
+          <path d="M94 74c4 3 8 3 12 0"/>
+          <circle cx="113" cy="300" r="6"/>
         </g>
         ${svgPontos}
       </svg>
       <div class="mc-dica" id="mc-dica">Toque numa região do corpo</div>
     </div>
     <div class="mc-legenda">
-      <div class="mc-legenda-titulo">Sistemas</div>
+      <div class="mc-legenda-titulo">Escolha um sistema</div>
       ${legenda}
     </div>
   </div>`;
 }
 function realcarMapa(slug, on){
   document.querySelectorAll('[data-mapa-slug="' + slug + '"]').forEach(el => el.classList.toggle('mc-ativo', on));
+  // 09/12/2026: o menu lateral acende junto com a região do corpo
+  document.querySelectorAll('#sysList .sys-btn[data-slug="' + slug + '"]').forEach(el => el.classList.toggle('m1-hl', on));
   const dica = document.getElementById('mc-dica');
   if(dica){
     const s = systems.find(x => x.slug === slug);
     dica.innerHTML = on && s ? '<b>' + s.label + '</b> · ' + countFor(slug) + ' condições' : 'Toque numa região do corpo';
   }
 }
+function alinharLateral(){
+  const sb = document.querySelector('aside.sidebar'), fav = document.querySelector('aside.fav-sidebar'), main = document.querySelector('.layout > main'), cards = document.getElementById('cards');
+  if(!sb || !main || !cards) return;
+  const alvos = [sb, fav].filter(Boolean);
+  if(window.innerWidth <= 900){ alvos.forEach(a => a.style.marginTop = ''); return; }
+  const d = Math.max(0, cards.offsetTop - main.offsetTop);
+  alvos.forEach(a => a.style.marginTop = d + 'px');
+}
+window.addEventListener('resize', () => { clearTimeout(window._alT); window._alT = setTimeout(alinharLateral, 80); });
 function abrirSistemaMapa(slug){
   activeSystem = slug;
   render(searchEl.value);
@@ -2357,11 +2733,11 @@ function abrirSistemaMapa(slug){
 
 function renderSidebar(){
   const items = [{slug:'all', label:'Todos os sistemas'}, ...systems];
-  sysListEl.innerHTML = items.map(s => `
-    <button class="sys-btn ${activeSystem===s.slug?'active':''}" data-slug="${s.slug}">
+  sysListEl.innerHTML = `<div class="m1-sys-topo"><span>Sistemas</span><b><em>${(allConditions || []).length}</em> condições</b></div>` + items.map(s => `
+    <button class="sys-btn ${activeSystem===s.slug?'active':''}" data-slug="${s.slug}" style="--sys:${s.slug==='all'?'#94a3b8':corSis(s.slug)}" ${s.slug==='all'?'':`onmouseenter="realcarMapa('${s.slug}',true)" onmouseleave="realcarMapa('${s.slug}',false)"`}>
       <span class="sys-btn-left">
-        <svg class="sys-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${SYSTEM_ICONS[s.slug] || SYSTEM_ICONS.all}</svg>
-        <span>${s.label}</span>
+        <span class="m1-ico"><svg class="sys-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${SYSTEM_ICONS[s.slug] || SYSTEM_ICONS.all}</svg></span>
+        <span>${s.label.replace(/^Sistema /,'')}</span>
       </span>
       <span class="count">${countFor(s.slug)}</span>
       <svg class="sys-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -2736,7 +3112,8 @@ function normalizeSearchText(s){
     .toLowerCase()
     .normalize('NFD').replace(/[\u0300-\u036f]/g, ''); // remove acentos
 }
-function render(filter){
+function render(filter){ const _r = renderBase(filter); requestAnimationFrame(alinharLateral); return _r; }
+function renderBase(filter){
   const q = normalizeSearchText((filter || '').trim());
 
   // Estado inicial: nenhum sistema selecionado e sem busca → painel de boas-vindas
@@ -2745,11 +3122,10 @@ function render(filter){
     emptyEl.style.display = 'none';
     cardsEl.innerHTML = `
       <div class="welcome-panel">
-        <div class="welcome-logo">
-        <img src="logo.png" alt="" width="70" height="70" />
+        <div class="m1-hero">
+          <h2 class="welcome-title">Qual é a localização dos sintomas?</h2>
+          <p class="welcome-desc">Toque numa <strong>região do corpo</strong>, escolha um <strong>sistema</strong> ou use a <strong>busca</strong> para chegar à condição clínica.</p>
         </div>
-        <h2 class="welcome-title">BEM-VINDO</h2>
-        <p class="welcome-desc">Toque numa <strong>região do corpo</strong>, selecione um <strong>sistema</strong> no menu ou utilize a <strong>busca</strong> para localizar uma condição clínica.</p>
         ${mapaCorpoHTML()}
         <div class="welcome-cards">
           <div class="wc-item">
@@ -2833,7 +3209,7 @@ function render(filter){
     headLeft.className = 'head-left';
     const tag = document.createElement('span');
     tag.className = 'system-tag';
-    tag.textContent = c.systemLabel || '';
+    tag.textContent = (c.systemLabel || '').replace(/^Sistema /, '');
     const title = document.createElement('h2');
     title.className = 'cond-title';
     title.innerHTML = q ? highlight(c.title, q) : c.title;
@@ -2857,12 +3233,13 @@ function render(filter){
     head.addEventListener('click', (e) => {
       if(e.target.closest('.star-btn')) return; // deixa a estrela tratar
       const isOpen = article.classList.contains('open');
-      document.querySelectorAll('.card.open').forEach(c => c.classList.remove('open'));
+      fecharCardsAbertos(isOpen ? null : article);
       if(!isOpen){
         article.classList.add('open');
         injectDrugLinks();
         registerConditionView(c.id);
       }
+      atualizarJanelaCondicao(article);
     });
 
     // Listener direto na estrela
@@ -2880,9 +3257,20 @@ function render(filter){
     if(q) highlightTextNodes(inner, q);
     body.appendChild(inner);
 
+    // 09/12/2026: topo da janela da condição (título + fechar)
+    const mTopo = document.createElement('div');
+    mTopo.className = 'fd-modal-topo';
+    mTopo.innerHTML = `<div class="fd-modal-tit"><span class="system-tag"></span><h2></h2></div>
+      <button type="button" class="fd-modal-fechar" aria-label="Fechar condição" title="Fechar (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>`;
+    mTopo.querySelector('.system-tag').textContent = tag.textContent;
+    mTopo.querySelector('h2').textContent = c.title;
+    mTopo.querySelector('.fd-modal-fechar').addEventListener('click', e => { e.stopPropagation(); fecharCondicao(); });
+    body.insertBefore(mTopo, inner);
+
     article.appendChild(head);
     article.appendChild(body);
     if(window.fdDecorarCard) window.fdDecorarCard(article, c, inner);
+    prepararCaixas(inner);
     cardsEl.appendChild(article);
   });
 
@@ -3025,6 +3413,109 @@ document.addEventListener('click', (e) => {
   }
 });
 
+// 09/12/2026: abertura estável dos cartões.
+// Antes, ao abrir uma condição com outra aberta acima, a de cima fechava com
+// animação (max-height 6000px → 0) e a página "pulava" para o fim ou para um
+// ponto aleatório. Agora a anterior fecha na hora (sem animação) e a tela é
+// posicionada no topo do cartão clicado, logo abaixo do cabeçalho fixo.
+function fecharCardsAbertos(exceto){
+  document.querySelectorAll('.card.open').forEach(card => {
+    if(card === exceto) return;
+    const body = card.querySelector('.card-body');
+    if(body) body.style.transition = 'none';
+    card.classList.remove('open');
+    if(body){ void body.offsetHeight; requestAnimationFrame(() => { body.style.transition = ''; }); }
+  });
+}
+function _offCabecalho(){
+  const hdr = document.querySelector('header.top');
+  return (hdr && getComputedStyle(hdr).position === 'sticky' ? hdr.getBoundingClientRect().bottom : 0) + 12;
+}
+function focarCard(card, sempre){
+  const topo = card.getBoundingClientRect().top, off = _offCabecalho();
+  // só rola se o topo do cartão ficou escondido sob o cabeçalho ou fora da tela
+  if(!(sempre || topo < off || topo > window.innerHeight * 0.6)) return;
+  window.scrollTo({ top: Math.max(0, window.scrollY + topo - off), behavior: 'smooth' });
+  // O cabeçalho encolhe ao rolar e desloca a página; ao fim da rolagem, corrige
+  // a posição para o título do cartão ficar logo abaixo do cabeçalho.
+  const id = (card._fdFoco = (card._fdFoco || 0) + 1);
+  [450, 850].forEach(ms => setTimeout(() => {
+    if(card._fdFoco !== id || !card.classList.contains('open')) return;
+    const d = card.getBoundingClientRect().top - _offCabecalho();
+    if(Math.abs(d) > 4) window.scrollTo({ top: Math.max(0, window.scrollY + d), behavior: 'auto' });
+  }, ms));
+}
+// 09/12/2026: cada caixa (Informações clínicas, Posologia...) tem uma seta
+// para recolher/expandir, e um botão abre ou recolhe todas de uma vez.
+const SETA_CAIXA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+function prepararCaixas(inner){
+  const blocos = [...inner.querySelectorAll('.block')].filter(b => b.querySelector(':scope > .block-label'));
+  blocos.forEach(b => {
+    const lab = b.querySelector(':scope > .block-label');
+    if(lab.querySelector('.fd-seta-caixa')) return;
+    const seta = document.createElement('span');
+    seta.className = 'fd-seta-caixa'; seta.setAttribute('aria-hidden', 'true'); seta.innerHTML = SETA_CAIXA;
+    lab.appendChild(seta);
+    lab.setAttribute('role', 'button'); lab.setAttribute('tabindex', '0');
+    lab.setAttribute('aria-expanded', 'true'); lab.title = 'Recolher ou expandir esta caixa';
+    const alternar = e => { e.stopPropagation(); definirCaixa(b, b.classList.contains('fd-fechado')); atualizarBotaoTodas(inner); };
+    lab.addEventListener('click', alternar);
+    lab.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); alternar(e); } });
+  });
+  const acoes = inner.querySelector('.fd-acoes');
+  if(acoes && blocos.length > 1 && !acoes.querySelector('.fd-todas')){
+    const bt = document.createElement('button');
+    bt.type = 'button'; bt.className = 'fd-act fd-todas';
+    bt.addEventListener('click', e => {
+      e.stopPropagation();
+      const abrir = blocos.some(b => b.classList.contains('fd-fechado'));
+      blocos.forEach(b => definirCaixa(b, abrir));
+      atualizarBotaoTodas(inner);
+    });
+    acoes.insertBefore(bt, acoes.firstChild);
+    atualizarBotaoTodas(inner);
+  }
+}
+function definirCaixa(b, abrir){
+  b.classList.toggle('fd-fechado', !abrir);
+  const lab = b.querySelector(':scope > .block-label'); if(lab) lab.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+}
+function atualizarBotaoTodas(inner){
+  const bt = inner.querySelector('.fd-todas'); if(!bt) return;
+  const algumFechado = !!inner.querySelector('.block.fd-fechado');
+  bt.classList.toggle('fd-todas-fechadas', algumFechado);
+  bt.innerHTML = SETA_CAIXA + '<span class="fd-lbl">' + (algumFechado ? 'Expandir tudo' : 'Recolher tudo') + '</span>';
+  bt.title = algumFechado ? 'Expandir todas as caixas' : 'Recolher todas as caixas';
+}
+// 09/12/2026: a condição abre numa janela larga no centro da tela
+function atualizarJanelaCondicao(card){
+  let fundo = document.getElementById('fdModalFundo');
+  if(!fundo){
+    fundo = document.createElement('div');
+    fundo.id = 'fdModalFundo';
+    fundo.addEventListener('click', fecharCondicao);
+    document.body.appendChild(fundo);
+  }
+  const aberto = !!document.querySelector('.card.open');
+  document.body.classList.toggle('fd-modal-aberto', aberto);
+  if(aberto && card){
+    const sc = card.querySelector('.card-body');
+    if(sc) sc.scrollTop = 0;
+    const f = card.querySelector('.fd-modal-fechar'); if(f) setTimeout(() => f.focus({ preventScroll:true }), 60);
+  }
+}
+function fecharCondicao(){
+  const aberto = document.querySelector('.card.open');
+  fecharCardsAbertos(null);
+  atualizarJanelaCondicao(null);
+  if(aberto){ const h = aberto.querySelector('.card-head'); if(h && h.focus) h.focus({ preventScroll:true }); }
+}
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && document.body.classList.contains('fd-modal-aberto') && !document.querySelector('.modal-overlay.open')){
+    if(document.querySelector('.fd-menu.fd-open')) return;
+    fecharCondicao();
+  }
+});
 function openFav(id){
   // Garantir que todos os sistemas estejam visíveis
   if(activeSystem !== 'all'){
@@ -3033,13 +3524,11 @@ function openFav(id){
   }
   const card = document.querySelector(`.card[data-id="${id}"]`);
   if(card){
-    document.querySelectorAll('.card.open').forEach(c => c.classList.remove('open'));
+    fecharCardsAbertos(card);
     card.classList.add('open');
     registerConditionView(id);
-    setTimeout(() => {
-      card.scrollIntoView({behavior:'smooth', block:'start'});
-      injectDrugLinks();
-    }, 80);
+    injectDrugLinks();
+    atualizarJanelaCondicao(card);
   }
 }
 
@@ -3873,12 +4362,7 @@ backToTopBtn.addEventListener('click', () => {
   'use strict';
 
   const FD = window.FD = { cat:null, regras:[], idx:null };
-  const SYS_COR = {
-    'sistema-respiratorio':'#38bdf8', 'sistema-cardiovascular':'#f43f5e', 'sistema-gastrointestinal':'#f59e0b',
-    'sistema-geniturinario':'#a78bfa', 'sistema-endocrino-e-metabolico':'#22c55e', 'sistema-nervoso':'#818cf8',
-    'sistema-musculoesqueletico':'#fb923c', 'dermatologia':'#f472b6', 'oftalmologia':'#2dd4bf',
-    'otorrinolaringologia':'#facc15', 'infectologia':'#ef4444'
-  };
+  const SYS_COR = (typeof MODELO_COR !== "undefined") ? MODELO_COR : {};
   FD.cor = slug => SYS_COR[slug] || '#e4172c';
   const RANK = { alt:8, ver:7, ctrl:6, ret:5, svc:4, rx:3, mix:2, mip:1, livre:0 };
   const INJ = /\b(im|ev|iv)\b|injet|ampola|intramuscular|intravenos|em bolus/;
@@ -4058,8 +4542,16 @@ backToTopBtn.addEventListener('click', () => {
       const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'fd-sec'; bt.textContent = NOME_SEC(lab.textContent);
       bt.addEventListener('click', ev => {
         ev.stopPropagation();
-        const off = (document.querySelector('header.top')||{}).offsetHeight || 0;
-        window.scrollTo({ top: b.getBoundingClientRect().top + window.scrollY - off - 12, behavior:'smooth' });
+        if(b.classList.contains('fd-fechado') && typeof definirCaixa === 'function'){ definirCaixa(b, true); if(typeof atualizarBotaoTodas === 'function') atualizarBotaoTodas(b.closest('.body-inner')); }
+        const janela = b.closest('.card.open .card-body');
+        if(janela && document.body.classList.contains('fd-modal-aberto')){
+          const topo = janela.querySelector('.fd-modal-topo');
+          const alt = (topo ? topo.offsetHeight : 0) + 10;
+          janela.scrollTo({ top: janela.scrollTop + b.getBoundingClientRect().top - janela.getBoundingClientRect().top - alt, behavior:'smooth' });
+        } else {
+          const off = (document.querySelector('header.top')||{}).offsetHeight || 0;
+          window.scrollTo({ top: b.getBoundingClientRect().top + window.scrollY - off - 12, behavior:'smooth' });
+        }
         b.classList.remove('fd-flash'); void b.offsetWidth; b.classList.add('fd-flash');
       });
       secs.appendChild(bt);
@@ -4364,10 +4856,19 @@ backToTopBtn.addEventListener('click', () => {
     count.parentNode.insertBefore(bar, count); bar.appendChild(count);
     const tools = document.createElement('div'); tools.className = 'fd-tools';
     tools.innerHTML = `
+      <button type="button" class="fd-chip fd-inicio" id="fdInicio" title="Voltar ao início, com o atlas do corpo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2.2"/><path d="M12 7.5v7M8 10.5l4-2 4 2M10 22l2-7.5 2 7.5"/></svg>Início</button>
       <button type="button" class="fd-chip" id="fdAleatoria" title="Abrir uma condição ao acaso (modo estudo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/></svg>Aleatória</button>
       <button type="button" class="fd-chip fd-mip-toggle" title="Esmaece medicamentos que não são MIP nos cards abertos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>Destacar MIP</button>
       <button type="button" class="fd-chip" id="fdLegenda" title="O que significa cada selo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>Legenda dos selos</button>`;
     bar.appendChild(tools);
+    tools.querySelector('#fdInicio').addEventListener('click', () => {
+      searchEl.value = '';
+      const sm = document.getElementById('searchMobile'); if(sm) sm.value = '';
+      activeSystem = null;
+      render('');
+      if(typeof toggleClearBtn === 'function') toggleClearBtn();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
     tools.querySelector('#fdAleatoria').addEventListener('click', () => {
       const l = allConditions || []; if(!l.length) return;
       const c = l[Math.floor(Math.random() * l.length)];
